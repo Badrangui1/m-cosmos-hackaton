@@ -21,18 +21,41 @@ from .tender import router as tender
 @asynccontextmanager
 async def lifespan(app):
     if config.DATABASE_URL:
-        db.init()                      # серверийн горимд холбогдохгүй бол шууд зогсоно
+        db.init()
+        _auto_setup()
     elif db.url():
         try:
             db.init()
-        except Exception as e:         # тохиргооны хуудаснаас засах боломжтой байлгана
+        except Exception as e:
             print("Өгөгдлийн сантай холбогдож чадсангүй:", e)
-    claude.ensure_file()               # Claude API-ийн түлхүүрийн файл (хоосон загвар)
+    claude.ensure_file()
     yield
     db.close()
 
+def _auto_setup():
+    """DATABASE_URL байвал schema + demo хэрэглэгчийг автомат үүсгэнэ."""
+    try:
+        with db.conn() as con:
+            tables = [r[0] for r in con.execute(
+                "SELECT tablename FROM pg_tables WHERE schemaname=current_schema()")]
+            if "users" in tables:
+                return
+        import psycopg
+        con = psycopg.connect(config.DATABASE_URL, autocommit=True)
+        con.execute(db.SCHEMA.read_text(encoding="utf-8"))
+        con.close()
+        db.close()
+        db.init()
+        from . import manage
+        pw = "cosmos2026"
+        with db.conn() as con:
+            manage.demo(con, pw)
+        print(f"Auto-setup: schema + demo хэрэглэгчид үүсгэлээ (pw: {pw})")
+    except Exception as e:
+        print(f"Auto-setup алдаа (хэвийн ажиллаж магадгүй): {e}")
+
 app = FastAPI(title="Худалдан авалтын нэгдсэн платформ", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
-app.add_middleware(CORSMiddleware, allow_origins=["https://mcp.aizone.mn", "http://localhost:8000"],
+app.add_middleware(CORSMiddleware, allow_origins=["https://mcp.aizone.mn", "http://localhost:8000", "https://badrangui1.github.io", "https://cosmos-procurement-jp8v.onrender.com"],
                    allow_methods=["*"], allow_headers=["*"])
 
 STRICT_CSP = "default-src 'self'; frame-ancestors 'none'; base-uri 'none'"
