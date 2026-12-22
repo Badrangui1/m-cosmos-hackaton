@@ -33,26 +33,19 @@ async def lifespan(app):
     db.close()
 
 def _auto_setup():
-    """DATABASE_URL байвал schema + demo хэрэглэгчийг автомат үүсгэнэ."""
+    """DATABASE_URL байвал demo хэрэглэгчийг автомат үүсгэнэ (schema-г db.init аль хэдийн үүсгэсэн)."""
     try:
         with db.conn() as con:
-            tables = [r[0] for r in con.execute(
-                "SELECT tablename FROM pg_tables WHERE schemaname=current_schema()")]
-            if "users" in tables:
+            count = con.execute("SELECT count(*) AS n FROM users").fetchone()["n"]
+            if count > 0:
                 return
-        import psycopg
-        con = psycopg.connect(config.DATABASE_URL, autocommit=True)
-        con.execute(db.SCHEMA.read_text(encoding="utf-8"))
-        con.close()
-        db.close()
-        db.init()
         from . import manage
         pw = "cosmos2026"
         with db.conn() as con:
             manage.demo(con, pw)
-        print(f"Auto-setup: schema + demo хэрэглэгчид үүсгэлээ (pw: {pw})")
+        print(f"Auto-setup: demo хэрэглэгчид үүсгэлээ (pw: {pw})")
     except Exception as e:
-        print(f"Auto-setup алдаа (хэвийн ажиллаж магадгүй): {e}")
+        print(f"Auto-setup алдаа: {e}")
 
 app = FastAPI(title="Худалдан авалтын нэгдсэн платформ", lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
 app.add_middleware(CORSMiddleware, allow_origins=["https://mcp.aizone.mn", "http://localhost:8000", "https://badrangui1.github.io", "https://cosmos-procurement-jp8v.onrender.com"],
