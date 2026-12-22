@@ -122,8 +122,8 @@ def ensure_file() -> None:
     if not config.CLAUDE_KEY_FILE.exists():
         try:
             write("", "")
-        except OSError as e:
-            print("Claude түлхүүрийн файлыг үүсгэж чадсангүй:", config.CLAUDE_KEY_FILE, e)
+        except (OSError, PermissionError) as e:
+            print("Claude түлхүүрийн файлыг үүсгэж чадсангүй (cloud дээр хэвийн):", e)
 
 
 def key() -> str | None:
