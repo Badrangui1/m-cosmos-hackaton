@@ -60,19 +60,46 @@ class NotConfigured(RuntimeError):
     pass
 
 
-# ---------------------------------------------------------------- the one file
+# ---------------------------------------------------------------- the one file (+ database fallback for cloud)
+
+def _db_read():
+    """Database-аас Claude key уншина (cloud fallback)."""
+    try:
+        from . import db
+        with db.conn() as con:
+            row = con.execute("SELECT value FROM app_settings WHERE key='claude_api_key'").fetchone()
+            k = row["value"] if row else ""
+            row2 = con.execute("SELECT value FROM app_settings WHERE key='claude_workspace_id'").fetchone()
+            ws = row2["value"] if row2 else ""
+            return {"key": k, "workspace": ws, "error": ""}
+    except Exception:
+        return None
+
+def _db_write(key: str, workspace: str):
+    """Database-д Claude key бичнэ (cloud fallback)."""
+    from . import db
+    with db.conn() as con:
+        con.execute(
+            "INSERT INTO app_settings (key, value, updated_at) VALUES ('claude_api_key', %s, now()) "
+            "ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=now()", (key,))
+        con.execute(
+            "INSERT INTO app_settings (key, value, updated_at) VALUES ('claude_workspace_id', %s, now()) "
+            "ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=now()", (workspace,))
 
 def read() -> dict:
-    """Файлаас {"key", "workspace", "error"}. Файл алга бол бүгд хоосон."""
+    """Файлаас {"key", "workspace", "error"}. Файл алга бол database, database алга бол хоосон."""
     out = {"key": "", "workspace": "", "error": ""}
     try:
         raw = config.CLAUDE_KEY_FILE.read_bytes()
     except FileNotFoundError:
-        return out
+        db_result = _db_read()
+        return db_result if db_result else out
     except OSError as e:
+        db_result = _db_read()
+        if db_result:
+            return db_result
         out["error"] = f"Түлхүүрийн файлыг уншиж чадсангүй ({type(e).__name__})"
         return out
-    # Notepad: UTF-8 (BOM-тэй ч), «Unicode» (UTF-16), ANSI. Түлхүүр ASCII тул тайлбарын үсэг эвдэрсэн ч уншина.
     utf16 = raw[:2] in (b"\xff\xfe", b"\xfe\xff")
     text = raw.decode("utf-16" if utf16 else "utf-8-sig", errors="replace")
     named, loose = {}, []
@@ -81,7 +108,7 @@ def read() -> dict:
         if not line or line.startswith("#"):
             continue
         name, sep, value = line.partition("=")
-        if not sep:                                             # түлхүүрийг ганцаар нь мөрөнд буулгасан
+        if not sep:
             name, value = "", line
         name = name.strip().removeprefix("export ").strip()
         parts = value.split()
@@ -90,31 +117,37 @@ def read() -> dict:
             named[name] = value
         if value.startswith("sk-ant-"):
             loose.append(value)
-    # sk-ant-… хаана ч байсан түлхүүр (жишээ нь Workspace ID-ийн мөрөнд буулгасан); Workspace ID хэзээ ч sk-ant- биш.
     out["key"] = named.get("ANTHROPIC_API_KEY") or (loose[0] if loose else "")
     ws = named.get("ANTHROPIC_WORKSPACE_ID", "")
     out["workspace"] = "" if ws.startswith("sk-ant-") else ws
+    if not out["key"]:
+        db_result = _db_read()
+        if db_result and db_result["key"]:
+            return db_result
     return out
 
 
 def write(key: str, workspace: str) -> None:
     path = config.CLAUDE_KEY_FILE
-    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
     try:
-        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
-        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(TEMPLATE.format(key=key, workspace=workspace))
-        for attempt in range(5):        # Windows: өөр урсгал яг тэр мөчид уншиж байвал түр хүлээнэ
-            try:
-                os.replace(tmp, path)
-                return
-            except PermissionError:
-                if attempt == 4:
-                    raise
-                time.sleep(0.05)
-    finally:
-        tmp.unlink(missing_ok=True)     # амжаагүй бол түлхүүртэй түр файл үлдэхгүй
+        path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+        tmp = path.with_name(path.name + ".tmp")
+        try:
+            fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+            with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(TEMPLATE.format(key=key, workspace=workspace))
+            for attempt in range(5):
+                try:
+                    os.replace(tmp, path)
+                    return
+                except PermissionError:
+                    if attempt == 4:
+                        raise
+                    time.sleep(0.05)
+        finally:
+            tmp.unlink(missing_ok=True)
+    except (OSError, PermissionError):
+        _db_write(key, workspace)
 
 
 def ensure_file() -> None:

@@ -188,8 +188,12 @@ DROP TRIGGER IF EXISTS attachments_locked ON attachments;
 CREATE TRIGGER attachments_locked BEFORE INSERT OR UPDATE OR DELETE ON attachments FOR EACH ROW EXECUTE FUNCTION forbid_locked();
 DROP TRIGGER IF EXISTS approvers_locked ON request_approvers;
 CREATE TRIGGER approvers_locked BEFORE INSERT OR UPDATE OR DELETE ON request_approvers FOR EACH ROW EXECUTE FUNCTION forbid_locked();
--- Claude API түлхүүр санд биш, нэг файлд (app/claude.py, CLAUDE_KEY_FILE): түүнийг хадгалдаг байсан хуучин хүснэгт.
-DROP TABLE IF EXISTS app_settings;
+-- Cloud deploy-д файл бичих боломжгүй тул Claude API түлхүүрийг database-д хадгална
+CREATE TABLE IF NOT EXISTS app_settings (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL DEFAULT '',
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 -- Түлхүүрийг вэбээр (Админ → Тохиргоо) өөрчилсөн түүх. Утгыг биш, хэн хэзээ юу хийснийг л бичнэ. Зөвхөн нэмнэ.
 CREATE TABLE IF NOT EXISTS settings_audit (
   id SERIAL PRIMARY KEY,
