@@ -1,0 +1,43 @@
+databases:
+  - name: cosmos-db
+    plan: free
+    databaseName: cosmos
+    user: cosmos
+
+services:
+  - type: web
+    name: cosmos-procurement
+    plan: free
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: DB_PASSWORD
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: cosmos-db
+          property: connectionURI
+      - key: DB_HOST
+        fromDatabase:
+          name: cosmos-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: cosmos-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: cosmos-db
+          property: user
+      - key: DB_NAME
+        fromDatabase:
+          name: cosmos-db
+          property: database
+      - key: AUTH_MODE
+        value: demo
+      - key: COOKIE_SECURE
+        value: "true"
+      - key: COSMOS_AI
+        value: "1"
+      - key: TENDER_MODEL
+        value: claude-opus-4-6
