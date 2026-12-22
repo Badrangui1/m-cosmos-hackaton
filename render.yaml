@@ -34,7 +34,7 @@ services:
           name: cosmos-db
           property: database
       - key: AUTH_MODE
-        value: demo
+        value: local
       - key: COOKIE_SECURE
         value: "true"
       - key: COSMOS_AI
