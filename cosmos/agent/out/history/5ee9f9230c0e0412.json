@@ -1,0 +1,84 @@
+{
+  "key": "5ee9f9230c0e0412",
+  "date": "2026-12-14",
+  "status": "returned",
+  "outcome": "Буцаасан (ХА мэргэжилтэн)",
+  "unit": "Мэдээллийн технологи",
+  "purpose": "Sentrix firewall 2 төхөөрөмжийн лицензийг сунгах",
+  "requested_items": [
+    "Sentrix төхөөрөмжийн firewall (2 ш)"
+  ],
+  "supplier": "Нетсол ХХК",
+  "supplier_aliases": [
+    "Нетсол",
+    "NETSOL LLC",
+    "NETSOL"
+  ],
+  "manufacturer": "Sentrix Networks Pte. Ltd.",
+  "items": [
+    {
+      "name": "Sentrix FG-600F UTP bundle subscription 1 жил",
+      "qty": 2.0,
+      "unit": "лиценз",
+      "unit_price": 16800000.0,
+      "total": 33600000.0
+    },
+    {
+      "name": "Sentrix FortiAnalyzer cloud subscription",
+      "qty": 1.0,
+      "unit": "лиценз",
+      "unit_price": 4950000.0,
+      "total": 4950000.0
+    }
+  ],
+  "amount": 38550000.0,
+  "discount_pct": 0.0,
+  "condition_no": 2,
+  "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+  "confidence": "medium",
+  "method": "Тусгай нөхцөл",
+  "fallback": "Харьцуулалт",
+  "blockers": [],
+  "checks": [
+    "Эрх бүхий борлуулагч цөөн эсэхийг ХА мэргэжилтэн үнэлнэ",
+    "Захиалгад ороогүй 1 мөр саналд байна",
+    "Батлах эрх: журам, эрх шилжүүлэх матриц өөр"
+  ],
+  "judgement": "",
+  "returned_by": {
+    "role": "ХА мэргэжилтэн",
+    "comment": "Буцаасан — асуудлыг шийдүүлэх (auto, demo)"
+  },
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Г. Мөнхзул, Сүлжээний инженер",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    }
+  ],
+  "archive_number": "",
+  "evidence": [
+    {
+      "kind": "distributor_letter",
+      "issuer": "Sentrix Networks Pte. Ltd.",
+      "beneficiary": "NETSOL LLC",
+      "valid_until": "2027-05-03",
+      "exclusive": false,
+      "file": "Sentrix_partner_letter_NETSOL.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\02_firewall_nonexclusive_advance_xlsx",
+  "first_at": "2026-12-16T10:41:25",
+  "last_at": "2026-12-16T10:41:25",
+  "attempts": [
+    {
+      "at": "2026-12-16T10:41:25",
+      "outcome": "Буцаасан (ХА мэргэжилтэн)",
+      "status": "returned"
+    }
+  ]
+}

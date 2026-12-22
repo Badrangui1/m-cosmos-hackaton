@@ -1,0 +1,76 @@
+{
+  "key": "d4ed168b78b80ad3",
+  "date": "2026-12-14",
+  "status": "switched",
+  "outcome": "Шилжүүлсэн: Харьцуулалт",
+  "unit": "Харилцагчийн үйлчилгээний газар",
+  "purpose": "Scanova scanner 6 сканнерийг салбаруудад авах",
+  "requested_items": [
+    "Scanova сканнер сканнер (6 ш)"
+  ],
+  "supplier": "Докутек ХХК",
+  "supplier_aliases": [
+    "Докутек",
+    "ДОКУТЕК ХХК",
+    "DOCUTEK LLC",
+    "DOCUTEK"
+  ],
+  "manufacturer": "Scanova Asia Pte. Ltd.",
+  "items": [
+    {
+      "name": "Scanova DS-780 document scanner",
+      "qty": 6.0,
+      "unit": "ш",
+      "unit_price": 1960000.0,
+      "total": 11760000.0
+    },
+    {
+      "name": "Сканнерийн суурилуулалт, драйвер тохиргоо",
+      "qty": 6.0,
+      "unit": "ш",
+      "unit_price": 95000.0,
+      "total": 570000.0
+    }
+  ],
+  "amount": 12330000.0,
+  "discount_pct": 0.0,
+  "condition_no": 2,
+  "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+  "confidence": "low",
+  "method": "Харьцуулалт",
+  "fallback": "Харьцуулалт",
+  "blockers": [
+    "Албан бичгийн хугацаа дууссан"
+  ],
+  "checks": [
+    "Захиалгад ороогүй 1 мөр саналд байна"
+  ],
+  "judgement": "",
+  "returned_by": {
+    "role": "Бэлтгэсэн ажилтан",
+    "comment": "Шилжүүлсэн: Харьцуулалт (auto, demo)"
+  },
+  "approvals": [],
+  "archive_number": "",
+  "evidence": [
+    {
+      "kind": "exclusivity",
+      "issuer": "Scanova Asia Pte. Ltd.",
+      "beneficiary": "DOCUTEK LLC",
+      "valid_until": "2026-06-30",
+      "exclusive": true,
+      "file": "Scanova_distributor_letter_DOCUTEK.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\03_scanner_expired_letter",
+  "first_at": "2026-12-16T10:41:27",
+  "last_at": "2026-12-16T10:41:27",
+  "attempts": [
+    {
+      "at": "2026-12-16T10:41:27",
+      "outcome": "Шилжүүлсэн: Харьцуулалт",
+      "status": "switched"
+    }
+  ]
+}

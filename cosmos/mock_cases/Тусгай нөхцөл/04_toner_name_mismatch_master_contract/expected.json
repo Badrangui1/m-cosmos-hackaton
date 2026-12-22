@@ -1,0 +1,14 @@
+{
+  "case": "04_toner_name_mismatch_master_contract",
+  "summary": "Rikon хор 30 ш. Албан бичигт өөр компани (DIGITAL OFFICE LLC) нэрлэгдсэн. Хорны ангилалд Принт Солюшн ХХК-тай мастер гэрээ бий (9.4.3).",
+  "today": "2026-12-14",
+  "condition_no": 2,
+  "confidence": "low",
+  "fallback_method": "Харьцуулалт",
+  "method_by_amount": "Харьцуулалт",
+  "notes": [
+    "Албан бичгийн DIGITAL OFFICE LLC ≠ Оффис Тек ХХК",
+    "Мастер гэрээ MC-2026-03 (Принт Солюшн ХХК) → 9.4.3 flag",
+    "НИЙТ ТӨСӨВТ ДҮН хоосон, budget.json-д хорны мөр байхгүй → ask"
+  ]
+}

@@ -1,0 +1,27 @@
+﻿{
+    "answered":  "2026-12-15T18:56:59",
+    "by":  "Claude (Claude Code session)",
+    "answers":  [
+                    {
+                        "verdict":  "unclear",
+                        "quote":  "",
+                        "id":  "q1",
+                        "note":  "Жагсаалтад программ хангамж эсвэл хэвлэлтийн удирдлагын шийдэл нэрлэгдээгүй; \u0027Smart Workspace Solutions\u0027-д багтах эсэхийг баримт тодорхойлоогүй.",
+                        "line":  0
+                    },
+                    {
+                        "verdict":  "no",
+                        "quote":  "",
+                        "id":  "q2",
+                        "note":  "Суурилуулалт, тохиргоо нь үйлчилгээ; албан бичиг зөвхөн бүтээгдэхүүн, хэрэглээний материал, сэлбэг, дагалдах хэрэгслийг хамарна.",
+                        "line":  0
+                    },
+                    {
+                        "verdict":  "no",
+                        "quote":  "directly or through its authorised distributors/resellers",
+                        "id":  "q3",
+                        "note":  "ITZONE-г \u0027appointed distributor\u0027 гэсэн, цорын ганц гэж заагаагүй; Canon олон эрх бүхий дистрибьютер/борлуулагчаар дамжуулан борлуулдаг.",
+                        "line":  0
+                    }
+                ]
+}

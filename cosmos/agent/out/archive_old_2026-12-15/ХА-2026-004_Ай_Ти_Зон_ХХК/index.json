@@ -1,0 +1,87 @@
+{
+  "number": "ХА-2026-004",
+  "date": "2026-12-14",
+  "supplier": "Ай Ти Зон ХХК",
+  "supplier_aliases": [
+    "Ай Ти Зон",
+    "АЙ ТИ ЗОН ХХК",
+    "ITZONE LLC",
+    "ITZONE"
+  ],
+  "amount_incl_vat": 47252236.0,
+  "method": "Тусгай нөхцөл",
+  "condition": {
+    "no": 2,
+    "name": "Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+    "confidence": "medium"
+  },
+  "unit": "Оффис менежмент",
+  "approvers": [
+    {
+      "order": 1,
+      "role": "Хариуцсан захирал",
+      "action": "Батлах",
+      "sheet_row": "Баталсан",
+      "name": ""
+    },
+    {
+      "order": 2,
+      "role": "Газрын удирдлага",
+      "action": "Хянах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": 3,
+      "role": "Хэлтсийн удирдлага",
+      "action": "Санал оруулах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": 1,
+      "role": "ХН хариуцсан захирал",
+      "action": "Батлах",
+      "sheet_row": "Баталсан",
+      "name": ""
+    },
+    {
+      "order": null,
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "action": "Хянах",
+      "sheet_row": "Төсөв хянасан",
+      "name": "Ч. Дагвасүмбэрэл"
+    },
+    {
+      "order": null,
+      "role": "ХА-ын хэлтсийн захирал",
+      "action": "Хянах",
+      "sheet_row": "ХА хянасан",
+      "name": "Н. Цолмонгэрэл"
+    },
+    {
+      "order": null,
+      "role": "Захиалагч нэгжийн ажилтан",
+      "action": "Бэлтгэх",
+      "sheet_row": "Бэлтгэсэн",
+      "name": "Б. Номин, Захиргааны ажилтан"
+    }
+  ],
+  "status": "Батлагдсан (demo)",
+  "evidence": [
+    {
+      "kind": "distributor_letter",
+      "issuer": "Canon Singapore Pte. Ltd.",
+      "beneficiary": "ITZONE LLC",
+      "valid_until": "2027-03-31",
+      "file": "evidence_Letter of Certification_ITZone  (Canon).pdf"
+    }
+  ],
+  "evidence_valid_until": "2027-03-31",
+  "files": [
+    "Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "sanal_Uniin sanal Canon.pdf",
+    "evidence_Letter of Certification_ITZone  (Canon).pdf",
+    "agent_run.json"
+  ]
+}

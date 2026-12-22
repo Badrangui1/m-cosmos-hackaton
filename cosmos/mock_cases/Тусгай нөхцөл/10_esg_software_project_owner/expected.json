@@ -1,0 +1,14 @@
+{
+  "case": "10_esg_software_project_owner",
+  "summary": "Ногоон зээлийн төслийн ESG мониторингийн программ. Нөхцөл 5: төслийн санхүүжүүлэгч нийлүүлэгчийг албан бичгээр заасан.",
+  "today": "2026-12-14",
+  "condition_no": 5,
+  "confidence": "high",
+  "method_by_amount": "Харьцуулалт",
+  "notes": [
+    "Төслийн захиалагчийн албан бичиг → нөхцөл 5",
+    "read_evidence 'project_owner_letter' гэж таних ёстой; beneficiary GreenTech Monitoring LLC",
+    "Программ хангамж → 9.3.5",
+    "PDF-ийн 1-р мөр олон мөрт техникийн тодорхойлолттой (parser-ийн бат бөх байдлын тест)"
+  ]
+}

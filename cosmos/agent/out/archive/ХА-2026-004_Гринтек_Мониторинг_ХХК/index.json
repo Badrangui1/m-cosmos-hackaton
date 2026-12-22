@@ -1,0 +1,163 @@
+{
+  "number": "ХА-2026-004",
+  "case_key": "3be9ef96c2f5afe4",
+  "date": "2026-12-14",
+  "supplier": "Гринтек Мониторинг ХХК",
+  "supplier_aliases": [
+    "Гринтек Мониторинг",
+    "ГРИНТЕК МОНИТОРИНГ ХХК",
+    "GREENTECH LLC",
+    "GREENTECH"
+  ],
+  "amount_incl_vat": 25575000.0,
+  "method": "Тусгай нөхцөл",
+  "condition": {
+    "no": 5,
+    "name": "Төслийн захиалагчийн шаардлага",
+    "confidence": "high"
+  },
+  "unit": "Төслийн удирдлагын нэгж",
+  "purpose": "Ногоон зээлийн төслийн ESG monitoring software 1 лиценз авах",
+  "lines": [
+    {
+      "name": "GreenLens ESG monitoring software license",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 19800000.0,
+      "total": 19800000.0
+    },
+    {
+      "name": "Нэвтрүүлэлт, сургалт (5 өдөр)",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 4200000.0,
+      "total": 4200000.0
+    },
+    {
+      "name": "Өгөгдөл шилжүүлэлт",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 3500000.0,
+      "total": 3500000.0
+    }
+  ],
+  "discount_pct": 7.0,
+  "approvers": [
+    {
+      "order": 1,
+      "role": "Хариуцсан захирал",
+      "action": "Батлах",
+      "sheet_row": "Баталсан",
+      "name": ""
+    },
+    {
+      "order": 2,
+      "role": "Газрын удирдлага",
+      "action": "Хянах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": 3,
+      "role": "Хэлтсийн удирдлага",
+      "action": "Санал оруулах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": null,
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "action": "Хянах",
+      "sheet_row": "Төсөв хянасан",
+      "name": "Ч. Дагвасүмбэрэл"
+    },
+    {
+      "order": null,
+      "role": "ХА-ын хэлтсийн захирал",
+      "action": "Хянах",
+      "sheet_row": "ХА хянасан",
+      "name": "Н. Цолмонгэрэл"
+    },
+    {
+      "order": null,
+      "role": "Захиалагч нэгжийн ажилтан",
+      "action": "Бэлтгэх",
+      "sheet_row": "Бэлтгэсэн",
+      "name": "Ш. Уянга, Төслийн зохицуулагч"
+    }
+  ],
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Ш. Уянга, Төслийн зохицуулагч",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хариуцсан захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    }
+  ],
+  "judgement": "",
+  "status": "Батлагдсан",
+  "evidence": [
+    {
+      "kind": "project_owner_letter",
+      "issuer": "Green Finance Fund",
+      "beneficiary": "GreenTech Monitoring LLC",
+      "valid_until": "2029-12-31",
+      "file": "Project_owner_letter_GFF.pdf"
+    }
+  ],
+  "evidence_valid_until": "2029-12-31",
+  "files": [
+    "Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "Uniin sanal Гринтек Мониторинг.pdf",
+    "Project_owner_letter_GFF.pdf",
+    "agent_run.json"
+  ],
+  "sha256": {
+    "Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx": "4d811fb91beaf1f206146ffbdce819a2058ed259e3180ffdecb03dd44fcedb11",
+    "Uniin sanal Гринтек Мониторинг.pdf": "26a7ed9f0ccf621ad949292c01d2a8c2469ee6d507b69ce5a8faab7fd9b1c859",
+    "Project_owner_letter_GFF.pdf": "bc7c9804c4fafded4c46d3b55d5c43c060c21f3b077a4a9f8b198bc749a9cb11",
+    "agent_run.json": "02dd7b80a91319d70477468503be42875e9d7eb1da0c6f919ed0a4623373cedf"
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "key": "912320177b820ceb",
+  "date": "2026-12-14",
+  "status": "blocked",
+  "outcome": "Хүлээгдэж буй: 1 зүйл шийдэх (Бэлтгэсэн ажилтан буцаасан)",
+  "unit": "Карт төв",
+  "purpose": "Zentra card printer 1 карт хэвлэгч авах",
+  "requested_items": [
+    "Zentra карт card принтер"
+  ],
+  "supplier": "Кардпро ХХК",
+  "supplier_aliases": [
+    "Кардпро",
+    "КАРДПРО ХХК",
+    "CARDPRO LLC",
+    "CARDPRO"
+  ],
+  "manufacturer": "Zentra Technologies Pte. Ltd.",
+  "items": [
+    {
+      "name": "Zentra ZC350 dual-sided card printer",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 1480000.0,
+      "total": 1480000.0
+    },
+    {
+      "name": "Zentra YMCKO color ribbon",
+      "qty": 3.0,
+      "unit": "ш",
+      "unit_price": 420000.0,
+      "total": 1350000.0
+    },
+    {
+      "name": "PVC карт 30mil (500 ш/хайрцаг)",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 95000.0,
+      "total": 190000.0
+    }
+  ],
+  "amount": 3040000.0,
+  "discount_pct": 0.0,
+  "condition_no": 2,
+  "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+  "confidence": "high",
+  "method": "Тусгай нөхцөл",
+  "fallback": null,
+  "blockers": [
+    "Үнийн саналын тооцоо буруу"
+  ],
+  "checks": [
+    "Дагалдах бараа албан бичгийн жагсаалтад шууд нэрлэгдээгүй",
+    "Захиалгад ороогүй 2 мөр саналд байна",
+    "Төлбөрийн нөхцөл үнийн саналд алга",
+    "Батлах эрх: журам, эрх шилжүүлэх матриц өөр"
+  ],
+  "judgement": "",
+  "returned_by": null,
+  "approvals": [],
+  "archive_number": "",
+  "evidence": [
+    {
+      "kind": "exclusivity",
+      "issuer": "Zentra Technologies Pte. Ltd.",
+      "beneficiary": "CARDPRO LLC",
+      "valid_until": "2027-05-31",
+      "exclusive": true,
+      "file": "Zentra_exclusive_CARDPRO.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\06_card_printer_math_error_small",
+  "first_at": "2026-12-16T10:41:29",
+  "last_at": "2026-12-16T10:41:29",
+  "attempts": [
+    {
+      "at": "2026-12-16T10:41:29",
+      "outcome": "Хүлээгдэж буй: 1 зүйл шийдэх (Бэлтгэсэн ажилтан буцаасан)",
+      "status": "blocked"
+    }
+  ]
+}

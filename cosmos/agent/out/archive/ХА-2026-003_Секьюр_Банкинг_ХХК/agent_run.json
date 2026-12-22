@@ -1,0 +1,808 @@
+{
+  "review": {
+    "verdict": "Тусгай нөхцөл тогтсон. 3 зүйлийг доорх ишлэлээр нүдээр шалгахад хангалттай.",
+    "fix": 0,
+    "check": 3,
+    "cards": [
+      {
+        "level": "check",
+        "title": "Анх нийлүүлсэн бараатай ижил эсэхийг шалгах",
+        "answer": "Анх нийлүүлсэн бараатай ижил эсэхийг шалгана уу.",
+        "evidence": [
+          {
+            "file": "Anhny_geree_ATM_2023.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Anhny_geree_ATM_2023.pdf",
+            "page": 1,
+            "where": "1-р хуудас",
+            "text": "4.3 Нийлүүлэгч нь төхөөрөмжийн ашиглалтын хугацаанд (7 жил) үйлдвэрлэгчийн жинхэнэ сэлбэг, эд ангийг нийлүүлэх, засвар үйлчилгээ үзүүлэх үүрэгтэй.",
+            "mark": "сэлбэг",
+            "role": "Нотлох баримт"
+          }
+        ],
+        "compare": [],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Үнийн саналын бараа анх нийлүүлсэн тоног төхөөрөмжийн загвартай таарч буйг шалгах."
+        ],
+        "rule": {
+          "clause": "3.6",
+          "text": "Тусгай нөхцөл — доорх нөхцөлд нэг нийлүүлэгчээс; тендер, харьцуулалтыг аль болох илүүд үзнэ. Нотлох баримтыг шийдвэрийн хуудасны хавсралтаар хадгална."
+        },
+        "check": "classify_condition",
+        "code": "same_goods_check",
+        "id": "i1"
+      },
+      {
+        "level": "check",
+        "title": "Захиалгад ороогүй 3 мөр саналд байна",
+        "answer": "Card reader motorized (сэлбэг) ATM-X6, Receipt printer thermal head (эд анги), Засвар үйлчилгээ, тохиргоо (инженерийн цаг) — 6,040,000₮. Хасвал нийт дүн 7,680,000₮ болно.",
+        "evidence": [
+          {
+            "file": "Tусгай ХА даалгавар.xlsx",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Tусгай ХА даалгавар.xlsx",
+            "page": null,
+            "where": "6-р мөр",
+            "sheet": "Тусгай нөхцөл",
+            "text": "Захиалгын зориулалт /Order purpose/ · ATM 4 ширхэгийн сэлбэг засвар хийлгэх, эд анги солих",
+            "mark": "зориулалт",
+            "role": "Даалгавар"
+          },
+          {
+            "file": "Uniin sanal Секьюр Банкинг.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Uniin sanal Секьюр Банкинг.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 2-р мөр",
+            "text": "2 Card reader motorized (сэлбэг) ATM-X6 6 сар Бэлэн 4 860,000.00 ₮ 3,440,000.00 ₮",
+            "mark": "Card reader motorized (сэлбэг) ATM-X6",
+            "role": "Үнийн санал"
+          },
+          {
+            "file": "Uniin sanal Секьюр Банкинг.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Uniin sanal Секьюр Банкинг.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 3-р мөр",
+            "text": "3 Receipt printer thermal head (эд анги) 6 сар Бэлэн 4 310,000.00 ₮ 1,240,000.00 ₮",
+            "mark": "Receipt printer thermal head (эд анги)",
+            "role": "Үнийн санал"
+          },
+          {
+            "file": "Uniin sanal Секьюр Банкинг.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Uniin sanal Секьюр Банкинг.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 4-р мөр",
+            "text": "4 Засвар үйлчилгээ, тохиргоо (инженерийн цаг) 3 сар Бэлэн 16 85,000.00 ₮ 1,360,000.00 ₮",
+            "mark": "Засвар үйлчилгээ, тохиргоо (инженерийн цаг)",
+            "role": "Үнийн санал"
+          }
+        ],
+        "compare": [
+          {
+            "label": "Захиалга",
+            "need": "ATM 4 ширхэгийн сэлбэг засвар хийлгэх, эд анги солих",
+            "have": "2. Card reader motorized (сэлбэг) ATM-X6 (3,440,000₮); 3. Receipt printer thermal head (эд анги) (1,240,000₮); 4. Засвар үйлчилгээ, тохиргоо (инженерийн цаг) (1,360,000₮)"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Захиалагч нэгжээс (М. Ариунбол, ATM хариуцсан ажилтан) энэ мөр хэрэгтэй эсэхийг асуух.",
+          "Хэрэггүй бол нийлүүлэгчээр хасуулж шинэ санал авах."
+        ],
+        "rule": {
+          "clause": "5.3",
+          "text": "Батлагдсан төсвийн хүрээнд зүйлийн загвар, төрөл, хугацааг ГЗ эсвэл Санхүү хариуцсан захирлын зөвшөөрлөөр өөрчилж болно."
+        },
+        "check": "check_scope",
+        "code": "",
+        "id": "i2"
+      },
+      {
+        "level": "check",
+        "title": "Батлах эрх: журам, эрх шилжүүлэх матриц өөр",
+        "answer": "Агент матрицын дагуу Газрын удирдлага-оор батлуулахаар бэлтгэсэн.",
+        "evidence": [],
+        "compare": [
+          {
+            "label": "Батлах",
+            "need": "Журам 4.2: Санхүү хариуцсан захирал",
+            "have": "Матриц: Газрын удирдлага"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "ХА хянагч матриц (ГЗ-ын 4.1-ийн тушаал) хүчинтэй эсэхийг баталгаажуулах."
+        ],
+        "rule": {
+          "clause": "4.2",
+          "text": "Төсөвт тусгагдсан, батлагдсан худалдан авалтын шийдвэр гаргах эрх: Тусгай нөхцөл — Нэгжийн хариуцсан газрын захирал: ≤5,000,000₮; Санхүү хариуцсан захирал: 5,000,001–50,000,000₮; Гүйцэтгэх захирал: 4.5-аас бусад (>50 сая); ТУЗ: 4.5-д заасан"
+        },
+        "check": "check_approver_conflict",
+        "code": "",
+        "id": "i3"
+      }
+    ],
+    "notes": [],
+    "evidence": [
+      {
+        "file": "Anhny_geree_ATM_2023.pdf",
+        "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Anhny_geree_ATM_2023.pdf",
+        "kind": "Анхны гэрээ",
+        "used": true,
+        "detail": "Секьюр Банкинг ХХК → Секьюр Банкинг ХХК, 2030.04.17 хүртэл",
+        "level": "ask",
+        "text": "Нөхцөл 3-ийг энэ баримтаар тогтоосон (итгэл дунд)."
+      }
+    ]
+  },
+  "agent": "cosmos-special-conditions",
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier",
+  "started_at": "2026-12-16T10:10:54",
+  "finished_at": "2026-12-16T10:10:55",
+  "today": "2026-12-14",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_request",
+      "input_summary": "Tусгай ХА даалгавар.xlsx",
+      "output_summary": "Нэгж: Карт, төлбөр тооцооны газар; зориулалт: ATM 4 ширхэгийн сэлбэг засвар хийлгэх, эд анги солих; төсөв: 16,000,000₮",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:54",
+      "data": {
+        "unit": "Карт, төлбөр тооцооны газар",
+        "purpose": "ATM 4 ширхэгийн сэлбэг засвар хийлгэх, эд анги солих",
+        "requested_items": [
+          "ATM ширхэгийн (4 ш)"
+        ],
+        "budget_amount": 16000000.0,
+        "budgeted": null,
+        "preparer": "М. Ариунбол, ATM хариуцсан ажилтан",
+        "budget_reviewer": "Ч. Дагвасүмбэрэл",
+        "procurement_reviewer": "Н. Цолмонгэрэл",
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Tусгай ХА даалгавар.xlsx",
+        "confirmed_matches": {}
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_quote",
+      "input_summary": "Uniin sanal Секьюр Банкинг.pdf",
+      "output_summary": "Секьюр Банкинг ХХК, №SB-Q-2026-077, 4 мөр, нийт 13,720,000₮ (НӨАТ-тэй)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "supplier": "Секьюр Банкинг ХХК",
+        "supplier_aliases": [
+          "Секьюр Банкинг",
+          "СЕКЬЮР БАНКИНГ ХХК",
+          "SECUREBANKING LLC",
+          "SECUREBANKING"
+        ],
+        "number": "SB-Q-2026-077",
+        "quote_date": "2026-12-04",
+        "validity_days": 30,
+        "lines": [
+          {
+            "no": 1,
+            "name": "Cash dispenser pick module (сэлбэг) ATM-X6",
+            "spec": "",
+            "qty": 4.0,
+            "unit_price": 1920000.0,
+            "total": 7680000.0,
+            "warranty": "6 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 2,
+            "name": "Card reader motorized (сэлбэг) ATM-X6",
+            "spec": "",
+            "qty": 4.0,
+            "unit_price": 860000.0,
+            "total": 3440000.0,
+            "warranty": "6 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 3,
+            "name": "Receipt printer thermal head (эд анги)",
+            "spec": "",
+            "qty": 4.0,
+            "unit_price": 310000.0,
+            "total": 1240000.0,
+            "warranty": "6 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 4,
+            "name": "Засвар үйлчилгээ, тохиргоо (инженерийн цаг)",
+            "spec": "",
+            "qty": 16.0,
+            "unit_price": 85000.0,
+            "total": 1360000.0,
+            "warranty": "3 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          }
+        ],
+        "subtotal": 13720000.0,
+        "discount_pct": 0.0,
+        "discount_amount": 0.0,
+        "total": 13720000.0,
+        "vat_included": true,
+        "payment_terms": "Засвар дууссаны дараа акт үйлдэж 100%",
+        "signer": "Х. Мөнх",
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Uniin sanal Секьюр Банкинг.pdf"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_evidence",
+      "input_summary": "Anhny_geree_ATM_2023.pdf",
+      "output_summary": "original_contract: Секьюр Банкинг ХХК → Секьюр Банкинг ХХК, хүчинтэй 2030-04-17",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "kind": "original_contract",
+        "issuer": "Секьюр Банкинг ХХК",
+        "issuer_is_manufacturer": false,
+        "beneficiary": "Секьюр Банкинг ХХК",
+        "territory": "",
+        "product_categories": [],
+        "issued": "2023-04-18",
+        "valid_until": "2030-04-17",
+        "exclusive": true,
+        "key_quotes": [
+          "4.3 Нийлүүлэгч нь төхөөрөмжийн ашиглалтын хугацаанд (7 жил) үйлдвэрлэгчийн жинхэнэ сэлбэг, эд ангийг нийлүүлэх, засвар үйлчилгээ үзүүлэх үүрэгтэй.",
+          "4.4 Нийлүүлэгч нь Монгол Улс дахь ATM-X6 загварын цорын ганц эрх бүхий засвар үйлчилгээний төв мөн."
+        ],
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier\\Anhny_geree_ATM_2023.pdf",
+        "price_cap_pct": null,
+        "previous_amount": null,
+        "confirmed_products": {},
+        "text_chars": 695
+      }
+    },
+    {
+      "step": 4,
+      "tool": "check_math",
+      "input_summary": "санал №SB-Q-2026-077",
+      "output_summary": "Үнийн саналын тооцоо зөв: 4 мөр, дүн 13,720,000₮, хөнгөлөлт 0%, нийт 13,720,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "check_math",
+            "severity": "ok",
+            "message": "Үнийн саналын тооцоо зөв: 4 мөр, дүн 13,720,000₮, хөнгөлөлт 0%, нийт 13,720,000₮.",
+            "clause": "8.4",
+            "data": {
+              "subtotal": 13720000.0,
+              "total": 13720000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "check_validity",
+      "input_summary": "2026-12-04, 30 хоног",
+      "output_summary": "Үнийн санал 2027.01.03 хүртэл хүчинтэй (20 хоног үлдсэн).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "check_validity",
+            "severity": "ok",
+            "message": "Үнийн санал 2027.01.03 хүртэл хүчинтэй (20 хоног үлдсэн).",
+            "clause": "8.4",
+            "data": {
+              "quote_date": "2026-12-04",
+              "expires": "2027-01-03"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "tool": "check_scope",
+      "input_summary": "ATM ширхэгийн (4 ш)",
+      "output_summary": "Захиалгад байхгүй нэмэлт 3 мөр (Card reader motorized (сэлбэг) ATM-X6, Receipt printer thermal head (эд анги), Засвар үйлчилгээ, тохиргоо (инженерийн цаг)) нийт 6,040,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "5.3",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "check_scope",
+            "severity": "ask",
+            "message": "Захиалгад байхгүй нэмэлт 3 мөр (Card reader motorized (сэлбэг) ATM-X6, Receipt printer thermal head (эд анги), Засвар үйлчилгээ, тохиргоо (инженерийн цаг)) нийт 6,040,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+            "clause": "5.3",
+            "data": {
+              "matches": {
+                "ATM ширхэгийн (4 ш)": 1
+              },
+              "missing": [],
+              "extra_lines": [
+                2,
+                3,
+                4
+              ],
+              "extra_subtotal": 6040000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "tool": "check_budget",
+      "input_summary": "13,720,000₮",
+      "output_summary": "Төсөвт багтсан: 13,720,000₮ ≤ 16,000,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "4.3",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "check_budget",
+            "severity": "ok",
+            "message": "Төсөвт багтсан: 13,720,000₮ ≤ 16,000,000₮.",
+            "clause": "4.3",
+            "data": {
+              "budget": 16000000.0,
+              "amount": 13720000.0,
+              "budget_line": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "tool": "method_by_amount",
+      "input_summary": "13,720,000₮",
+      "output_summary": "13,720,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+      "severity": "ok",
+      "decision": "Дүнгээр: Харьцуулалт",
+      "clause": "3.1",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "method_by_amount",
+            "severity": "ok",
+            "message": "13,720,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+            "clause": "3.1",
+            "data": {
+              "method": "Харьцуулалт"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "tool": "check_master_contract",
+      "input_summary": "Секьюр Банкинг ХХК / ATM ширхэгийн (4 ш)",
+      "output_summary": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.3",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "check_master_contract",
+            "severity": "ok",
+            "message": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+            "clause": "9.4.3",
+            "data": {
+              "category": "ATM ширхэгийн (4 ш)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "tool": "classify_condition",
+      "input_summary": "1 нотлох баримт",
+      "output_summary": "Нөхцөл 3: Анхны нийлүүлэгч (итгэл дунд)",
+      "severity": "ok",
+      "decision": "Тусгай нөхцөл",
+      "clause": "3.6",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "condition_no": 3,
+        "condition_name": "Анхны нийлүүлэгч",
+        "confidence": "medium",
+        "reasons": [
+          "Анхны гэрээ (Секьюр Банкинг ХХК) болон сэлбэг/засварын худалдан авалт.",
+          "Гэрээнд нийлүүлэгчийг цорын ганц эрх бүхий засварын төв гэж заасан."
+        ],
+        "gaps": [
+          "Анх нийлүүлсэн бараатай ижил эсэхийг шалгана уу."
+        ],
+        "fallback_method": null,
+        "details": [
+          {
+            "code": "same_goods_check",
+            "text": "Анх нийлүүлсэн бараатай ижил эсэхийг шалгана уу.",
+            "ev": 0
+          }
+        ],
+        "evidence_index": 0,
+        "candidates": [
+          {
+            "ev": 0,
+            "condition_no": 3,
+            "confidence": "medium",
+            "gaps": [
+              "same_goods_check"
+            ]
+          }
+        ],
+        "rerun": false
+      }
+    },
+    {
+      "step": 11,
+      "tool": "ai_review",
+      "input_summary": "0 асуулт",
+      "output_summary": "Дүрмээр бүгд шийдэгдсэн, AI дуудаагүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {}
+    },
+    {
+      "step": 12,
+      "tool": "draft_justification",
+      "input_summary": "нөхцөл 3",
+      "output_summary": "Карт, төлбөр тооцооны газар нэгж ATM 4 ширхэгийн сэлбэг засвар хийлгэх, эд анги солих зорилгоор Cash dispenser pick module (сэлбэг) ATM-X6 болон дагалдах 3 зүйлийг Секьюр Банкинг ХХК-аас худалдан авна. Нотолгоо: Секьюр Банкинг ХХК 2023.04.18-ны албан бичиг. Иймд журмын 3.6-д заасан 3-р нөхцөл \"Анхн…",
+      "severity": "ok",
+      "decision": "",
+      "clause": "3.6",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {}
+    },
+    {
+      "step": 13,
+      "tool": "build_sheet_lines",
+      "input_summary": "4 мөр",
+      "output_summary": "4 мөр; Дүн 12,472,727.32, НӨАТ 1,247,272.68, Нийт 13,720,000.00",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {}
+    },
+    {
+      "step": 14,
+      "tool": "price_history",
+      "input_summary": "4 мөр",
+      "output_summary": "Архивт ижил барааны өмнөх үнэ олдсонгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.4",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "price_history",
+            "severity": "ok",
+            "message": "Архивт ижил барааны өмнөх үнэ олдсонгүй.",
+            "clause": "9.4.4",
+            "data": {
+              "hits": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "tool": "check_contract_required",
+      "input_summary": "SB-Q-2026-077",
+      "output_summary": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.1 машин, тоног төхөөрөмж; 9.3.3 баталгаат хугацаатай бараа).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.3",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "check_contract_required",
+            "severity": "ok",
+            "message": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.1 машин, тоног төхөөрөмж; 9.3.3 баталгаат хугацаатай бараа).",
+            "clause": "9.3",
+            "data": {
+              "required": true,
+              "subclauses": [
+                "9.3.1",
+                "9.3.3"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "tool": "lookup_approvers",
+      "input_summary": "13,720,000₮, Карт, төлбөр тооцооны газар",
+      "output_summary": "1. Газрын удирдлага (Батлах); 3. Хэлтсийн удирдлага (Санал оруулах); -. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Хянах); -. ХА-ын хэлтсийн захирал (Хянах); -. Захиалагч нэгжийн ажилтан (Бэлтгэх)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "approvers": [
+          {
+            "order": 1,
+            "role": "Газрын удирдлага",
+            "action": "Батлах",
+            "sheet_row": "Баталсан",
+            "name": ""
+          },
+          {
+            "order": 3,
+            "role": "Хэлтсийн удирдлага",
+            "action": "Санал оруулах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": null,
+            "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+            "action": "Хянах",
+            "sheet_row": "Төсөв хянасан",
+            "name": "Ч. Дагвасүмбэрэл"
+          },
+          {
+            "order": null,
+            "role": "ХА-ын хэлтсийн захирал",
+            "action": "Хянах",
+            "sheet_row": "ХА хянасан",
+            "name": "Н. Цолмонгэрэл"
+          },
+          {
+            "order": null,
+            "role": "Захиалагч нэгжийн ажилтан",
+            "action": "Бэлтгэх",
+            "sheet_row": "Бэлтгэсэн",
+            "name": "М. Ариунбол, ATM хариуцсан ажилтан"
+          }
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "tool": "check_approver_conflict",
+      "input_summary": "5 батлагч",
+      "output_summary": "Журмын 4.2-аар 13,720,000₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Газрын удирдлага. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "4.2",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "findings": [
+          {
+            "check": "check_approver_conflict",
+            "severity": "ask",
+            "message": "Журмын 4.2-аар 13,720,000₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Газрын удирдлага. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+            "clause": "4.2",
+            "data": {
+              "journal_role": "Санхүү хариуцсан захирал",
+              "matrix_roles": [
+                "Газрын удирдлага"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "tool": "gate",
+      "input_summary": "0 шийдэх зүйл",
+      "output_summary": "Шийдэх зүйл алга — батлалт руу илгээж болно.",
+      "severity": "ok",
+      "decision": "Батлалт руу илгээнэ",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "blockers": []
+      }
+    },
+    {
+      "step": 19,
+      "tool": "fill_sheet",
+      "input_summary": "загвар",
+      "output_summary": "Хуудас бөглөгдлөө: out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {}
+    },
+    {
+      "step": 20,
+      "tool": "checkpoint_1",
+      "input_summary": "Бэлтгэсэн ажилтан",
+      "output_summary": "Зөвшөөрсөн (auto, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {}
+    },
+    {
+      "step": 21,
+      "tool": "checkpoint_2",
+      "input_summary": "ХА мэргэжилтэн",
+      "output_summary": "Зөвшөөрсөн (auto, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {}
+    },
+    {
+      "step": 22,
+      "tool": "route_approval",
+      "input_summary": "1/3. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Ч. Дагвасүмбэрэл) — Хянах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "order": null,
+        "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+        "action": "Хянах",
+        "sheet_row": "Төсөв хянасан",
+        "name": "Ч. Дагвасүмбэрэл",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 23,
+      "tool": "route_approval",
+      "input_summary": "2/3. Хэлтсийн удирдлага — Санал оруулах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "order": 3,
+        "role": "Хэлтсийн удирдлага",
+        "action": "Санал оруулах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 24,
+      "tool": "route_approval",
+      "input_summary": "3/3. Газрын удирдлага — Батлах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {
+        "order": 1,
+        "role": "Газрын удирдлага",
+        "action": "Батлах",
+        "sheet_row": "Баталсан",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 25,
+      "tool": "fill_sheet",
+      "input_summary": "загвар",
+      "output_summary": "Хуудас бөглөгдлөө: out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:55",
+      "data": {}
+    }
+  ],
+  "summary": {
+    "condition": "3. Анхны нийлүүлэгч",
+    "confidence": "medium",
+    "amount": 13720000.0,
+    "method": "Тусгай нөхцөл",
+    "flags": 0,
+    "asks": 2,
+    "blockers": [],
+    "approved": true,
+    "outcome": "Батлагдсан",
+    "judgement": ""
+  },
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "М. Ариунбол, ATM хариуцсан ажилтан",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    }
+  ],
+  "outputs": {
+    "sheet": "out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "archive": null
+  }
+}

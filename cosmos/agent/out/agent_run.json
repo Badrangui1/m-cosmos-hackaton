@@ -1,0 +1,549 @@
+{
+  "review": {
+    "verdict": "Тусгай нөхцөл тогтоогдсонгүй. Доорх зүйлийг шийдэх эсвэл Харьцуулалт аргаар явуулна.",
+    "fix": 3,
+    "check": 0,
+    "cards": [
+      {
+        "level": "fix",
+        "title": "Албан бичиг Монголыг хамраагүй",
+        "answer": "Албан бичиг Монголд хамаарахгүй байна (Kazakhstan and Kyrgyzstan).",
+        "evidence": [
+          {
+            "file": "Kyoden_letter_PRINTEK.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc\\evidence_Kyoden_letter_PRINTEK.pdf",
+            "page": 1,
+            "where": "1-р хуудас",
+            "text": "Ltd. (“Kyoden”) is a wholly owned subsidiary of Kyoden Corporation and is responsible for the sale of Kyoden brand products in Kazakhstan and Kyrgyzstan (“Territory”) directly or through its authorised partners.",
+            "mark": "(“Territory”)",
+            "role": "Нотлох баримт"
+          }
+        ],
+        "compare": [
+          {
+            "label": "Нутаг дэвсгэр",
+            "need": "Монгол",
+            "have": "Kazakhstan and Kyrgyzstan"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Монголыг хамарсан албан бичиг авах."
+        ],
+        "rule": {
+          "clause": "3.6",
+          "text": "Тусгай нөхцөл — доорх нөхцөлд нэг нийлүүлэгчээс; тендер, харьцуулалтыг аль болох илүүд үзнэ. Нотлох баримтыг шийдвэрийн хуудасны хавсралтаар хадгална."
+        },
+        "check": "classify_condition",
+        "code": "territory",
+        "id": "i1"
+      },
+      {
+        "level": "fix",
+        "title": "Үнийн саналын хугацаа 28 хоногийн өмнө дууссан",
+        "answer": "Санал 2026-10-20-нд гарсан, 14 хоног хүчинтэй.",
+        "evidence": [
+          {
+            "file": "Uniin sanal Принтек.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc\\sanal_Uniin sanal Принтек.pdf",
+            "page": 1,
+            "where": "1-р хуудас",
+            "text": "Огноо: 10/20/2026 … ХҮЧИНТЭЙ ХУГАЦАА: 14 Хоног",
+            "mark": "ХҮЧИНТЭЙ ХУГАЦАА: 14 Хоног",
+            "role": "Үнийн санал"
+          }
+        ],
+        "compare": [
+          {
+            "label": "Хүчинтэй байх ёстой",
+            "need": "2026.12.01 хүртэл",
+            "have": "2026-11-03 хүртэл"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Нийлүүлэгчээс шинэ огноотой үнийн санал авах."
+        ],
+        "rule": {
+          "clause": "8.4",
+          "text": "ХА, бүртгэлийн мэргэжилтэн шийдвэр гарахаас өмнө хянана: арга зөв эсэх, үнийн санал бүрэн авагдсан эсэх, онооны үр дүн шийдвэртэй нийцэж буй эсэх."
+        },
+        "check": "check_validity",
+        "code": "",
+        "id": "i2"
+      },
+      {
+        "level": "fix",
+        "title": "Захиалсан зүйл үнийн саналд алга",
+        "answer": "Даалгаварт байгаа Canon саналын аль ч мөрөнд таарсангүй.",
+        "evidence": [
+          {
+            "file": "Uniin sanal Принтек.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc\\sanal_Uniin sanal Принтек.pdf",
+            "page": 1,
+            "where": "",
+            "text": "",
+            "mark": "",
+            "role": "Үнийн санал"
+          }
+        ],
+        "compare": [
+          {
+            "label": "Захиалсан",
+            "need": "Canon",
+            "have": "Kyoden TASKalfa 3554ci color multifunction copier; Хувилагчийн суурь тавиур"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Санал дутуу эсэхийг шалгаж, нийлүүлэгчээс бүрэн санал авах.",
+          "Эсвэл бараа өөр нэрээр бичигдсэн бол хүсэлтийг засах."
+        ],
+        "rule": {
+          "clause": "5.3",
+          "text": "Батлагдсан төсвийн хүрээнд зүйлийн загвар, төрөл, хугацааг ГЗ эсвэл Санхүү хариуцсан захирлын зөвшөөрлөөр өөрчилж болно."
+        },
+        "check": "check_scope",
+        "code": "",
+        "id": "i3"
+      }
+    ],
+    "notes": [
+      "AI шалгалт ажиллаагүй (COSMOS_AI=0: AI шалгалт унтраалттай.) Дүгнэлтийг зөвхөн дүрмээр гаргасан."
+    ],
+    "evidence": [
+      {
+        "file": "Kyoden_letter_PRINTEK.pdf",
+        "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc\\evidence_Kyoden_letter_PRINTEK.pdf",
+        "kind": "Онцгой эрхийн албан бичиг",
+        "used": false,
+        "detail": "Kyoden Document Solutions Pte. Ltd. → PRINTEK LLC, 2027.01.19 хүртэл",
+        "level": "flag",
+        "text": "Хамгийн ойр баримт боловч нөхцөл 2-ийг тогтоож чадсангүй — Албан бичиг Монголыг хамраагүй."
+      }
+    ]
+  },
+  "agent": "cosmos-special-conditions",
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc",
+  "started_at": "2026-12-16T16:12:12",
+  "finished_at": "2026-12-16T16:12:20",
+  "today": "2026-12-01",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_request",
+      "input_summary": "маягт",
+      "output_summary": "Нэгж: Оффис менежмент; зориулалт: Салбарт Canon принтер авах; төсөв: 50,000,000₮",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "unit": "Оффис менежмент",
+        "purpose": "Салбарт Canon принтер авах",
+        "requested_items": [
+          "Canon"
+        ],
+        "budget_amount": 50000000.0,
+        "budgeted": true,
+        "preparer": "Б. Номин, Захиргааны ажилтан",
+        "budget_reviewer": "Ч. Дагвасүмбэрэл",
+        "procurement_reviewer": "Н. Цолмонгэрэл",
+        "source_file": "",
+        "confirmed_matches": {}
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_quote",
+      "input_summary": "sanal_Uniin sanal Принтек.pdf",
+      "output_summary": "Принтек ХХК, №PR-00921, 2 мөр, нийт 21,260,000₮ (НӨАТ-тэй)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "supplier": "Принтек ХХК",
+        "supplier_aliases": [
+          "Принтек",
+          "ПРИНТЕК ХХК",
+          "PRINTEK LLC",
+          "PRINTEK"
+        ],
+        "number": "PR-00921",
+        "quote_date": "2026-10-20",
+        "validity_days": 14,
+        "lines": [
+          {
+            "no": 1,
+            "name": "Kyoden TASKalfa 3554ci color multifunction copier",
+            "spec": "- A3 color, 35 ppm\n- Duplex, DP-7140 feeder\n- Delivery, installation included",
+            "qty": 2.0,
+            "unit_price": 10450000.0,
+            "total": 20900000.0,
+            "warranty": "12 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 2,
+            "name": "Хувилагчийн суурь тавиур",
+            "spec": "",
+            "qty": 2.0,
+            "unit_price": 180000.0,
+            "total": 360000.0,
+            "warranty": "1 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          }
+        ],
+        "subtotal": 21260000.0,
+        "discount_pct": 0.0,
+        "discount_amount": 0.0,
+        "total": 21260000.0,
+        "vat_included": true,
+        "payment_terms": "Нийлүүлсний дараа 100%",
+        "signer": "А. Тэмүүлэн",
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc\\sanal_Uniin sanal Принтек.pdf"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_evidence",
+      "input_summary": "evidence_Kyoden_letter_PRINTEK.pdf",
+      "output_summary": "exclusivity: Kyoden Document Solutions Pte. Ltd. → PRINTEK LLC, хүчинтэй 2027-01-19",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "kind": "exclusivity",
+        "issuer": "Kyoden Document Solutions Pte. Ltd.",
+        "issuer_is_manufacturer": true,
+        "beneficiary": "PRINTEK LLC",
+        "territory": "Kazakhstan and Kyrgyzstan",
+        "product_categories": [
+          "Multifunction Copier",
+          "Laser Printer",
+          "Toner Consumables"
+        ],
+        "issued": "2026-01-20",
+        "valid_until": "2027-01-19",
+        "exclusive": true,
+        "key_quotes": [
+          "PRINTEK LLC (“Distributor”) is currently our sole and exclusive distributor of the Kyoden",
+          "wholly owned subsidiary of Kyoden Corporation and is responsible for the sale",
+          "valid until 19 January 2027 or the termination of the agreement,"
+        ],
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc\\evidence_Kyoden_letter_PRINTEK.pdf",
+        "price_cap_pct": null,
+        "previous_amount": null,
+        "confirmed_products": {},
+        "text_chars": 1080
+      }
+    },
+    {
+      "step": 4,
+      "tool": "check_math",
+      "input_summary": "санал №PR-00921",
+      "output_summary": "Үнийн саналын тооцоо зөв: 2 мөр, дүн 21,260,000₮, хөнгөлөлт 0%, нийт 21,260,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "findings": [
+          {
+            "check": "check_math",
+            "severity": "ok",
+            "message": "Үнийн саналын тооцоо зөв: 2 мөр, дүн 21,260,000₮, хөнгөлөлт 0%, нийт 21,260,000₮.",
+            "clause": "8.4",
+            "data": {
+              "subtotal": 21260000.0,
+              "total": 21260000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "check_validity",
+      "input_summary": "2026-10-20, 14 хоног",
+      "output_summary": "Үнийн саналын хугацаа 2026.11.03-нд дууссан (28 хоногийн өмнө). Нийлүүлэгчээс шинэчилсэн үнийн санал авна уу.",
+      "severity": "flag",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "findings": [
+          {
+            "check": "check_validity",
+            "severity": "flag",
+            "message": "Үнийн саналын хугацаа 2026.11.03-нд дууссан (28 хоногийн өмнө). Нийлүүлэгчээс шинэчилсэн үнийн санал авна уу.",
+            "clause": "8.4",
+            "data": {
+              "quote_date": "2026-10-20",
+              "expires": "2026-11-03",
+              "days_expired": 28
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "tool": "check_scope",
+      "input_summary": "Canon",
+      "output_summary": "Захиалсан зүйл үнийн саналд олдсонгүй: Canon.",
+      "severity": "flag",
+      "decision": "",
+      "clause": "5.3",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "findings": [
+          {
+            "check": "check_scope",
+            "severity": "flag",
+            "message": "Захиалсан зүйл үнийн саналд олдсонгүй: Canon.",
+            "clause": "5.3",
+            "data": {
+              "matches": {},
+              "missing": [
+                "Canon"
+              ],
+              "extra_lines": [
+                1,
+                2
+              ],
+              "extra_subtotal": 21260000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "tool": "check_budget",
+      "input_summary": "21,260,000₮",
+      "output_summary": "Төсөвт багтсан: 21,260,000₮ ≤ 50,000,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "4.3",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "findings": [
+          {
+            "check": "check_budget",
+            "severity": "ok",
+            "message": "Төсөвт багтсан: 21,260,000₮ ≤ 50,000,000₮.",
+            "clause": "4.3",
+            "data": {
+              "budget": 50000000.0,
+              "amount": 21260000.0,
+              "budget_line": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "tool": "method_by_amount",
+      "input_summary": "21,260,000₮",
+      "output_summary": "21,260,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+      "severity": "ok",
+      "decision": "Дүнгээр: Харьцуулалт",
+      "clause": "3.1",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "findings": [
+          {
+            "check": "method_by_amount",
+            "severity": "ok",
+            "message": "21,260,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+            "clause": "3.1",
+            "data": {
+              "method": "Харьцуулалт"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "tool": "check_master_contract",
+      "input_summary": "Принтек ХХК / Canon",
+      "output_summary": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.3",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "findings": [
+          {
+            "check": "check_master_contract",
+            "severity": "ok",
+            "message": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+            "clause": "9.4.3",
+            "data": {
+              "category": "Canon"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "tool": "classify_condition",
+      "input_summary": "1 нотлох баримт",
+      "output_summary": "Нөхцөл 2: Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол) (итгэл бага)",
+      "severity": "flag",
+      "decision": "Шилжүүлэх: Харьцуулалт",
+      "clause": "3.6",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "condition_no": 2,
+        "condition_name": "Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+        "confidence": "low",
+        "reasons": [
+          "Албан бичгийг үйлдвэрлэгч Kyoden Document Solutions Pte. Ltd. гаргасан.",
+          "Эрх авсан PRINTEK LLC нь үнийн санал өгсөн Принтек ХХК мөн.",
+          "Албан бичиг 2027.01.19 хүртэл хүчинтэй.",
+          "Kyoden TASKalfa 3554ci color multifunction copier → \"Multifunction Copier\" ангилалд багтана.",
+          "Хувилагчийн суурь тавиур → \"Multifunction Copier\" ангилалд багтана."
+        ],
+        "gaps": [
+          "Албан бичиг Монголд хамаарахгүй байна (Kazakhstan and Kyrgyzstan)."
+        ],
+        "fallback_method": "Харьцуулалт",
+        "details": [
+          {
+            "code": "territory",
+            "text": "Албан бичиг Монголд хамаарахгүй байна (Kazakhstan and Kyrgyzstan).",
+            "ev": 0,
+            "territory": "Kazakhstan and Kyrgyzstan"
+          }
+        ],
+        "evidence_index": 0,
+        "candidates": [
+          {
+            "ev": 0,
+            "condition_no": 2,
+            "confidence": "low",
+            "gaps": [
+              "territory"
+            ]
+          }
+        ],
+        "rerun": false
+      }
+    },
+    {
+      "step": 11,
+      "tool": "ai_review",
+      "input_summary": "1 асуулт",
+      "output_summary": "AI шалгалт алгассан: COSMOS_AI=0: AI шалгалт унтраалттай. Дүрмийн дүгнэлт хэвээр.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "match",
+            "text": "The unit asked for \"Canon\". Which quote line number delivers it? Answer yes with that line, or no if no line does.",
+            "docs": [
+              "Q"
+            ],
+            "target": {
+              "item": "Canon"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 12,
+      "tool": "precedent",
+      "input_summary": "0 ижил төстэй худалдан авалт",
+      "output_summary": "Өмнө ижил төстэй шийдвэр олдсонгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "findings": [
+          {
+            "check": "precedent",
+            "severity": "ok",
+            "message": "Өмнө ижил төстэй шийдвэр олдсонгүй.",
+            "clause": "",
+            "data": {
+              "cases": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 13,
+      "tool": "gate",
+      "input_summary": "3 шийдэх зүйл",
+      "output_summary": "Батлах боломжгүй: Албан бичиг Монголыг хамраагүй / Үнийн саналын хугацаа 28 хоногийн өмнө дууссан / Захиалсан зүйл үнийн саналд алга",
+      "severity": "flag",
+      "decision": "Батлалт руу илгээхгүй",
+      "clause": "",
+      "started_at": "2026-12-16T16:12:12",
+      "data": {
+        "blockers": [
+          "Албан бичиг Монголыг хамраагүй",
+          "Үнийн саналын хугацаа 28 хоногийн өмнө дууссан",
+          "Захиалсан зүйл үнийн саналд алга"
+        ]
+      }
+    },
+    {
+      "step": 14,
+      "tool": "checkpoint_1",
+      "input_summary": "Бэлтгэсэн ажилтан",
+      "output_summary": "Шилжүүлсэн: Харьцуулалт",
+      "severity": "human",
+      "decision": "сонголт 3",
+      "clause": "3.6",
+      "started_at": "2026-12-16T16:12:20",
+      "data": {}
+    }
+  ],
+  "summary": {
+    "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+    "confidence": "low",
+    "amount": null,
+    "method": "Харьцуулалт",
+    "flags": 4,
+    "asks": 1,
+    "blockers": [
+      "Албан бичиг Монголыг хамраагүй",
+      "Үнийн саналын хугацаа 28 хоногийн өмнө дууссан",
+      "Захиалсан зүйл үнийн саналд алга"
+    ],
+    "approved": false,
+    "outcome": "Шилжүүлсэн: Харьцуулалт",
+    "judgement": ""
+  },
+  "approvals": [],
+  "outputs": {
+    "sheet": null,
+    "archive": null
+  }
+}

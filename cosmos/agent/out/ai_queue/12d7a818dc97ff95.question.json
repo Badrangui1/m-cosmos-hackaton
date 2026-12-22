@@ -1,0 +1,52 @@
+{
+  "key": "12d7a818dc97ff95",
+  "created": "2026-12-15T18:55:36",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "unclear"
+              ]
+            },
+            "line": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "verdict",
+            "line",
+            "quote",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "answers"
+    ],
+    "additionalProperties": false
+  },
+  "system": "You review flagged parts of a bank procurement case (special-conditions purchase, M Bank, Mongolia). Answer every question only from the documents in the message. For each question return: id; verdict yes / no / unclear; line (the quote line number when the question asks for one, else 0); quote (text copied exactly, character for character, from one of the documents that supports the verdict; empty if there is none); note (one short sentence in Mongolian). If the documents do not say it, answer unclear. Do not guess and do not use outside knowledge.",
+  "prompt": "<document id=\"Q\">\nЗахиалгын зориулалт: Vantor server 2 серверийг авах\nЗахиалсан зүйлс: Vantor сервер server (2 ш)\nНийлүүлэгч: Эм Дата ХХК (Эм Дата, ЭМ ДАТА ХХК, MDATA LLC, MDATA)\nҮнийн саналын мөрүүд:\n  1. Vantor PowerNode R750 server /2x Xeon Gold, 512GB RAM/ |  | 2 ш\n  2. Rack суурилуулалт, тохиргоо |  | 2 ш\n  3. Vantor OpenManage Enterprise license |  | 2 ш\n</document>\n\n<document id=\"E1\">\n10 February 2026\nLetter of Certification\n1. Vantor Systems Singapore Pte. Ltd. (“Vantor”) is a wholly owned subsidiary of Vantor Systems Inc. and is\nresponsible for the sale of Vantor brand products in Mongolia (“Territory”) directly or through its authorised\npartners.\n2. We certify that MDATA LLC (“Distributor”) is currently our sole and exclusive distributor of the Vantor\nbrand products listed in the Schedule to this letter (“Products”) in the Territory pursuant to a distributorship\nagreement between Vantor and Distributor. No other party is authorised to import or resell the Products in\nthe Territory.\n3. Products purchased other than from our authorised channels are not covered by the Vantor warranty.\n4. This Letter of Certification is issued to facilitate the submission of sales proposals and is valid until 9\nFebruary 2027 or the termination of the agreement, whichever is the earlier.\nYours sincerely\nDaniel Koh\nRegional Director\nVantor Systems Singapore Pte. Ltd.\nSCHEDULE\nRack Server\nTower Server\nStorage Array\nServer Management Software\nNetworking Switch\n</document>\n\nQuestions:\nq1: Is quote line 3 \"Vantor OpenManage Enterprise license\" covered by the product schedule of E1? If yes, quote the schedule category.",
+  "answer_file": "12d7a818dc97ff95.answer.json"
+}

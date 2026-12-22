@@ -1,0 +1,155 @@
+{
+  "number": "ХА-2026-003",
+  "case_key": "31feb613599bd036",
+  "date": "2026-12-14",
+  "supplier": "Секьюр Банкинг ХХК",
+  "supplier_aliases": [
+    "Секьюр Банкинг",
+    "СЕКЬЮР БАНКИНГ ХХК",
+    "SECUREBANKING LLC",
+    "SECUREBANKING"
+  ],
+  "amount_incl_vat": 13720000.0,
+  "method": "Тусгай нөхцөл",
+  "condition": {
+    "no": 3,
+    "name": "Анхны нийлүүлэгч",
+    "confidence": "medium"
+  },
+  "unit": "Карт, төлбөр тооцооны газар",
+  "purpose": "ATM 4 ширхэгийн сэлбэг засвар хийлгэх, эд анги солих",
+  "lines": [
+    {
+      "name": "Cash dispenser pick module (сэлбэг) ATM-X6",
+      "qty": 4.0,
+      "unit": "ш",
+      "unit_price": 1920000.0,
+      "total": 7680000.0
+    },
+    {
+      "name": "Card reader motorized (сэлбэг) ATM-X6",
+      "qty": 4.0,
+      "unit": "ш",
+      "unit_price": 860000.0,
+      "total": 3440000.0
+    },
+    {
+      "name": "Receipt printer thermal head (эд анги)",
+      "qty": 4.0,
+      "unit": "ш",
+      "unit_price": 310000.0,
+      "total": 1240000.0
+    },
+    {
+      "name": "Засвар үйлчилгээ, тохиргоо (инженерийн цаг)",
+      "qty": 16.0,
+      "unit": "ш",
+      "unit_price": 85000.0,
+      "total": 1360000.0
+    }
+  ],
+  "discount_pct": 0.0,
+  "approvers": [
+    {
+      "order": 1,
+      "role": "Газрын удирдлага",
+      "action": "Батлах",
+      "sheet_row": "Баталсан",
+      "name": ""
+    },
+    {
+      "order": 3,
+      "role": "Хэлтсийн удирдлага",
+      "action": "Санал оруулах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": null,
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "action": "Хянах",
+      "sheet_row": "Төсөв хянасан",
+      "name": "Ч. Дагвасүмбэрэл"
+    },
+    {
+      "order": null,
+      "role": "ХА-ын хэлтсийн захирал",
+      "action": "Хянах",
+      "sheet_row": "ХА хянасан",
+      "name": "Н. Цолмонгэрэл"
+    },
+    {
+      "order": null,
+      "role": "Захиалагч нэгжийн ажилтан",
+      "action": "Бэлтгэх",
+      "sheet_row": "Бэлтгэсэн",
+      "name": "М. Ариунбол, ATM хариуцсан ажилтан"
+    }
+  ],
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "М. Ариунбол, ATM хариуцсан ажилтан",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    }
+  ],
+  "judgement": "",
+  "status": "Батлагдсан",
+  "evidence": [
+    {
+      "kind": "original_contract",
+      "issuer": "Секьюр Банкинг ХХК",
+      "beneficiary": "Секьюр Банкинг ХХК",
+      "valid_until": "2030-04-17",
+      "file": "Anhny_geree_ATM_2023.pdf"
+    }
+  ],
+  "evidence_valid_until": "2030-04-17",
+  "files": [
+    "Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "Uniin sanal Секьюр Банкинг.pdf",
+    "Anhny_geree_ATM_2023.pdf",
+    "agent_run.json"
+  ],
+  "sha256": {
+    "Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx": "ddaec0fb9e386744c3e9e3a55aad8a82e197eccdbf61595f9aec9941e661f344",
+    "Uniin sanal Секьюр Банкинг.pdf": "177075ad624b6b34e9d90d98fe97ad28331cb6b0022aae3b20f960b515b588d1",
+    "Anhny_geree_ATM_2023.pdf": "9a262b72a5cf2e72ffa14b1ad8c0d474db1a031ec59d42aa06df00f4ba8a62a9",
+    "agent_run.json": "7962eedb0aa3df237ca96bd90cf5b8e706a7cd7ba5ba44c6be00fffe91e7bde3"
+  }
+}

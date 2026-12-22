@@ -1,0 +1,128 @@
+{
+  "key": "31feb613599bd036",
+  "date": "2026-12-14",
+  "status": "approved",
+  "outcome": "Батлагдсан",
+  "unit": "Карт, төлбөр тооцооны газар",
+  "purpose": "ATM 4 ширхэгийн сэлбэг засвар хийлгэх, эд анги солих",
+  "requested_items": [
+    "ATM ширхэгийн (4 ш)"
+  ],
+  "supplier": "Секьюр Банкинг ХХК",
+  "supplier_aliases": [
+    "Секьюр Банкинг",
+    "СЕКЬЮР БАНКИНГ ХХК",
+    "SECUREBANKING LLC",
+    "SECUREBANKING"
+  ],
+  "manufacturer": "Секьюр Банкинг ХХК",
+  "items": [
+    {
+      "name": "Cash dispenser pick module (сэлбэг) ATM-X6",
+      "qty": 4.0,
+      "unit": "ш",
+      "unit_price": 1920000.0,
+      "total": 7680000.0
+    },
+    {
+      "name": "Card reader motorized (сэлбэг) ATM-X6",
+      "qty": 4.0,
+      "unit": "ш",
+      "unit_price": 860000.0,
+      "total": 3440000.0
+    },
+    {
+      "name": "Receipt printer thermal head (эд анги)",
+      "qty": 4.0,
+      "unit": "ш",
+      "unit_price": 310000.0,
+      "total": 1240000.0
+    },
+    {
+      "name": "Засвар үйлчилгээ, тохиргоо (инженерийн цаг)",
+      "qty": 16.0,
+      "unit": "ш",
+      "unit_price": 85000.0,
+      "total": 1360000.0
+    }
+  ],
+  "amount": 13720000.0,
+  "discount_pct": 0.0,
+  "condition_no": 3,
+  "condition": "3. Анхны нийлүүлэгч",
+  "confidence": "medium",
+  "method": "Тусгай нөхцөл",
+  "fallback": null,
+  "blockers": [],
+  "checks": [
+    "Анх нийлүүлсэн бараатай ижил эсэхийг шалгах",
+    "Захиалгад ороогүй 3 мөр саналд байна",
+    "Батлах эрх: журам, эрх шилжүүлэх матриц өөр"
+  ],
+  "judgement": "",
+  "returned_by": null,
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "М. Ариунбол, ATM хариуцсан ажилтан",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    }
+  ],
+  "archive_number": "ХА-2026-003",
+  "evidence": [
+    {
+      "kind": "original_contract",
+      "issuer": "Секьюр Банкинг ХХК",
+      "beneficiary": "Секьюр Банкинг ХХК",
+      "valid_until": "2030-04-17",
+      "exclusive": true,
+      "file": "Anhny_geree_ATM_2023.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\08_atm_spare_parts_original_supplier",
+  "first_at": "2026-12-16T10:41:21",
+  "last_at": "2026-12-16T10:41:21",
+  "attempts": [
+    {
+      "at": "2026-12-16T10:41:21",
+      "outcome": "Батлагдсан",
+      "status": "approved"
+    }
+  ]
+}

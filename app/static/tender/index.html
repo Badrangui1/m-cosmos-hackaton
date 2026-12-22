@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Харьцуулалт · AI шинжилгээ</title>
+<link rel="stylesheet" href="/dash/dash.css?v=28">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Design tokens (THJ Security dark) ──────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg0:       #0a0b0d;
+  --bg0-1:     #0e1526;
+  --bg0-2:     #151d33;
+  --bg0-3:     #1f2430;
+
+  /* Glass (white-based for dark bg) */
+  --glass:     255 255 255;
+
+  /* Card */
+  --card-bg:   var(--card);
+  --card-sh:   inset 0 1px 0 0 rgba(255,255,255,.06), 0 24px 60px -32px rgba(0,0,0,.7);
+
+  /* Borders */
+  --rule:      rgba(255,255,255,.1);
+  --rule-hot:  rgba(255,255,255,.18);
+
+  /* Surfaces / fills */
+  --surface:   rgba(255,255,255,.04);
+  --surface-2: rgba(255,255,255,.07);
+  --surface-3: rgba(255,255,255,.11);
+
+  /* Typography */
+  --paper:        #dcd9d2;
+  --paper-strong: #f2f4f5;
+  --paper-dim:    #a3aab1;
+  --paper-faint:  #a3aab1;
+
+  /* Primary (M-Bank teal) */
+  --ac:           #2ee0a8;
+  --ac-s:         #5ceabf;
+  --ac-soft:      rgba(60,193,152,.13);
+  --ac-line:      rgba(60,193,152,.38);
+
+  /* Signal / error (THJ orange) */
+  --signal:       #ff9b90;
+  --signal-s:     #ff8466;
+  --signal-soft:  rgba(255,107,74,.14);
+  --signal-line:  rgba(255,107,74,.42);
+  --sage:         #2ee0a8;
+  --sage-soft:    rgba(79,209,139,.16);
+  --amber:        #ffd27a;
+  --amber-soft:   rgba(245,165,36,.15);
+  --stone-soft:   rgba(140,147,163,.16);
+
+  /* Radii */
+  --radius:    16px;
+  --radius-sm: 12px;
+  --radius-xs: 12px;
+
+  /* Ease */
+  --ease-out:  cubic-bezier(.16, 1, .3, 1);
+
+  /* Header */
+  --header-bg: rgba(11,17,32,.88);
+
+  font-family: Manrope, system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--paper-strong);
+}
+
+html, body {
+  background-color: #000f0a;
+  background-image: url(/bg.svg?v=4);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  background-attachment: fixed;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s, color .3s;
+}
+
+/* ── Mouse glow ──────────────────────────────────────────────────────────── */
+
+[x-cloak] { display: none !important; }
+.page { max-width: 860px; margin: 0 auto; }
+.page { padding: 32px 0 140px; }
+
+/* ── Header ──────────────────────────────────────────────────────────────── */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--rule);
+  background: var(--header-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+.site-header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark {
+  width: 28px; height: 28px; border-radius: 8px;
+  background: var(--ac); display: flex; align-items: center; justify-content: center;
+  font-family: Manrope, sans-serif;
+  font-weight: 700; font-size: 11px; color: #031a12; letter-spacing: -.5px;
+  box-shadow: 0 0 0 1px var(--ac-line), 0 4px 14px var(--ac-soft);
+}
+.logo-text { line-height: 1.2; }
+.logo-name {
+  font-family: Manrope, sans-serif;
+  font-size: 12px; font-weight: 600; color: var(--paper-strong); letter-spacing: -.01em;
+}
+.logo-sub  { font-size: 10.5px; color: var(--paper-faint); letter-spacing: .01em; }
+
+/* Theme toggle */
+.theme-toggle {
+  width: 34px; height: 34px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(var(--glass)/.06);
+  border: 1px solid rgba(var(--glass)/.12);
+  cursor: pointer; color: var(--paper-dim);
+  transition: background .14s, border-color .14s, color .14s;
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  background: rgba(var(--glass)/.1);
+  border-color: rgba(var(--glass)/.22);
+  color: var(--paper-strong);
+}
+
+/* Step tracker */
+.steps { display: flex; align-items: center; gap: 3px; }
+.step-pill {
+  display: flex; align-items: center; gap: 6px;
+  padding: 4px 10px 4px 6px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; color: var(--paper-faint);
+  transition: all .15s;
+}
+.step-pill.active {
+  background: var(--ac-soft);
+  border: 1px solid var(--ac-line);
+  color: var(--ac);
+}
+.step-pill.done { color: var(--sage); }
+.step-num {
+  width: 20px; height: 20px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700;
+  background: var(--surface); color: var(--paper-faint);
+  font-family: Manrope, monospace;
+}
+.step-pill.active .step-num { background: var(--ac); color: #031a12; }
+.step-pill.done .step-num   { background: var(--sage-soft); color: var(--sage); }
+.step-label { display: none; }
+@media (min-width: 480px) { .step-label { display: inline; } }
+.step-sep { width: 14px; height: 1px; background: var(--rule); margin: 0 1px; }
+
+/* ── Card ────────────────────────────────────────────────────────────────── */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--rule);
+  box-shadow: var(--card-sh);
+  border-radius: var(--radius);
+  backdrop-filter: blur(10px);
+  transition: border-color .15s;
+}
+.card-pad { padding: 24px; }
+
+/* ── Typography ──────────────────────────────────────────────────────────── */
+.heading {
+  font-family: Manrope, sans-serif;
+  font-size: 17px; font-weight: 500; color: var(--paper-strong);
+  letter-spacing: -.02em; line-height: 1.35;
+}
+.sub { font-size: 13px; color: var(--paper-dim); margin-top: 5px; line-height: 1.6; }
+.label {
+  font-family: Manrope, monospace;
+  font-size: 10px; font-weight: 500; letter-spacing: .1em;
+  color: var(--paper-faint); text-transform: uppercase;
+  font-synthesis: none;
+}
+.mono { font-family: Manrope, monospace; font-synthesis: none; }
+
+/* ── Inputs ──────────────────────────────────────────────────────────────── */
+textarea, input[type=text], input[type=date], input[type=number] {
+  width: 100%;
+  background: rgba(var(--glass) / .06);
+  border: 1px solid rgba(var(--glass) / .12);
+  border-radius: var(--radius-sm);
+  color: var(--paper-strong); font-family: inherit; font-size: 14px;
+  padding: 10px 12px; resize: none; outline: none;
+  transition: border-color .14s, background-color .14s;
+  min-height: 42px;
+}
+textarea { font-family: Manrope, monospace; font-size: 12.5px; line-height: 1.75; min-height: unset; }
+textarea:focus, input[type=text]:focus, input[type=date]:focus, input[type=number]:focus {
+  border-color: var(--signal);
+  outline: none;
+}
+input[type=date]::-webkit-calendar-picker-indicator {
+  filter: invert(55%) sepia(5%) saturate(300%) hue-rotate(180deg);
+  cursor: pointer; opacity: .55;
+}
+input[type=date]::-webkit-calendar-picker-indicator:hover { opacity: 1; }
+input[type=date]::-webkit-datetime-edit { color: var(--paper-strong); }
+input[type=date]::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+::placeholder { color: var(--paper-faint); }
+
+/* ── Percentage widget ───────────────────────────────────────────────────── */
+.pct-wrap {
+  display: flex; align-items: center;
+  background: rgba(var(--glass) / .06); border: 1px solid rgba(var(--glass) / .12);
+  border-radius: var(--radius-xs); overflow: hidden;
+  flex-shrink: 0; transition: border-color .14s;
+}
+.pct-wrap:focus-within { border-color: var(--signal); }
+.pct-wrap input[type=number] {
+  width: 48px; background: none; border: none; outline: none;
+  color: var(--signal); font-family: Manrope, monospace;
+  font-size: 13px; font-weight: 600; text-align: right;
+  padding: 8px 4px 8px 10px; box-shadow: none; min-height: unset;
+  font-synthesis: none;
+}
+.pct-wrap input[type=number]:focus { box-shadow: none; border-color: transparent; }
+.pct-wrap input[type=number]::-webkit-inner-spin-button,
+.pct-wrap input[type=number]::-webkit-outer-spin-button { -webkit-appearance: none; }
+.pct-sym {
+  font-size: 12px; font-weight: 600; color: var(--paper-faint);
+  padding: 0 8px 0 2px; font-family: Manrope, monospace; font-synthesis: none;
+}
+.pct-total {
+  display: flex; align-items: center; justify-content: flex-end;
+  gap: 6px; padding: 6px 2px 2px; font-size: 12px;
+}
+.pct-total-num {
+  font-family: Manrope, monospace; font-weight: 700; font-size: 13px;
+  transition: color .2s; font-synthesis: none;
+}
+
+/* ── Buttons ─────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 40px; padding: 0 16px; border-radius: var(--radius-xs);
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  border: 1px solid rgba(var(--glass) / .12);
+  background: rgba(var(--glass) / .05);
+  color: var(--paper-dim);
+  font-family: inherit;
+  transition: background-color .14s, border-color .14s, color .14s;
+  line-height: 1; white-space: nowrap;
+}
+.btn:disabled { opacity: .38; cursor: not-allowed; }
+.btn:not(:disabled):hover {
+  background: rgba(var(--glass) / .09);
+  border-color: rgba(var(--glass) / .2);
+  color: var(--paper-strong);
+}
+.btn-primary {
+  background: var(--ac); color: #031a12;
+  border-color: var(--ac);
+  box-shadow: 0 0 0 1px var(--ac-line), 0 4px 16px var(--ac-soft);
+}
+.btn-primary:not(:disabled):hover {
+  background: var(--ac-s); border-color: var(--ac-s);
+  color: #031a12;
+  box-shadow: 0 0 0 1px rgba(60,193,152,.45), 0 6px 20px rgba(60,193,152,.22);
+}
+.btn-ghost {
+  background: rgba(var(--glass) / .05);
+  color: var(--paper-dim);
+  border-color: rgba(var(--glass) / .12);
+}
+.btn-sm   { height: 32px; padding: 0 12px; font-size: 12.5px; }
+.btn-link {
+  background: none; border: none; color: var(--signal);
+  font-size: 12px; cursor: pointer; padding: 0; font-family: inherit; font-weight: 500;
+}
+.btn-link:hover { opacity: .72; }
+.btn-remove {
+  background: none; border: 1px solid transparent; color: var(--paper-faint);
+  padding: 4px 8px; border-radius: 6px; font-size: 12px;
+  cursor: pointer; font-family: inherit; transition: all .14s; height: auto;
+}
+.btn-remove:hover { color: var(--signal); border-color: var(--signal-soft); background: var(--signal-soft); }
+
+/* ── Pill / badge ────────────────────────────────────────────────────────── */
+.pill {
+  font-family: Manrope, monospace; font-synthesis: none;
+  font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: 4px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
+  line-height: 1; white-space: nowrap;
+  background: var(--stone-soft); color: var(--paper-dim);
+}
+.pill-ok   { background: var(--sage-soft);   color: var(--sage);   }
+.pill-warn { background: var(--amber-soft);  color: var(--amber);  }
+.pill-err  { background: var(--signal-soft); color: var(--signal); }
+.pill-muted{ background: var(--stone-soft);  color: var(--paper-faint); }
+
+/* ── Company row ─────────────────────────────────────────────────────────── */
+.company-block { padding: 16px; border-bottom: 1px solid var(--rule); }
+.company-block:last-child { border-bottom: none; }
+.company-row-top {
+  display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;
+}
+.company-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+@media (max-width: 520px) { .company-fields { grid-template-columns: 1fr; } }
+
+/* ── Dropzone ────────────────────────────────────────────────────────────── */
+.dropzone {
+  position: relative; border: 1.5px dashed rgba(var(--glass) / .18);
+  border-radius: var(--radius-sm); padding: 16px 12px;
+  text-align: center; cursor: pointer;
+  transition: border-color .14s, background .14s;
+  min-height: 76px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.dropzone input[type=file] {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.dropzone:hover, .dropzone.over { border-color: var(--ac); background: var(--ac-soft); }
+.dropzone.filled { border-color: var(--sage); border-style: solid; background: var(--sage-soft); }
+.dz-icon { font-size: 18px; margin-bottom: 4px; }
+.dz-text { font-size: 12px; color: var(--paper-dim); }
+.dz-hint { font-size: 11px; color: var(--paper-faint); margin-top: 2px; }
+.dropzone.filled .dz-text { color: var(--sage); font-weight: 600; }
+.dropzone.filled .dz-hint { color: rgba(79,209,139,.55); }
+
+/* ── Import bar ──────────────────────────────────────────────────────────── */
+.import-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 11px 14px; margin-bottom: 14px;
+  background: var(--surface); border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+}
+.import-bar-desc { font-size: 12.5px; color: var(--paper-dim); }
+.import-bar-desc strong { color: var(--paper-strong); font-weight: 600; }
+
+/* ── Progress ────────────────────────────────────────────────────────────── */
+.prog-track { height: 2px; background: var(--surface-3); border-radius: 2px; overflow: hidden; }
+.prog-fill  { height: 100%; background: var(--ac); border-radius: 2px; transition: width .5s var(--ease-out); }
+.prog-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 0; border-bottom: 1px solid var(--rule); font-size: 13px;
+}
+.prog-row:last-child { border-bottom: none; }
+
+/* ── Results ─────────────────────────────────────────────────────────────── */
+.result-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px;
+  margin-top: 20px;
+}
+.result-tile {
+  padding: 18px 16px; border-radius: var(--radius-sm);
+  border: 1px solid var(--rule); background: var(--surface);
+  cursor: pointer; transition: border-color .15s, background .15s;
+  box-shadow: var(--card-sh);
+}
+.result-tile:hover { border-color: var(--rule-hot); background: var(--surface-2); }
+.result-tile.selected { border-color: var(--ac-line); background: var(--ac-soft); }
+.result-tile.failed { border-color: rgba(255,107,74,.35); }
+.score-num {
+  font-family: Manrope, sans-serif;
+  font-size: 34px; font-weight: 500; letter-spacing: -1px; line-height: 1;
+  margin-bottom: 2px;
+}
+.score-track { height: 2px; background: var(--rule); border-radius: 2px; margin: 10px 0 8px; overflow: hidden; }
+.score-fill  { height: 100%; border-radius: 2px; transition: width .9s var(--ease-out); }
+.tile-name   { font-size: 13px; font-weight: 600; color: var(--paper-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+.tile-label  { font-size: 11.5px; }
+
+/* ── Detail card ─────────────────────────────────────────────────────────── */
+.detail-header {
+  padding: 18px 20px; border-bottom: 1px solid var(--rule);
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+}
+.detail-left { display: flex; align-items: flex-start; gap: 14px; }
+.detail-score {
+  font-family: Manrope, sans-serif;
+  font-size: 28px; font-weight: 500; letter-spacing: -.5px; line-height: 1;
+  min-width: 60px; padding-top: 2px;
+}
+.detail-name    { font-size: 15px; font-weight: 700; color: var(--paper-strong); letter-spacing: -.02em; }
+.detail-summary { font-size: 12.5px; color: var(--paper-dim); margin-top: 4px; max-width: 500px; line-height: 1.6; }
+.crit-pill      { font-family: Manrope, monospace; font-size: 10px; font-synthesis: none; }
+
+.issues-bar {
+  padding: 10px 20px; border-bottom: 1px solid rgba(255,107,74,.15);
+  background: linear-gradient(to right, rgba(255,107,74,.06), transparent);
+  font-size: 12px; color: var(--paper-dim);
+}
+.issues-bar span { color: var(--signal); }
+
+/* ── Requirement row ─────────────────────────────────────────────────────── */
+.req-row {
+  display: grid; grid-template-columns: 18px 1fr;
+  gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--rule);
+}
+.req-row:last-child { border-bottom: none; }
+.req-dot {
+  width: 18px; height: 18px; border-radius: 50%; margin-top: 2px; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 8px; font-weight: 800;
+}
+.dot-ok   { background: var(--sage-soft);   color: var(--sage); }
+.dot-part { background: var(--amber-soft);  color: var(--amber); }
+.dot-fail { background: var(--signal-soft); color: var(--signal); }
+.req-text { font-size: 13px; font-weight: 600; color: var(--paper-strong); line-height: 1.45; }
+.req-meta { display: flex; align-items: center; gap: 8px; margin-top: 7px; flex-wrap: wrap; }
+.req-pct  { font-family: Manrope, monospace; font-size: 12px; font-weight: 500; font-synthesis: none; }
+.req-bar  { height: 2px; background: var(--rule); border-radius: 2px; overflow: hidden; margin: 8px 0 6px; }
+.req-bar-fill { height: 100%; border-radius: 2px; transition: width .7s var(--ease-out); }
+.note {
+  font-size: 12px; color: var(--paper-dim); padding: 8px 11px;
+  border-left: 2px solid; border-radius: 0 6px 6px 0; margin-top: 7px; line-height: 1.6;
+}
+.note-ok   { border-color: var(--sage);   background: var(--sage-soft); }
+.note-fail { border-color: var(--signal); background: var(--signal-soft); }
+.edit-btn {
+  background: none; border: none; font-size: 11.5px; color: var(--ac);
+  cursor: pointer; padding: 0; margin-top: 8px; font-family: inherit; font-weight: 500;
+}
+.edit-btn:hover { opacity: .72; }
+.edit-area {
+  width: 100%; background: rgba(var(--glass) / .06); border: 1px solid rgba(var(--glass) / .12);
+  border-radius: 10px; color: var(--paper-strong); font-family: Manrope, monospace;
+  font-size: 12px; padding: 8px 11px; resize: none; outline: none;
+  height: 68px; margin-top: 7px; transition: border-color .14s;
+  font-synthesis: none;
+}
+.edit-area:focus { border-color: var(--signal); }
+
+/* ── Reanalyze bar ───────────────────────────────────────────────────────── */
+.reanl-bar {
+  padding: 12px 20px; border-top: 1px solid var(--rule);
+  background: var(--surface); border-radius: 0 0 var(--radius) var(--radius);
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+}
+.reanl-hint { font-size: 11.5px; color: var(--paper-faint); }
+.reanl-hint.on { color: var(--signal); }
+
+/* ── Error block ─────────────────────────────────────────────────────────── */
+.err-block {
+  margin: 20px; padding: 16px 18px;
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--signal-soft); border: 1px solid rgba(255,107,74,.22);
+  border-radius: var(--radius-sm);
+}
+.err-icon {
+  width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+  background: rgba(255,107,74,.18); color: var(--signal);
+  display: flex; align-items: center; justify-content: center; font-size: 13px;
+}
+.err-title { font-size: 13px; font-weight: 600; color: var(--signal); }
+.err-msg   { font-size: 12px; color: var(--paper-dim); margin-top: 3px; }
+
+/* ── Form error ──────────────────────────────────────────────────────────── */
+.form-err {
+  font-size: 12px; color: var(--signal); margin-top: 10px;
+  display: flex; align-items: center; gap: 5px;
+}
+
+/* ── Spinner ─────────────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid rgba(var(--glass) / .14); border-top-color: var(--signal);
+  animation: spin .65s linear infinite; display: inline-block;
+}
+.spin-sm { width: 13px; height: 13px; border-width: 2px; }
+@keyframes pop { 0%,100%{opacity:1} 50%{opacity:.35} }
+.pulsing { animation: pop 1.5s ease-in-out infinite; }
+
+/* ── Footer ──────────────────────────────────────────────────────────────── */
+footer {
+  text-align: center; font-size: 11px; color: var(--paper-faint);
+  padding: 20px 0 48px; letter-spacing: .05em;
+  font-family: Manrope, monospace; font-synthesis: none;
+  text-transform: uppercase;
+}
+</style>
+</head>
+
+<body x-data="app()" x-cloak>
+
+
+<!-- ══ HEADER ════════════════════════════════════════════════════════════════ -->
+<div class="wrap">
+<header></header>
+<nav class="tabs" id="tabs" aria-label="Үндсэн цэс"></nav>
+<div class="hero"><div><h2>Харьцуулалт: AI шинжилгээ</h2><p>Нийлүүлэгчийн баримтыг харьцуулалтын шаардлагатай тулгаж оноо гаргана.</p></div>
+    <div class="steps">
+      <template x-for="(label, i) in steps" :key="i">
+        <div style="display:flex;align-items:center;gap:4px;">
+          <div class="step-pill" :class="step>i+1 ? 'done' : step===i+1 ? 'active' : ''">
+            <div class="step-num">
+              <template x-if="step > i+1">✓</template>
+              <template x-if="step <= i+1"><span x-text="i+1"></span></template>
+            </div>
+            <span class="step-label" x-text="label"></span>
+          </div>
+          <div x-show="i < steps.length-1" class="step-sep"></div>
+        </div>
+      </template>
+    </div>
+</div>
+</div>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════════════════════ -->
+<main class="wrap page">
+
+<!-- ─── STEP 1 ───────────────────────────────────────────────────────────── -->
+<div x-show="step === 1">
+  <div class="card card-pad">
+    <span class="label" style="display:block;margin-bottom:12px;">Алхам 1 — Шаардлага</span>
+    <div class="heading" style="margin-bottom:16px;">Харьцуулалтын мэдээлэл</div>
+
+    <!-- Төсөв + огноо -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:20px;">
+      <div>
+        <div class="label" style="margin-bottom:5px;">Харьцуулалтын төсөв ₮</div>
+        <input type="text" x-model="budget" placeholder="30,000,000">
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:5px;">Эхлэх огноо</div>
+        <input type="date" x-model="dateStart">
+      </div>
+      <div>
+        <div class="label" style="margin-bottom:5px;">Дуусах огноо</div>
+        <input type="date" x-model="dateEnd">
+      </div>
+    </div>
+
+    <!-- Шаардлагууд -->
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+      <div class="label">Шаардлагууд</div>
+      <button class="btn-link" @click="loadExample()">↗ жишээ ачаалах</button>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:6px;">
+      <template x-for="(req, i) in reqList" :key="i">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="mono" style="font-size:11px;color:var(--paper-faint);min-width:18px;text-align:right;"
+                x-text="i+1+'.'"></span>
+          <input type="text" x-model="req.text"
+                 :placeholder="`${i+1}-р шаардлага…`"
+                 style="flex:1;"
+                 @keydown.enter.prevent="addReqAfter(i)">
+          <div class="pct-wrap">
+            <input type="number" min="0" max="100"
+                   :value="req.pct || ''"
+                   placeholder="0"
+                   @input="clampPct(i, $event.target.value)">
+            <span class="pct-sym">%</span>
+          </div>
+          <button class="btn-remove" x-show="reqList.length > 1"
+                  @click="removeReq(i)" style="padding:5px 9px;">✕</button>
+        </div>
+      </template>
+    </div>
+
+    <div class="pct-total">
+      <span style="color:var(--paper-faint);">Нийт:</span>
+      <span class="pct-total-num"
+            :style="`color:${reqTotal===100?'var(--sage)':reqTotal>100?'var(--signal)':'var(--amber)'}`"
+            x-text="reqTotal+'%'"></span>
+      <span x-show="reqTotal !== 100" style="color:var(--paper-faint);font-size:11px;"
+            x-text="reqTotal > 100 ? '— 100%-аас хэтэрсэн' : `— ${100-reqTotal}% үлдсэн`"></span>
+    </div>
+
+    <button class="btn btn-ghost btn-sm" @click="addNewReq()"
+            style="margin-top:4px;">+ Шаардлага нэмэх</button>
+
+    <div style="display:flex;justify-content:flex-end;margin-top:16px;">
+      <button class="btn btn-primary" @click="step=2"
+              :disabled="!reqList.some(r=>r.text.trim()) || reqTotal !== 100">
+        Үргэлжлүүлэх →
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── STEP 2 ───────────────────────────────────────────────────────────── -->
+<div x-show="step === 2">
+
+  <div class="import-bar">
+    <div class="import-bar-desc">
+      <strong>Folder-оос автоматаар нэмэх</strong> —
+      ZIP бүрийн нэр компанийн нэр болно
+    </div>
+    <button class="btn btn-ghost btn-sm" @click="$refs.folderIn.click()">
+      ↗ Folder
+    </button>
+    <input type="file" x-ref="folderIn" webkitdirectory multiple
+           style="display:none" @change="importFromFolder($event)">
+  </div>
+
+  <div class="card" style="overflow:hidden;">
+    <template x-for="(c, i) in companies" :key="i">
+      <div class="company-block">
+        <div class="company-row-top">
+          <span class="label" x-text="`Байгууллага ${i+1}`"></span>
+          <button x-show="companies.length > 1" class="btn-remove"
+                  @click="removeCompany(i)">Хасах</button>
+        </div>
+        <div class="company-fields">
+          <input x-model="c.name" type="text" placeholder="Байгууллагын нэр">
+          <div class="dropzone" :class="c.file ? 'filled' : ''"
+               @dragover.prevent="$el.classList.add('over')"
+               @dragleave="$el.classList.remove('over')"
+               @drop.prevent="handleDrop($event,i);$el.classList.remove('over')"
+               @click="$el.querySelector('input[type=file]').click()">
+            <input type="file" accept=".zip,application/zip,application/x-zip-compressed"
+                   style="display:none" @change="handleFile($event,i)">
+            <div x-show="!c.file">
+              <div class="dz-icon">📦</div>
+              <div class="dz-text">ZIP файл сонгох</div>
+              <div class="dz-hint">эсвэл чирч оруулах</div>
+            </div>
+            <div x-show="c.file">
+              <div style="font-size:17px;margin-bottom:4px;">✓</div>
+              <div class="dz-text" x-text="c.fileName"></div>
+              <div class="dz-hint mono" x-text="formatSize(c.fileSize)"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+    <div style="padding:12px 16px;">
+      <button class="btn btn-ghost btn-sm" @click="addCompany()">+ Байгууллага нэмэх</button>
+    </div>
+  </div>
+
+  <div x-show="formError" class="form-err" x-text="'⚠ ' + formError"></div>
+
+  <div style="display:flex;justify-content:space-between;margin-top:16px;">
+    <button class="btn btn-ghost" @click="step=1">← Буцах</button>
+    <button class="btn btn-primary" @click="submitAnalysis()" :disabled="submitting">
+      <span x-text="submitting ? 'Илгээж байна…' : 'Шинжлэх'"></span>
+      <span x-show="submitting" class="spin spin-sm"></span>
+    </button>
+  </div>
+</div>
+
+
+<!-- ─── STEP 3 ───────────────────────────────────────────────────────────── -->
+<div x-show="step === 3">
+  <div class="card card-pad" style="text-align:center;padding:52px 24px;">
+    <div class="spin" style="margin:0 auto 28px;"></div>
+    <div class="heading" style="margin-bottom:6px;">Шинжилж байна…</div>
+    <div class="sub" style="margin-bottom:30px;max-width:380px;margin-inline:auto;">
+      Claude шаардлагуудыг нийлүүлэгч бүрийн баримт бичигтэй харьцуулж байна
+    </div>
+    <div class="prog-track" style="margin-bottom:28px;">
+      <div class="prog-fill"
+           :style="`width:${progress.total ? Math.round(progress.progress/progress.total*100) : 0}%`">
+      </div>
+    </div>
+    <div style="text-align:left;max-width:380px;margin:0 auto;">
+      <template x-for="c in progress.companies" :key="c.name">
+        <div class="prog-row">
+          <span style="color:var(--paper-strong);" x-text="c.name"></span>
+          <span class="pill"
+                :class="c.status==='done'?'pill-ok':c.status==='analyzing'?'pill-muted pulsing':c.status==='error'?'pill-err':'pill-muted'"
+                x-text="c.status==='done'?'дууслаа':c.status==='analyzing'?'шинжилж байна':c.status==='error'?'алдаа':'хүлээж байна'">
+          </span>
+        </div>
+      </template>
+    </div>
+  </div>
+</div>
+
+
+<!-- ─── STEP 4 ───────────────────────────────────────────────────────────── -->
+<div x-show="step === 4">
+
+  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:4px;flex-wrap:wrap;">
+    <div>
+      <div class="heading">Үнэлгээний үр дүн</div>
+      <div class="sub" x-text="`${results.length} байгууллагын шинжилгээ дууслаа`"></div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn btn-ghost" :href="`/api/tender/export/${jobId}`" target="_blank"
+         style="text-decoration:none;" title="Excel тайлан татах">
+        ↓ Excel тайлан
+      </a>
+      <button class="btn btn-ghost" @click="reset()">↺ Шинэ харьцуулалт</button>
+    </div>
+  </div>
+
+  <!-- Score tiles -->
+  <div class="result-grid">
+    <template x-for="c in results" :key="c.name">
+      <div class="result-tile"
+           :class="[expandedCompany===c.name?'selected':'', c.status==='error'?'failed':'']"
+           @click="expandedCompany = expandedCompany===c.name ? null : c.name">
+
+        <template x-if="c.status === 'error'">
+          <div>
+            <div class="score-num" style="color:var(--signal);font-size:30px;">—</div>
+            <div class="score-track"><div class="score-fill" style="width:0;background:var(--signal)"></div></div>
+            <div class="tile-name" x-text="c.name"></div>
+            <div class="tile-label" style="color:var(--signal);">Шинжилгээ амжилтгүй</div>
+          </div>
+        </template>
+
+        <template x-if="c.status !== 'error'">
+          <div>
+            <div class="score-num" :style="`color:${scoreColor(c.result?.overall_score)}`"
+                 x-text="(c.result?.overall_score||0)+'%'"></div>
+            <div class="score-track">
+              <div class="score-fill" :style="`width:${c.result?.overall_score||0}%;background:${scoreColor(c.result?.overall_score)}`"></div>
+            </div>
+            <div class="tile-name" x-text="c.name"></div>
+            <div class="tile-label" :style="`color:${scoreColor(c.result?.overall_score)}`"
+                 x-text="statusText(c.result?.overall_score)"></div>
+          </div>
+        </template>
+
+      </div>
+    </template>
+  </div>
+
+  <!-- Detail panel -->
+  <template x-for="c in results" :key="c.name">
+    <div x-show="expandedCompany === c.name" class="card" style="margin-top:14px;overflow:hidden;">
+
+      <!-- Error -->
+      <template x-if="c.status === 'error'">
+        <div class="err-block">
+          <div class="err-icon">!</div>
+          <div>
+            <div class="err-title" x-text="c.name"></div>
+            <div class="err-msg" x-text="c.result?.critical_issues?.[0] || 'Шинжилгээ амжилтгүй боллоо'"></div>
+          </div>
+        </div>
+      </template>
+
+      <!-- Result -->
+      <template x-if="c.status !== 'error'">
+        <div>
+
+          <div class="detail-header">
+            <div class="detail-left">
+              <div class="detail-score" :style="`color:${scoreColor(c.result?.overall_score)}`"
+                   x-text="(c.result?.overall_score||0)+'%'"></div>
+              <div>
+                <div class="detail-name" x-text="c.name"></div>
+                <div class="detail-summary" x-text="c.result?.summary"></div>
+              </div>
+            </div>
+            <div x-show="c.result?.critical_issues?.length">
+              <span class="pill pill-err crit-pill">
+                ⚠ <span x-text="c.result?.critical_issues?.length + ' асуудал'"></span>
+              </span>
+            </div>
+          </div>
+
+          <div x-show="c.result?.critical_issues?.length" class="issues-bar">
+            <template x-for="issue in c.result?.critical_issues" :key="issue">
+              <div style="margin-bottom:2px;"><span>·</span> <span x-text="issue"></span></div>
+            </template>
+          </div>
+
+          <div class="req-list">
+            <template x-for="req in c.result?.requirements" :key="req.id">
+              <div class="req-row">
+                <div class="req-dot"
+                     :class="req.status==='fully_met'?'dot-ok':req.status==='partially_met'?'dot-part':'dot-fail'"
+                     x-text="req.status==='fully_met'?'✓':req.status==='partially_met'?'~':'✗'">
+                </div>
+                <div>
+                  <div class="req-text" x-text="`${req.id}. ${req.text}`"></div>
+                  <div class="req-bar">
+                    <div class="req-bar-fill" :style="`width:${req.score}%;background:${scoreColor(req.score)}`"></div>
+                  </div>
+                  <div class="req-meta">
+                    <span class="req-pct" :style="`color:${scoreColor(req.score)}`" x-text="req.score+'%'"></span>
+                    <span class="pill"
+                          :class="req.status==='fully_met'?'pill-ok':req.status==='partially_met'?'pill-warn':'pill-err'"
+                          x-text="req.status==='fully_met'?'Бүрэн':'Хэсэгчлэн'">
+                    </span>
+                  </div>
+                  <div x-show="req.evidence" class="note note-ok" x-text="req.evidence"></div>
+                  <div x-show="req.issues"   class="note note-fail" x-text="req.issues"></div>
+                  <div x-show="req.can_edit && req.status !== 'fully_met'">
+                    <button class="edit-btn" @click="toggleEdit(c.name, req.id)"
+                            x-text="isEditing(c.name,req.id) ? '↑ хаах' : '+ нэмэлт мэдээлэл оруулах'">
+                    </button>
+                    <div x-show="isEditing(c.name, req.id)">
+                      <textarea class="edit-area"
+                                :placeholder="`#${req.id} шаардлагад холбоотой нэмэлт мэдээлэл…`"
+                                @input="setEdit(c.name, req.id, $event.target.value)"></textarea>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <div class="reanl-bar">
+            <span class="reanl-hint" :class="hasEdits(c.name)?'on':''"
+                  x-text="hasEdits(c.name) ? 'Засвар оруулсан — дахин шинжилнэ' : 'Засварлаад дахин шинжилж болно'">
+            </span>
+            <button class="btn btn-primary btn-sm"
+                    @click="reanalyze(c.name)"
+                    :disabled="!hasEdits(c.name) || reanalyzing===c.name">
+              <span x-show="reanalyzing===c.name" class="spin spin-sm"></span>
+              <span x-text="reanalyzing===c.name ? 'Шинжилж байна…' : 'Дахин шинжлэх'"></span>
+            </button>
+          </div>
+
+        </div>
+      </template>
+    </div>
+  </template>
+
+</div><!-- /step 4 -->
+</main>
+
+<footer class="wrap">Харьцуулалтын AI шинжилгээ · Powered by Claude AI</footer>
+
+<!-- ══ ALPINE ══════════════════════════════════════════════════════════════ -->
+<script src="/dash/common.js?v=4"></script>
+<script>frame("tender").catch(() => {});</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<script>
+function app() {
+  return {
+    step: 1,
+    steps: ['Шаардлага', 'Байгуул.', 'Шинжилж байна', 'Үр дүн'],
+    reqList: [{text: '', pct: 100}],
+    budget: '',
+    dateStart: '',
+    dateEnd: '',
+    companies: [{ name: '', file: null, fileName: '', fileSize: 0 }],
+    jobId: null,
+    progress: { status: 'idle', progress: 0, total: 0, companies: [] },
+    results: [],
+    expandedCompany: null,
+    editData: {},
+    reanalyzing: null,
+    submitting: false,
+    formError: '',
+    get reqTotal() {
+      return this.reqList.reduce((s, r) => s + (parseInt(r.pct) || 0), 0);
+    },
+    clampPct(i, raw) {
+      const val  = Math.max(0, parseInt(raw) || 0);
+      const old  = parseInt(this.reqList[i].pct) || 0;
+      const diff = val - old;
+      if (diff === 0) return;
+
+      if (i === 0) {
+        const otherSum = this.reqList.reduce((s, r, j) => j ? s + (parseInt(r.pct) || 0) : s, 0);
+        this.reqList[0].pct = Math.max(0, Math.min(val, 100 - otherSum));
+      } else {
+        // Үргэлж эхний шаардлагаас хас/нэм
+        const first    = parseInt(this.reqList[0].pct) || 0;
+        const newFirst = first - diff;
+        if (newFirst < 0) {
+          this.reqList[i].pct   = old + first;
+          this.reqList[0].pct   = 0;
+        } else {
+          this.reqList[i].pct   = val;
+          this.reqList[0].pct   = newFirst;
+        }
+      }
+    },
+    addNewReq() {
+      const rem = Math.max(0, 100 - this.reqTotal);
+      this.reqList.push({text: '', pct: rem});
+    },
+    addReqAfter(i) {
+      const rem = Math.max(0, 100 - this.reqTotal);
+      this.reqList.splice(i + 1, 0, {text: '', pct: rem});
+      this.$nextTick(() => {
+        const inputs = this.$el.querySelectorAll('.req-row-text');
+        if (inputs[i + 1]) inputs[i + 1].focus();
+      });
+    },
+    removeReq(i) {
+      this.reqList.splice(i, 1);
+    },
+
+    scoreColor(s) {
+      if (s == null) return '#7e889e';
+      if (s >= 80) return '#4fd18b';
+      if (s >= 50) return '#f5a524';
+      return '#ff6b4a';
+    },
+    statusText(s) {
+      if (s == null) return '';
+      if (s >= 80) return 'Шаардлага хангасан';
+      if (s >= 50) return 'Хэсэгчлэн хангасан';
+      return 'Хангаагүй';
+    },
+    formatSize(b) {
+      if (!b) return '';
+      if (b < 1024) return b + ' B';
+      if (b < 1048576) return (b/1024).toFixed(1) + ' KB';
+      return (b/1048576).toFixed(1) + ' MB';
+    },
+
+    importFromFolder(e) {
+      const files = Array.from(e.target.files).filter(f => f.name.toLowerCase().endsWith('.zip'));
+      if (!files.length) return;
+      const filled = files.map(f => ({ name: f.name.replace(/\.zip$/i,''), file:f, fileName:f.name, fileSize:f.size }));
+      this.companies = [...this.companies.filter(c => c.file), ...filled];
+      e.target.value = '';
+    },
+    addCompany()    { this.companies.push({ name:'', file:null, fileName:'', fileSize:0 }); },
+    removeCompany(i){ this.companies.splice(i, 1); },
+    handleFile(e, i) {
+      const f = e.target.files[0];
+      if (f) { this.companies[i].file=f; this.companies[i].fileName=f.name; this.companies[i].fileSize=f.size; }
+    },
+    handleDrop(e, i) {
+      const f = e.dataTransfer.files[0];
+      if (f && f.name.endsWith('.zip')) { this.companies[i].file=f; this.companies[i].fileName=f.name; this.companies[i].fileSize=f.size; }
+    },
+
+    async submitAnalysis() {
+      this.formError = '';
+      for (const [i, c] of this.companies.entries()) {
+        if (!c.name.trim()) { this.formError = `${i+1}-р байгууллагын нэр оруулаагүй.`; return; }
+        if (!c.file)        { this.formError = `"${c.name}" байгууллагын ZIP оруулаагүй.`; return; }
+      }
+      if (this.companies.length < 3) {
+        const ok = confirm('Хамгийн багадаа 3 байгууллага шаардлагатай. Үргэлжлүүлэх үү?');
+        if (!ok) return;
+      }
+      this.submitting = true;
+      const filtered = this.reqList.filter(r => r.text.trim());
+      const requirements = filtered
+        .map((r, i) => `${i+1}. ${r.text.trim()} [Жин: ${r.pct}%]`)
+        .join('\n');
+      const weights = filtered.map(r => parseInt(r.pct) || 0);
+      const fd = new FormData();
+      fd.append('requirements', requirements);
+      fd.append('req_weights', JSON.stringify(weights));
+      fd.append('budget', this.budget.replace(/[,\s]/g, ''));
+      fd.append('date_start', this.dateStart);
+      fd.append('date_end', this.dateEnd);
+      for (const c of this.companies) {
+        fd.append('company_names', c.name.trim());
+        fd.append('zip_files', c.file);
+      }
+      try {
+        const r = await fetch('/api/tender/analyze', { method:'POST', body:fd, headers:{'X-Requested-With':'shha'} });
+        if (!r.ok) { const e = await r.json(); throw new Error(e.detail || 'Алдаа'); }
+        const { job_id } = await r.json();
+        this.jobId = job_id; this.submitting = false; this.step = 3;
+        this._startSSE(job_id);
+      } catch(e) { this.formError = e.message; this.submitting = false; }
+    },
+
+    _startSSE(jobId) {
+      const es = new EventSource(`/api/tender/progress/${jobId}`);
+      es.onmessage = (e) => {
+        const d = JSON.parse(e.data);
+        this.progress = d;
+        if (d.status === 'done') {
+          es.close();
+          this.results = d.companies;
+          this.expandedCompany = d.companies[0]?.name ?? null;
+          this.step = 4;
+        }
+      };
+      es.onerror = () => {
+        es.close();
+        if (this.step === 3) { this.formError = 'Холболт тасарлаа.'; this.step = 2; }
+      };
+    },
+
+    isEditing(co, id)  { return this.editData[co]?.hasOwnProperty(id) ?? false; },
+    toggleEdit(co, id) {
+      if (!this.editData[co]) this.editData[co] = {};
+      if (this.editData[co].hasOwnProperty(id)) delete this.editData[co][id];
+      else this.editData[co][id] = '';
+    },
+    setEdit(co, id, v) {
+      if (!this.editData[co]) this.editData[co] = {};
+      this.editData[co][id] = v;
+    },
+    hasEdits(co) {
+      const e = this.editData[co];
+      return e ? Object.values(e).some(v => v.trim().length > 0) : false;
+    },
+    async reanalyze(name) {
+      const edits = this.editData[name] || {};
+      const filled = Object.fromEntries(Object.entries(edits).filter(([,v]) => v.trim()));
+      if (!Object.keys(filled).length) return;
+      this.reanalyzing = name;
+      const fd = new FormData();
+      fd.append('job_id', this.jobId);
+      fd.append('company_name', name);
+      fd.append('edited_sections', JSON.stringify(filled));
+      try {
+        const r = await fetch('/api/tender/reanalyze', { method:'POST', body:fd, headers:{'X-Requested-With':'shha'} });
+        if (!r.ok) throw new Error('Дахин шинжлэх амжилтгүй');
+        const result = await r.json();
+        const c = this.results.find(x => x.name === name);
+        if (c) c.result = result;
+        this.editData[name] = {};
+      } catch(e) { alert(e.message); }
+      finally { this.reanalyzing = null; }
+    },
+
+    loadExample() {
+      const texts = [
+        'Ерөнхий инженертэй байх (мэргэшсэн, 5+ жилийн туршлагатай)',
+        'Оффис заслын ижил төстэй ажлыг сүүлийн 3 жилд 3+ удаа хийсэн байх',
+        '14 хоногт багтаан гүйцэтгэх боломжтой байх',
+        'Баталгаат хугацаа: хамгийн багадаа 1 жил (12 сар)',
+        'Байгууллагын ерөнхий хариуцлагын даатгал (50 сая+ үнэлгээтэй)',
+        'ХАБЭА-н ажилтантай байх',
+        'Материал, цалин, тээвэр, татвар бүгд үнэнд багтсан байх',
+        'Барилга угсралт, дотоод заслын тусгай зөвшөөрөлтэй байх',
+      ];
+      const base = Math.floor(100 / texts.length);
+      const rem  = 100 - base * texts.length;
+      this.reqList = texts.map((text, i) => ({text, pct: base + (i < rem ? 1 : 0)}));
+    },
+
+    reset() {
+      this.step=1; this.reqList=[{text:'',pct:100}]; this.budget=''; this.dateStart=''; this.dateEnd='';
+      this.companies=[{name:'',file:null,fileName:'',fileSize:0}];
+      this.jobId=null;
+      this.progress={status:'idle',progress:0,total:0,companies:[]};
+      this.results=[]; this.expandedCompany=null;
+      this.editData={}; this.reanalyzing=null;
+      this.submitting=false; this.formError='';
+    },
+  };
+}
+</script>
+</body>
+</html>

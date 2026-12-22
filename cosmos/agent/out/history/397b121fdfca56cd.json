@@ -1,0 +1,154 @@
+{
+  "key": "397b121fdfca56cd",
+  "date": "2026-12-01",
+  "status": "approved",
+  "outcome": "Батлагдсан",
+  "unit": "Оффис менежмент",
+  "purpose": "Canon printer 1 өнгөт 1 харыг авах",
+  "requested_items": [
+    "Canon өнгөт принтер",
+    "Canon хар принтер"
+  ],
+  "supplier": "Ай Ти Зон ХХК",
+  "supplier_aliases": [
+    "Ай Ти Зон",
+    "АЙ ТИ ЗОН ХХК",
+    "ITZONE LLC",
+    "ITZONE"
+  ],
+  "manufacturer": "Canon Singapore Pte. Ltd.",
+  "items": [
+    {
+      "name": "Canon imageFORCE C3130",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 23044900.0,
+      "total": 23044900.0
+    },
+    {
+      "name": "Canon imageRUNNER ADVANCE DX 4935i",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 21839900.0,
+      "total": 21839900.0
+    },
+    {
+      "name": "Canon Pedestal 59x69x25 /Хувилагчын модон суурь/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 145000.0,
+      "total": 290000.0
+    },
+    {
+      "name": "Software: Canon uniFLOW Cloud",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 2014800.0,
+      "total": 4029600.0
+    },
+    {
+      "name": "Micard reader /Ажлын үнэмлэх уншигч/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 1394000.0,
+      "total": 2788000.0
+    },
+    {
+      "name": "uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 550000.0,
+      "total": 1100000.0
+    }
+  ],
+  "amount": 47252236.0,
+  "discount_pct": 11.0,
+  "condition_no": 2,
+  "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+  "confidence": "medium",
+  "method": "Тусгай нөхцөл",
+  "fallback": "Харьцуулалт",
+  "blockers": [],
+  "checks": [
+    "Эрх бүхий борлуулагч цөөн эсэхийг ХА мэргэжилтэн үнэлнэ",
+    "Дагалдах бараа албан бичгийн жагсаалтад шууд нэрлэгдээгүй",
+    "Захиалгад ороогүй 4 мөр саналд байна",
+    "Төсөв тодорхойгүй",
+    "Төлбөрийн нөхцөл үнийн саналд алга",
+    "Батлах эрх: журам, эрх шилжүүлэх матриц өөр"
+  ],
+  "judgement": "DEMO: Canon-ий Монгол дахь албан ёсны борлуулагч цөөн гэж үзэв (бодит үнэлгээг ХА мэргэжилтэн энд бичнэ).",
+  "returned_by": null,
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Б. Номин, Захиргааны ажилтан",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "DEMO: Canon-ий Монгол дахь албан ёсны борлуулагч цөөн гэж үзэв (бодит үнэлгээг ХА мэргэжилтэн энд бичнэ).",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "ХН хариуцсан захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    }
+  ],
+  "archive_number": "ХА-2026-001",
+  "evidence": [
+    {
+      "kind": "distributor_letter",
+      "issuer": "Canon Singapore Pte. Ltd.",
+      "beneficiary": "ITZONE LLC",
+      "valid_until": "2027-03-31",
+      "exclusive": false,
+      "file": "Letter of Certification_ITZone  (Canon).pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\M Hackaton Procurement\\Тусгай нөхцөл даалгавар",
+  "first_at": "2026-12-16T10:41:18",
+  "last_at": "2026-12-16T10:41:18",
+  "attempts": [
+    {
+      "at": "2026-12-16T10:41:18",
+      "outcome": "Батлагдсан",
+      "status": "approved"
+    }
+  ]
+}

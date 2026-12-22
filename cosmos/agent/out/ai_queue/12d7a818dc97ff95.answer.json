@@ -1,0 +1,13 @@
+﻿{
+    "answered":  "2026-12-15T18:56:59",
+    "by":  "Claude (Claude Code session)",
+    "answers":  [
+                    {
+                        "verdict":  "yes",
+                        "quote":  "Server Management Software",
+                        "id":  "q1",
+                        "note":  "Vantor OpenManage Enterprise нь серверийн удирдлагын программ тул \u0027Server Management Software\u0027 ангилалд багтана.",
+                        "line":  0
+                    }
+                ]
+}

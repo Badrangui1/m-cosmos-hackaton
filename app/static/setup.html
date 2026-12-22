@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тохиргоо · Шууд худалдан авалт</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="wrap">
+  <header><h1>Шууд худалдан авалт · Тохиргоо</h1></header>
+  <main>
+    <form class="card" id="f">
+      <h2>Өгөгдлийн сангийн холболт</h2>
+      <div class="grid">
+        <label>Host<input name="host" value="localhost" required></label>
+        <label>Port<input name="port" value="5432" inputmode="numeric" maxlength="5" required></label>
+        <label>Database<input name="dbname" value="shha" required></label>
+        <label>Schema<input name="schema_name" value="public" pattern="[a-z_][a-z0-9_]*" maxlength="63" title="Жижиг латин үсэг, тоо, доогуур зураас" required></label>
+        <label>User<input name="user" value="postgres" required></label>
+        <label>Password<input name="password" type="password" autocomplete="off"></label>
+      </div>
+      <div class="row">
+        <button type="button" id="test">Холболт шалгах</button>
+        <button class="pri" id="create">Хүснэгт үүсгэх</button>
+      </div>
+    </form>
+    <div id="out" role="status"></div>
+  </main>
+</div>
+<script src="/setup.js"></script>
+</body>
+</html>

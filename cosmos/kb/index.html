@@ -1,0 +1,715 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Procurement agent knowledge base</title>
+<meta name="claude:search" content="Team knowledge base for a procurement-automation hackathon challenge. A home screen of large dark tiles opens sections: the procurement rules (журам) as chapter dropdowns with search, a process route from request to archive, approval thresholds on an amount ruler, the three sample assignments with the client's field requirements, open questions, and the hackathon scope (mock-tool prototype, approval checkpoint, Agent Run). Works like a team wiki or briefing pack.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a briefing pack teammates scan and come back to
+   IDEA the bank's own business-site tiles: dark glass cards, mint accent, pill buttons
+   PICTURE an amount ruler (thresholds, approvers, the 3 cases) + a route of process stations
+   COLOUR near-black ground, graphite tiles, mint #2ee0aa accent, coral for flags
+   TYPE Manrope 800 for titles, Manrope for text
+   LAYOUT sticky two-row nav; hero = two big tiles; then full-width bands of tiles; stacks below 760px */
+:root{color-scheme:dark;--bg:#0a0b0d;--s1:#141518;--s2:#1b1d21;--s3:#26282e;--line:rgba(255,255,255,.12);--ink:#f3f4f6;--mut:#a7acb4;--mint:#2ee0aa;--mintbg:rgba(46,224,170,.13);--red:#ff8577;--redbg:rgba(255,133,119,.12);--blue:#8ec9ff;--bluebg:rgba(142,201,255,.12)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--mint)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+h3{font-size:19px;line-height:1.25}
+.m{color:var(--mint)}
+p{margin:.5em 0}
+.top{position:sticky;top:0;z-index:5;background:rgba(10,11,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.row1,.row2{display:flex;align-items:center;gap:22px;padding:10px max(4vw,16px)}
+.row1{background:#16171a}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink);text-decoration:none}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--mint);color:#06281d;font-size:13px}
+.row1 .sp{flex:1}
+.pill{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 18px;font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+.pill.g{background:var(--mint);color:#06281d}
+.pill.d{background:#22242a;color:var(--ink);border:1px solid var(--line)}
+.row2{overflow-x:auto;gap:6px;padding-block:6px;scrollbar-width:none}
+.row2 a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px}
+.row2 a:hover,.row2 a.on{color:var(--ink);background:var(--s2)}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.tile{background:linear-gradient(160deg,var(--s2),var(--s1) 70%);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,2.4vw,30px)}
+.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px}
+.hero .tile{padding:clamp(24px,3vw,40px)}
+.lead{font-size:18px;color:#d9dce0;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin-top:26px}
+.fact{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fact b{display:block;font-size:24px;font-weight:800}
+.fact span{font-size:13px;color:var(--mut)}
+.sec{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.sec p{color:var(--mut);max-width:40em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.span2{grid-column:span 2}
+.mut{color:var(--mut)}
+.sm{font-size:14px}
+ul.l{margin:.4em 0;padding-left:1.1em}
+ul.l li{margin:.3em 0}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:2px 9px;white-space:nowrap}
+.tag.m{background:var(--mintbg);color:var(--mint)}
+.tag.r{background:var(--redbg);color:var(--red)}
+.tag.b{background:var(--bluebg);color:var(--blue)}
+.tag.n{background:var(--s3);color:var(--ink)}
+.agent{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--mintbg);color:#c9f7e8;font-size:14px}
+.agent b{color:var(--mint)}
+.flag{margin:.35em 0;padding:8px 12px;border-radius:10px;background:var(--redbg);font-size:14px}
+.flag b{color:var(--red)}
+.q{font-size:15px;color:#e6e8eb;border-left:2px solid var(--mint);padding:2px 0 2px 12px;margin:8px 0}
+.cl{font-size:15px;color:#dfe2e6}
+.cl p{margin:.45em 0}
+.cl b.n{color:var(--mint);font-weight:700;margin-right:4px}
+.th{display:flex;gap:10px;align-items:baseline;margin-bottom:10px}
+.th .num{flex:none;font-weight:800;color:#06281d;background:var(--mint);border-radius:9px;min-width:30px;text-align:center;font-size:14px;padding:3px 6px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:600;font-size:13px}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+/* ruler */
+.ruler{margin-top:8px}
+.rr{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0}
+.rr>span{font-size:13px;color:var(--mut);line-height:1.25}
+.trk{position:relative;height:34px;border-radius:10px;background:rgba(255,255,255,.04)}
+.seg{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 8px;font-size:13px;font-weight:700;border-radius:9px;overflow:hidden;white-space:nowrap;border:1px solid rgba(0,0,0,.35)}
+.s1{background:#2ee0aa;color:#06281d}.s2{background:#1f9d78;color:#eafff7}.s3{background:#16654f;color:#eafff7}.s4{background:#0e3d31;color:#c9f7e8}
+.sx{background:repeating-linear-gradient(135deg,#2a2d33 0 8px,#23252a 8px 16px);color:var(--ink);font-weight:600}
+.thin{height:14px}
+.thin .seg{font-size:0;border:0;background:var(--blue);opacity:.75}
+.axis{position:relative;height:22px;margin-left:102px}
+.axis i{position:absolute;top:0;transform:translateX(-50%);font-style:normal;font-size:13px;color:var(--mut);white-space:nowrap}
+.axis i::before{content:"";position:absolute;left:50%;top:-6px;height:5px;border-left:1px solid var(--mut)}
+.case{position:relative;height:26px}
+.case .dot{position:absolute;top:7px;width:12px;height:12px;border-radius:50%;background:var(--ink);transform:translateX(-50%);box-shadow:0 0 0 3px var(--bg)}
+.case .rng{position:absolute;top:10px;height:6px;border-radius:3px;background:var(--ink)}
+.case .bud{position:absolute;top:3px;height:20px;border-left:2px dashed var(--red)}
+.case em{position:absolute;top:3px;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap}
+.leg{font-size:13px;color:var(--mut);margin-top:10px}
+/* route */
+.route{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;position:relative}
+.route::before{content:"";position:absolute;left:4%;right:4%;top:19px;height:4px;border-radius:2px;background:var(--mint)}
+.st{position:relative;display:flex;flex-direction:column;gap:10px}
+.st .dot{width:42px;height:42px;border-radius:50%;background:var(--bg);border:4px solid var(--mint);display:grid;place-items:center;font-weight:800;color:var(--mint);position:relative;z-index:1}
+.st .tile{padding:16px;border-radius:20px;flex:1}
+.st h3{font-size:17px}
+.st .en{font-size:13px;color:var(--mut);margin:2px 0 8px}
+.st ul{margin:0;padding-left:1em;font-size:14px}
+.st li{margin:.25em 0}
+.hum{border-color:rgba(46,224,170,.55)}
+/* matrix */
+.mx td,.mx th{font-size:13px;text-align:center;border:1px solid var(--line);padding:6px}
+.mx th{color:var(--ink);background:var(--s2);font-weight:700}
+.mx td:first-child,.mx th:first-child{text-align:left;white-space:nowrap}
+.c-b{background:rgba(46,224,170,.22);color:#c9f7e8;font-weight:700}
+.c-h{background:var(--s3)}
+.c-s{background:var(--bluebg);color:var(--blue)}
+.c-n{background:#3a2f55;color:#e2d8ff}
+.search{display:flex;align-items:center;gap:10px;background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 18px;width:min(100%,420px)}
+.search input{flex:1;background:none;border:0;color:var(--ink);font:16px Manrope,sans-serif;padding:8px 0;outline:none}
+.search:focus-within{border-color:var(--mint)}
+.cnt{font-size:13px;color:var(--mut);padding-right:10px;white-space:nowrap}
+.mas{columns:3 340px;column-gap:16px}
+.mas .tile{break-inside:avoid;margin-bottom:16px;display:block}
+.hide{display:none!important}
+.sub{display:flex;align-items:center;gap:12px;margin:34px 0 16px}
+.sub h3{font-size:22px}
+.task{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;margin-top:14px}
+.kv{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;font-size:14px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0}
+.accs{display:flex;flex-direction:column;gap:10px}
+.acc{background:var(--s1);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.acc[open]{border-color:rgba(46,224,170,.45);background:linear-gradient(160deg,var(--s2),var(--s1) 70%)}
+.acc summary{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;list-style:none;min-height:60px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:hover{background:rgba(255,255,255,.03)}
+.acc summary:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.acc .num{flex:none;font-weight:800;color:#06281d;background:var(--mint);border-radius:9px;min-width:34px;text-align:center;font-size:14px;padding:4px 6px}
+.acc .st2{flex:1;font-weight:700;font-size:17px;line-height:1.3}
+.acc .chev{flex:none;width:12px;height:12px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg) translate(-3px,-3px);transition:transform .2s}
+.acc[open] .chev{transform:rotate(-135deg) translate(-3px,-3px);border-color:var(--mint)}
+.acc .body{padding:0 20px 20px 68px;max-width:980px}
+.acctools{display:flex;gap:8px;margin:0 0 14px}
+.acctools button{font:600 14px Manrope,sans-serif;color:var(--ink);background:var(--s2);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;min-height:40px}
+.acctools button:hover{border-color:var(--mint)}
+@media(max-width:600px){.acc .body{padding:0 14px 16px}.acc summary{padding:14px}}
+@media(prefers-reduced-motion:reduce){.acc .chev{transition:none}}
+.view{display:none}
+.view.on{display:block}
+.navt{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:16px}
+.navt a{display:flex;flex-direction:column;gap:10px;min-height:200px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.navt a:hover,.navt a:focus-visible{border-color:var(--mint);transform:translateY(-2px);outline:none}
+.navt .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--mintbg);color:var(--mint);font-weight:800;font-size:18px}
+.navt h3{font-size:23px}
+.navt p{color:var(--mut);font-size:15px;margin:0;flex:1}
+.navt .go{align-self:flex-start;margin-top:6px}
+.vh{display:flex;align-items:center;gap:12px;margin-bottom:6px;color:var(--mut);font-size:14px}
+.vh a{color:var(--mut);text-decoration:none}
+.vh a:hover{color:var(--mint)}
+#back[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.navt a{transition:none}.navt a:hover{transform:none}}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:900px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:19px;right:auto;top:20px;bottom:20px;width:4px;height:auto}.st{flex-direction:row;align-items:flex-start}.st .dot{flex:none}}
+@media(max-width:760px){.hero,.task{grid-template-columns:minmax(0,1fr)}.span2{grid-column:auto}.row1 .hide-s{display:none}}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 5px}.rr{grid-template-columns:64px minmax(0,1fr)}.axis{margin-left:74px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);color:var(--mut);text-align:left}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row1">
+    <a class="logo" href="#top"><b>ХА</b>M Hackathon</a>
+    <span class="mut sm hide-s">Худалдан авалтын хэлтэс · 2026.12</span>
+    <span class="sp"></span>
+    <a class="pill g" id="back" href="#home">← Нүүр</a>
+  </div>
+</header>
+
+<main id="top">
+<section class="view" id="home"><div class="band"><div class="wrap hero">
+  <div class="tile">
+    <h1>Худалдан авалтын <span class="m">agent</span></h1>
+    <p class="lead">An agent that reads supplier quotes in any format, picks the method the журам requires, compares quotes, flags missing information, fills the decision sheet ready to print, routes it for approval and keeps it in a searchable archive.</p>
+    <div class="facts">
+      <div class="fact"><b>4</b><span>арга: Шууд, Харьцуулалт, Тендер, Тусгай нөхцөл</span></div>
+      <div class="fact"><b>3</b><span>sample assignments with real quotes</span></div>
+      <div class="fact"><b>2</b><span>журам: ХА үйл ажиллагаа, Тендер</span></div>
+    </div>
+    <div class="btns"><a class="pill d" href="#brief">Сорилт →</a><a class="pill d" href="#juram">Журам →</a><a class="pill d" href="#tasks">Даалгавар →</a></div>
+  </div>
+  <div class="tile">
+    <h3>Дүнгээр <span class="m">арга ба эрх мэдэл</span></h3>
+    <p class="mut sm">Төсөвт дүн, НӨАТ-тэй, log scale. From ХА журам 3.1, 3.4.2 and 4.2.</p>
+    <div class="ruler">
+      <div class="rr"><span>Арга 3.1</span><div class="trk">
+        <div class="seg s1" style="left:0;width:37.95%">Шууд</div>
+        <div class="seg s2" style="left:37.95%;width:39.71%">Харьцуулалт</div>
+        <div class="seg s4" style="left:77.66%;width:22.34%">Тендер</div></div></div>
+      <div class="rr"><span>Тусгай нөхцөл</span><div class="trk"><div class="seg sx" style="left:0;width:100%">Босго үнэ хамаарахгүй</div></div></div>
+      <div class="rr"><span>М-Си-Эс 3.4.2</span><div class="trk thin"><div class="seg" style="left:44.67%;width:32.99%"></div></div></div>
+      <div class="rr"><span>Эрх 4.2 Шууд, Харьц.</span><div class="trk">
+        <div class="seg s1" style="left:0;width:60.29%">НЗ</div>
+        <div class="seg s2" style="left:60.29%;width:17.37%">СХЗ</div>
+        <div class="seg s4" style="left:77.66%;width:22.34%">ГЗ</div></div></div>
+      <div class="rr"><span>Эрх 4.2 Тусгай</span><div class="trk">
+        <div class="seg s1" style="left:0;width:37.95%">НЗ</div>
+        <div class="seg s2" style="left:37.95%;width:22.34%">СХЗ</div>
+        <div class="seg s3" style="left:60.29%;width:29.06%">ГЗ</div>
+        <div class="seg s4" style="left:89.35%;width:10.65%">ТУЗ</div></div></div>
+      <div class="axis"><i style="left:37.95%">5M</i><i style="left:60.29%">50M</i><i style="left:77.66%">300M</i><i style="left:89.35%">1B</i></div>
+      <div class="rr"><span>Шууд</span><div class="case"><span class="dot" style="left:5.24%"></span><em style="left:calc(5.24% + 12px)">Топика 171,500₮</em></div></div>
+      <div class="rr"><span>Харьцуулалт</span><div class="case" style="height:46px"><span class="rng" style="left:52.1%;width:7.55%"></span><span class="bud" style="left:55.33%"></span><em style="top:26px;left:0;color:var(--red)">3 санал 21.5–46.8 сая · төсөв 30 сая</em></div></div>
+      <div class="rr"><span>Тусгай</span><div class="case"><span class="dot" style="left:59.74%"></span><em style="left:calc(59.74% + 12px)">Canon 47.3 сая</em></div></div>
+    </div>
+    <p class="leg">НЗ Нэгжийн хариуцсан газрын захирал · СХЗ Санхүү хариуцсан захирал · ГЗ Гүйцэтгэх захирал · ТУЗ (4.5: 1 тэрбумаас дээш, тусгайлан шийдвэрлэсэн бол). Blue line: дотоодоос 10 саяас дээш бол М-Си-Эс порталаар нээлттэй зарлана. Dashed line: the comparison case's 30 сая budget.</p>
+  </div>
+</div></div>
+<div class="band" style="padding-top:0"><div class="wrap navt">
+  <a class="tile" href="#brief"><span class="ic">1</span><h3>Сорилт</h3><p>Client brief, requirements, success measures, meeting notes, mentor.</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#process"><span class="ic">2</span><h3>Процесс</h3><p>Six stations from request to archive, with the checks and clauses at each.</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#matrix"><span class="ic">3</span><h3>Эрх мэдлийн матриц</h3><p>Who approves, reviews and proposes at each amount (slide 9).</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#juram"><span class="ic">4</span><h3>ХА үйл ажиллагааны журам</h3><p>14 бүлэг: босго, арга, эрх мэдэл, үнэлгээ, гэрээ, төлбөр. Searchable.</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#tender"><span class="ic">5</span><h3>Тендер шалгаруулалтын журам</h3><p>11 бүлэг: хороо, арга, үнэлгээ, үл нийцэл, шийдвэр. Searchable.</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#tasks"><span class="ic">6</span><h3>Даалгавар</h3><p>3 sample purchases: Шууд, Харьцуулалт, Тусгай нөхцөл, with what the agent should catch.</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#templates"><span class="ic">7</span><h3>Шийдвэрийн хуудасны загвар</h3><p>Fields and signers of the 4 Excel templates the agent fills.</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#questions"><span class="ic">8</span><h3>Нээлттэй асуулт</h3><p>Where the documents disagree, and data we still need.</p><span class="pill d go">Нээх →</span></a>
+  <a class="tile" href="#scope"><span class="ic">9</span><h3>Хакатоны хүрээ</h3><p>Organisers' clarification: a small agent prototype on mock tools, run locally, with an approval checkpoint and an Agent Run.</p><span class="pill d go">Нээх →</span></a>
+</div></div></section>
+
+<section class="band view" id="brief"><div class="wrap">
+  <div class="sec"><h2>Сорилт ба <span class="m">захиалагчийн шаардлага</span></h2><p>From the challenge brief, the procurement deck (261207) and the meeting with the challenge owner.</p></div>
+  <div class="grid">
+    <div class="tile span2"><h3>Өнөөдрийн асуудал</h3>
+      <p class="q">Бүх газар нэгж худалдан авалт хийхэд үнийн санал бол имэйлийг үндэслэн зохих худалдан авалтын аргаас хамаарч худалдан авалтыг харьцуулан, шийдвэрийн хуудас бөглөдөг. Уг худалдан авалтын анхны мэдээлэл дээр үндэслэн харьцуулах, дутуу мэдээллийг анхааруулах, эргээд шийдвэрийн хуудас автоматаар гаргахад туслах, хэвлэхэд бэлэн болгох сан болж хадгалагддаг байх.</p>
+      <p class="mut sm">Pain points from the deck: method chosen by hand against thresholds; quote data retyped into the sheet; sheets printed and signed in person; approved sheets and quotes scattered across paper, email and folders.</p></div>
+    <div class="tile"><h3>Агент юу хийх ёстой вэ</h3><p class="q">Үнийн шалгуурыг шалгах, харьцуулах, дутуу мэдээлийг гаргах, эргээд шийдвэрийн хуудас хэвлэхэд бэлэн болгох, сан болгож хадгалах.</p></div>
+    <div class="tile"><h3>Хүн батлах цэг</h3><p class="q">Худалдан авалтын шийдвэрийн хуудас.</p><p class="sm mut">The agent prepares; a person checks and signs. The sheet must stay editable.</p></div>
+    <div class="tile"><h3>Амжилтын үзүүлэлт</h3><p class="q">Нарийвчилсан харьцуулалт, хугацаа хэмнэлт болон олон оффисоос наашаа ирэх урсгалыг хөнгөвчилсөн байх.</p>
+      <table class="sm"><tr><th>Measure (deck)</th><th class="r">Baseline</th></tr>
+      <tr><td>Average approval time</td><td class="r">7 хоног</td></tr><tr><td>Re-process due to журам</td><td class="r">7 хоног</td></tr><tr><td>Returned or wrong sheets</td><td class="r">2–3 хоног</td></tr><tr><td>Time to find a document</td><td class="r">2 хоног</td></tr></table></div>
+    <div class="tile"><h3>Хязгаарлалт</h3><p class="q">Худалдан авалтын журамд нийцсэн байх, Эрх мэдэл хуваарилалтын матрицад нийцсэн байх.</p>
+      <p class="sm"><span class="tag n">Демо</span> Платформ юм уу чат бот agent байвал ер нь нээлттэй. Deck suggests starting on Microsoft 365 (Forms / Power Apps, Power Automate, SharePoint).</p>
+      <p class="sm"><span class="tag m">Хакатон</span> For the hackathon: run locally on mock data and mock tools, no production systems. M365 is for after. <a href="#scope">Хакатоны хүрээ →</a></p></div>
+    <div class="tile"><h3>Хакатоны дараах туршилт</h3><p class="q">Захиалагч газар нэгжүүд: Маркетинг, Оффис менежмент, IT болон МАБ ажилтнууд.</p><p class="sm mut">Зохиомол өгөгдөл: үнийн саналууд, журмын хавсралтын хамт.</p></div>
+    <div class="tile span2"><h3>Meeting notes with the challenge owner</h3>
+      <ul class="l sm">
+        <li>In scope: <b>Тусгай нөхцөл</b>, <b>Шууд худалдан авалт</b>, Тендер; load the журам into the agent.</li>
+        <li>Today the sheet is filled by hand in an Excel template, and the template must stay editable.</li>
+        <li>If materials are missing, the agent should say so. Evaluation criteria differ for every purchase; procurement asks the ordering unit.</li>
+        <li>Quotes can arrive in <b>any format</b>, including Viber chat screenshots.</li>
+        <li>For a direct purchase, entering the quote should fill the form.</li>
+        <li>Signatures are confirmed electronically for everyone except one director; signers on the sheet follow the authority matrix.</li>
+        <li>Store the decision sheet and the original quotes in a system so they can be looked up for later purchases.</li>
+        <li>The журам are on M Digital Hub.</li>
+      </ul></div>
+    <div class="tile span2"><h3>Deck: 5 proposals in one flow</h3>
+      <table class="stack"><thead><tr><th>#</th><th>Proposal</th><th>What it does</th></tr></thead><tbody>
+      <tr><td data-l="#">1</td><td data-l="Proposal">Арга санал болгох</td><td data-l="What it does">Asks what is bought, quantity, specs, НӨАТ-тэй budget, unit and budget line, special circumstances; proposes the method. Add a check for splitting purchases with one supplier.</td></tr>
+      <tr><td data-l="#">2</td><td data-l="Proposal">Шууд / тусгай нөхцөл</td><td data-l="What it does">Invoice or quote in (PDF, image) → checks supplier, amount, VAT, threshold, master contract, which special condition applies → filled sheet with warnings.</td></tr>
+      <tr><td data-l="#">3</td><td data-l="Proposal">3+ үнийн санал</td><td data-l="What it does">Loads quotes (PDF, Excel), checks price and technical offers, scores by criteria and weight, fills the decision sheet.</td></tr>
+      <tr><td data-l="#">4</td><td data-l="Proposal">Цахим батлалт</td><td data-l="What it does">Sends to approvers in order by the matrix; approve or return; who and when is logged.</td></tr>
+      <tr><td data-l="#">5</td><td data-l="Proposal">Баримтын сан</td><td data-l="What it does">One numbered folder per purchase; search by amount, supplier, date; approved sheets locked; access by role; audit trail; "you bought this before at this price".</td></tr>
+      </tbody></table></div>
+    <div class="tile"><h3>Ментор</h3><p><b>Н. Цолмонгэрэл</b><br><span class="mut">Худалдан авалтын хэлтсийн захирал</span></p><p class="sm">tsolmongerel.n@m-bank.mn</p><p class="q sm">TEAMS бичвэл цаг харгалзахгүй хариулна.</p><p class="sm mut">Ментор шийдлийг тань хийж өгөхгүй, харин чиглүүлнэ.</p></div>
+  </div>
+</div></section>
+
+<section class="band view" id="process"><div class="wrap">
+  <div class="sec"><h2>Процесс: <span class="m">хүсэлтээс сан хүртэл</span></h2><p>Each station lists what the agent checks and the clause behind it. Outlined stations are human approval points.</p></div>
+  <div class="route">
+    <div class="st"><span class="dot">1</span><div class="tile"><h3>Хүсэлт</h3><div class="en">Request in M Digital Hub</div><ul>
+      <li>What, quantity, specs, НӨАТ-тэй budget, unit, budget line (7.1)</li><li>Warehouse stock checked (7.1.2)</li><li>Budget checked by СУН (7.1.3)</li><li>No budget → ГЗ approval first (7.2)</li></ul></div></div>
+    <div class="st"><span class="dot">2</span><div class="tile"><h3>Арга сонгох</h3><div class="en">Pick the method</div><ul>
+      <li>Threshold table (3.1)</li><li>Direct exceptions: tariff, distributor, master contract (3.3)</li><li>No splitting; yearly total per supplier (3.2)</li><li>Prefer comparison over special conditions (3.6)</li></ul></div></div>
+    <div class="st"><span class="dot">3</span><div class="tile"><h3>Шууд / Тусгай нөхцөл</h3><div class="en">One quote or invoice</div><ul>
+      <li>Supplier, amount, VAT</li><li>Master contract exists? (9.4.3)</li><li>Which of 5 conditions, with proof attached (3.6, 3.7)</li></ul></div>
+      <div class="tile"><h3>Харьцуулалт</h3><div class="en">3+ quotes</div><ul>
+      <li>≥3 quotes, or proof only 2 exist (3.4, 3.4.3)</li><li>&gt;10 сая: М-Си-Эс portal (3.4.2)</li><li>Score by weights (8.3)</li></ul></div></div>
+    <div class="st"><span class="dot">4</span><div class="tile hum"><h3>Шийдвэрийн хуудас</h3><div class="en">Auto-filled, editable, printable</div><ul>
+      <li>Missing info flagged, supplier asked</li><li>Method right, quotes complete, scores match decision (8.4)</li><li>Prepared by unit staff; checked by ХА specialist and manager (11.1.2)</li></ul></div></div>
+    <div class="st"><span class="dot">5</span><div class="tile hum"><h3>Цахим батлалт</h3><div class="en">E-approval by matrix</div><ul>
+      <li>Approval in a system counts (2.1.12)</li><li>Approver by amount (4.2, slide 9)</li><li>Over budget or not budgeted → ТУЗ (4.3)</li><li>Written contract if required (9.3)</li></ul></div></div>
+    <div class="st"><span class="dot">6</span><div class="tile"><h3>Баримтын сан</h3><div class="en">Archive</div><ul>
+      <li>Payment pack: нэхэмжлэл, sheet + quotes, гэрээ, акт, И-баримт (10.1)</li><li>Price history and supplier yearly totals (3.2)</li><li>Monthly report by the 10th (13.1)</li></ul></div></div>
+  </div>
+</div></section>
+
+<section class="band view" id="matrix"><div class="wrap">
+  <div class="sec"><h2>ХА-ын эрх мэдэл <span class="m">батлагдсан матриц</span></h2><p>Transcribed from deck slide 9 (the delegation the templates call "Эрх шилжүүлэх матриц"). Read from the image; check cell spans against the original.</p></div>
+  <div class="tile"><div class="scroll"><table class="mx">
+    <thead><tr><th>Босго дүн (НӨАТ-тэй)</th><th>Гүйцэтгэх захирал</th><th>Дэд захирал*</th><th>Санхүү хариуцсан захирал</th><th>Хариуцсан захирал</th><th>Газрын удирдлага</th><th>Хэлтсийн удирдлага</th><th>Хүний нөөц хар. захирал¹</th><th>Маркетингийн газрын захирал²</th><th>ХА-ын хэлтсийн захирал</th></tr></thead>
+    <tbody>
+    <tr><td>Худалдан авалтын хүсэлт (систем)</td><td></td><td></td><td></td><td class="c-b" colspan="3">Батлах</td><td></td><td></td><td class="c-h">Хянах</td></tr>
+    <tr><td>Тусгай нөхцөл 1B&gt;300M</td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td></td><td class="c-h">Хянах 2</td><td class="c-h">Хянах 2</td><td class="c-s">Санал оруулах 3</td><td></td><td></td><td class="c-h">Хянах</td></tr>
+    <tr><td>Тендер 300M≤</td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td></td><td class="c-h">Хянах</td><td class="c-h">Хянах</td><td class="c-h">Хянах</td><td></td><td></td><td class="c-n">Нэгтгэх</td></tr>
+    <tr><td>100M&lt;300M</td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td></td><td class="c-h">Хянах 2</td><td class="c-h">Хянах 2</td><td class="c-s">Санал оруулах 3</td><td></td><td></td><td class="c-h">Хянах</td></tr>
+    <tr><td>50M&lt;100M</td><td></td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td class="c-h">Хянах 2</td><td class="c-h">Хянах 2</td><td class="c-s">Санал оруулах 3</td><td class="c-b">Батлах 1</td><td></td><td class="c-h">Хянах</td></tr>
+    <tr><td>20M&lt;50M</td><td></td><td></td><td></td><td class="c-b">Батлах 1</td><td class="c-h">Хянах 2</td><td class="c-s">Санал оруулах 3</td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td class="c-h">Хянах</td></tr>
+    <tr><td>5M&lt;20M</td><td></td><td></td><td></td><td></td><td class="c-b">Батлах 1</td><td class="c-s">Санал оруулах 3</td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td class="c-h">Хянах</td></tr>
+    <tr><td>≤5M</td><td></td><td></td><td></td><td></td><td></td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td class="c-b">Батлах 1</td><td class="c-h">Хянах</td></tr>
+    </tbody></table></div>
+    <p class="sm mut">Батлах: шийдвэр гаргах бүрэн эрх. Нэгтгэх: мэдээллийг нэгтгэн, танилцуулах эрх. Numbers are signature order. * ГЗ-г орлох үед. ¹ Зөвхөн оффис менежментийн ХА. ² Зөвхөн маркетингийн ХА. Санхүүгийн удирдлагын хэлтсийн захирал or санхүүгийн шинжээч: Хянах on every row (аль нэг нь байж болно). Scope: ХА-ын журмын хүрээнд нэг төрлийн ХА-ын төсвийн банкны хэмжээнд нэгтгэж зохион байгуулна; жилийн нийт төсөв, төлөвлөгөөнд үндэслэн хуваахгүй.</p>
+    <div class="flag"><b>Conflict to confirm.</b> ХА журам 4.2 gives Тусгай нөхцөл 5–50 сая to the Санхүү хариуцсан захирал and Харьцуулалт 5–50 сая to the Нэгжийн хариуцсан газрын захирал; this matrix splits at 20 сая and names different signers. 4.1 lets the ГЗ delegate by order, so this matrix probably governs who signs.</div>
+  </div>
+</div></section>
+
+<section class="band view" id="juram"><div class="wrap">
+  <div class="sec"><h2>Худалдан авалтын <span class="m">үйл ажиллагааны журам</span></h2>
+    <label class="search"><input id="q1" data-s type="search" placeholder="Журмаас хайх: босго, гэрээ, НӨАТ…" autocomplete="off"><span class="cnt"></span></label></div>
+  <p class="mut sm" style="margin:-8px 0 18px">Clause text as published on M Digital Hub, with amendments 347/А/23, 676/А/23, 129/А/24. Open a chapter to read its clauses; the green box says what it means for the agent. Searching opens the chapters that match.</p>
+  <div class="accs" data-kb>
+    <details class="acc"><summary><span class="num">1</span><span class="st2">НИЙТЛЭГ ҮНДЭСЛЭЛ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">1.1</b>Энэхүү журам нь банкны хэрэгцээнд бараа материал, ажил үйлчилгээ худалдан авах болон тэдгээртэй холбогдон үүсэх харилцааг зохицуулахад оршино.</p></div></div></details>
+
+    <details class="acc"><summary><span class="num">2</span><span class="st2">НЭР ТОМЬЁОНЫ ТАЙЛБАР</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">2.1.1</b><b>Ажил</b> — Тодорхой үр дүн биелүүлэх гүйцэтгэл, барилга байгууламжийн ажил, тоног төхөөрөмжийн угсралт, суурилуулалт, туршилт тохируулгын ажил түүнчлэн тухайн ажлыг гүйцэтгэхэд шаардагдах бараа нийлүүлэлт;</p>
+      <p><b class="n">2.1.2</b><b>Бараа</b> — Биет материал, эд зүйл болон тухайн барааг нийлүүлэхэд шаардагдах ажил;</p>
+      <p><b class="n">2.1.3</b><b>Үйлчилгээ</b> — Биет бус үйл ажиллагаа үүнд засвар үйлчилгээ, лицензийн үйлчилгээ, тоног төхөөрөмжийн түрээсийн үйлчилгээ, хүн хүч нийлүүлэх, зөвлөх үйлчилгээ зэргийг;</p>
+      <p><b class="n">2.1.7</b><b>Худалдан авалт, бүртгэлийн мэргэжилтэн</b> — худалдан авалтын үйл ажиллагааг зохион байгуулах, хяналт тавих, тайлагнах Санхүүгийн бүртгэл, тайлангийн нэгжийн ажилтныг;</p>
+      <p><b class="n">2.1.11</b><b>Худалдан авалтын мастер гэрээ буюу ХАМГ</b> — нэг ангиллын бараа материал, ажил үйлчилгээ эсхүл тодорхой нийлүүлэгчээс худалдан авах бараа материал, ажил үйлчилгээг худалдан авах нэгтгэсэн гэрээг;</p>
+      <p><b class="n">2.1.12</b><b>Шийдвэр баталгаажуулалт</b> — Аливаа шийдвэрийг цаасаар болон цахим шуудангаар баталгаажуулах эсхүл системд түүнтэй адилтгах үйлдэл хийснээр баталгаажих үйлдэл;</p>
+      <p><b class="n">2.1.13</b><b>М Дижитал Хаб</b> — Банкны хүний нөөц, захиргаа, санхүү, худалдан авалт, хууль, нийцэлтэй холбоотой мэдээлэл авах, холбогдох хүсэлт гаргах, шийдвэрлүүлэх үйл ажиллагааг нэг цэгт төвлөрүүлсэн хэрэглээний программ хангамжийг.</p></div>
+      <div class="agent"><b>Agent:</b> classify each line as бараа, ажил or үйлчилгээ for the sheet's "төрөл" column. 2.1.12 is the legal basis for e-approval.</div></div></details>
+
+    <details class="acc"><summary><span class="num">3</span><span class="st2">ХУДАЛДАН АВАЛТЫН БОСГО ДҮН, АРГА</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">3.1</b>Худалдан авалтыг төсөвт үнээс хамааруулан дараах аргын аль нэгийг баримтлан нийлүүлэгчийг сонгон шалгаруулж худалдан авалтын ажиллагааг гүйцэтгэнэ.</p>
+      <table><tr><th>Арга</th><th>Төсөвт дүн</th></tr><tr><td>Шууд</td><td>5,000,000 төгрөг хүртэл</td></tr><tr><td>Харьцуулалт</td><td>5,000,001–300,000,000 төгрөг хүртэл</td></tr><tr><td>Тендер шалгаруулалт</td><td>300,000,001-с дээш</td></tr><tr><td>Тусгай нөхцөл</td><td>Босго үнэ хамаарахгүй</td></tr></table>
+      <p><b class="n">3.2</b>Зохих худалдан авалтын аргыг хэрэглэхээс зайлсхийх зорилгоор нийлүүлэгчээс авах нийт худалдан авалтыг хэсэгчлэн хуваахыг хориглоно. Хэрэв нэг нийлүүлэгчээс нэг болон төстэй барааг олон давтамжтай худалдан авах тохиолдолд Банкны хэмжээнд тухайн тайлант жилээр нийт дүнг нэгтгэж дараа жилийн 07 дугаар сарын 20-ны өдрөөс өмнө дараагийн хагас жилийн худалдан авалтад хамаарах зохих худалдан авалтын аргыг сонгон хэрэглэнэ. Энэ зохицуулалтад төлбөр, шууд зардалд тусгагдах бараа, ажил үйлчилгээ, мастер гэрээтэй компаниудаас авч буй худалдан авалт мөн тусгай нөхцөлт худалдан авалтууд хамаарахгүй.</p>
+      <p><b class="n">3.3</b>Шууд худалдан авалтыг арга гэж зах зээлийн өрсөлдөөнт үнээр нэг нийлүүлэгчээс худалдан авалт хийхийг хэлнэ. Дараах тохиолдолд шууд худалдан авалтын аргыг ашиглан худалдан авч болно:</p>
+      <p><b class="n">3.3.1</b>Төрийн байгууллагаас тогтоосон тарифт бараа, ажил үйлчилгээ, төлбөрүүд. Үүнд: ус, цахилгаан, хог, тээвэр, нотариат, такси, ярианы төлбөр гэх мэт;</p>
+      <p><b class="n">3.3.2</b>Франчайзинг болон дистрибьютерийн гэрээ зэрэг бизнесийн онцлог шаардлагын дагуу тогтсон нэг харилцагчаас эсвэл чанарын шаардлагын дагуу зөвшөөрөгдсөн нийлүүлэгчээс худалдан авахыг тусгайлан заасан;</p>
+      <p><b class="n">3.3.3</b>5 сая төгрөг хүртэлх үнийн дүнтэй худалдан авалт;</p>
+      <p><b class="n">3.3.4</b>Худалдан авалтын мастер гэрээний дагуу худалдан авалт хийж байгаа бол босго үнэ хамаарахгүйгээр М-Си-Эс нийлүүлэгчийн порталаар зарлахгүй зохих аргаар худалдан авалтыг хийж болно.</p>
+      <p><b class="n">3.4</b>Харьцуулалтын аргаар худалдан авах гэж 3 болон түүнээс дээш нийлүүлэгчээс санал авч харьцуулсны үндсэн дээр худалдан авалт хийхийг хэлнэ.</p>
+      <p><b class="n">3.4.1</b>Нийлүүлэгчээс үнийн санал авч харьцуулсны үндсэн дээр хийгдэх 5–300 сая төгрөгийн худалдан авалт;</p>
+      <p><b class="n">3.4.2</b>Дотоодоос худалдан авах үнийн дүн 10 сая төгрөгөөс дээш бол М-Си-Эс нийлүүлэгчийн портал (mcs.supplier.mn)-аар дамжуулан нээлттэй зарлаж үнийн санал авна.</p>
+      <p><b class="n">3.4.3</b>Хэрэв 3 дахь нийлүүлэгч байхгүй тохиолдолд энэхүү нөхцөл байдлыг нотолсны үндсэн дээр 2 нийлүүлэгчийн үнийн саналыг харьцуулан шалгаруулна.</p>
+      <p><b class="n">3.5</b>Тендер шалгаруулалтын аргаар худалдан авалт хийх Тендерийн хороог Гүйцэтгэх захирал томилох ба тус хороо нь "Тендер шалгаруулалтын журам"-ын дагуу үйл ажиллагааг зохион байгуулна.</p>
+      <p><b class="n">3.6</b>Тусгай нөхцөлөөр худалдан авалт хийх арга гэж дараах нөхцөл үүссэн үед нэг нийлүүлэгчээс худалдан авалт хийхийг хэлэх ба тусгай нөхцөлийн аргаас илүүтэйгээр тендер эсвэл харьцуулалтын аргыг аль болох сонгон ажиллана. Хэрэв доорх тусгай нөхцөл үүссэн тохиолдолд холбогдох нотлох баримтыг шийдвэрийн хуудасны хавсралтаар баримтжуулж хадгална.</p>
+      <table><tr><th>Нөхцөл</th><th>Тайлбар</th></tr>
+      <tr><td>1. Компанийн болон төслийн хэвийн үйл ажиллагаа алдагдах</td><td>Худалдан авалтыг нэн яаралтай гүйцэтгэхгүй бол хэвийн үйл ажиллагаа алдагдах нөхцөл үүсэх (цар тахал, гэнэтийн болон давагдашгүй хүчин зүйл орно)</td></tr>
+      <tr><td>2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)</td><td>Мэргэжлийн өндөр ур чадвар, тусгай техник, технологи шаардах нарийн төвөгтэй бараа, ажил үйлчилгээ нийлүүлдэг; Албан ёсны эрх бүхий нийлүүлэгчийн тоо хязгаарлагдмал; Цор ганц нийлүүлэгч</td></tr>
+      <tr><td>3. Анхны нийлүүлэгч</td><td>Тоног төхөөрөмж анх худалдан авсан Нийлүүлэгчээс сэлбэг хэрэгсэл, дагалдах эд анги, засварын үйлчилгээ авах шаардлагатай бол</td></tr>
+      <tr><td>4. Анхны гэрээлэгч</td><td>Хүчинтэй гэрээний хүрээнд ижил төстэй шинж чанартай бараа, ажил үйлчилгээг нэмэлт гэрээгээр сунгах нь эдийн засгийн хувьд үр ашигтай бол</td></tr>
+      <tr><td>5. Төслийн захиалагчийн шаардлага</td><td>Төслийн захиалагчийн албан ёсны шаардлагын дагуу заасан нийлүүлэгчээс худалдан авах.</td></tr></table>
+      <p><b class="n">3.7</b>Тусгай нөхцөл үүссэнийг нотлох баримтыг шийдвэр гаргалтын баримтад заавал хавсаргасан байна.</p></div>
+      <div class="agent"><b>Agent:</b> method from the НӨАТ-тэй budget; sum each supplier's year to catch splitting (3.2); demand 3 quotes or proof of only 2; ask for the М-Си-Эс announcement over 10 сая; for special conditions, pick 1 of 5 and require the evidence file.</div></div></details>
+
+    <details class="acc"><summary><span class="num">4</span><span class="st2">ХУДАЛДАН АВАЛТЫН ЭРХ МЭДЛИЙН ХУВААРИЛАЛТ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">4.1</b>Банкны төсвийн шууд захирагч нь Гүйцэтгэх захирал байна. Гүйцэтгэх захирал өөрийн эрх мэдлийг тушаалаар шилжүүлж болно.</p>
+      <p><b class="n">4.2</b>Банк нь төсөвт тусгагдсан, батлагдсан худалдан авалтын хувьд худалдан авалтын шийдвэр гаргалтад дараах эрх мэдэл хуваарилалтыг дагаж мөрдөнө.</p>
+      <div class="scroll"><table><tr><th>Арга</th><th>Нэгжийн хариуцсан газрын захирал</th><th>Санхүү хариуцсан захирал</th><th>Гүйцэтгэх захирал</th><th>ТУЗ</th></tr>
+      <tr><td>Шууд</td><td>&lt;=5,000,000 төгрөг</td><td></td><td></td><td></td></tr>
+      <tr><td>Харьцуулалт</td><td>5,000,001–50,000,000 төгрөг</td><td>50,000,001–300,000,000 төгрөг</td><td></td><td></td></tr>
+      <tr><td>Тендер</td><td></td><td></td><td>Тендер шалгаруулалтын журмын 10.2-с бусад нөхцөлд</td><td>Тендер шалгаруулалтын журмын 10.2-д заасан нөхцөлд</td></tr>
+      <tr><td>Тусгай нөхцөл</td><td>&lt;=5,000,000 төгрөг</td><td>5,000,001–50,000,000 төгрөг</td><td>Энэ журмын 4.5-д зааснаас бусад нөхцөлд</td><td>Энэ журмын 4.5-д заасан нөхцөлд</td></tr></table></div>
+      <p class="sm mut">Дүн бүр түүнтэй тэнцэх хэмжээний гадаад валют.</p>
+      <p><b class="n">4.3</b>Банкны төсөв хэтэрсэн, төсөвт тусгагдаагүй худалдан авалтын хувьд шийдвэрийг ТУЗ гаргана.</p>
+      <p><b class="n">4.4</b>Худалдан авалтын гэрээг Гүйцэтгэх захирал батална.</p>
+      <p><b class="n">4.5</b>Нэг тэрбум төгрөгөөс дээш тусгай нөхцөлтэй худалдан авалтын хувьд төсөв батлуулах үед гэрээ байгуулах зөвшөөрлийг ТУЗ-аар тусгайлан шийдвэрлэхээр баталсан бол эцсийн шийдвэрийг ТУЗ гаргана.</p></div>
+      <div class="agent"><b>Agent:</b> fill the Баталсан line from method + amount + ordering unit. If the chosen price is over budget, route to ТУЗ (4.3) and say so on the sheet.</div></div></details>
+
+    <details class="acc"><summary><span class="num">5</span><span class="st2">ХУДАЛДАН АВАЛТЫН ТӨСӨВ, ТӨЛӨВЛӨГӨӨ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">5.1</b>Санхүүгийн удирдлагын нэгж (цаашид "СУН" гэх)-ээс хүргүүлсэн загварын дагуу дараа жилийн "Банкны нэгжийн худалдан авалтын төлөвлөгөө"-г жил бүрийн 12 дугаар сарын 01-ний өдрийн дотор боловсруулан банкны төсөвт тусгуулахаар илгээсэн байна.</p>
+      <p><b class="n">5.2</b>Худалдан авалтын менежер нь Банкны нэгдсэн төсөв батлагдсанаас хойш ажлын 7 хоногийн дотор батлагдсан төсвийн хүрээнд энэ журмын Хавсралт 4 дэх загварын дагуу "Худалдан авалтын нэгдсэн төлөвлөгөө"-г бэлтгэж Гүйцэтгэх захирлаар батлуулсан байна.</p>
+      <p><b class="n">5.3</b>Батлагдсан төсвийн хүрээнд худалдан авалтын зүйлийн загвар, төрөл, хугацааг Гүйцэтгэх захирлын эсвэл Санхүү хариуцсан захирлын зөвшөөрлөөр шинэчилж, өөрчилж болно.</p>
+      <p><b class="n">5.4</b>Шаардлагатай тохиолдолд худалдан авалтын төсвийн тодотголыг эхний хагас жил дуусахаас өмнө бэлтгэн СУН-д хүргүүлж, шинэчлэн батлуулна.</p>
+      <p><b class="n">5.5</b>Төсөв батлуулах үед Худалдан авалтын үйл ажиллагааны журмын 4.5 болон Тендерийн шалгаруулалтын журмын 10.2-д заасан ТУЗ-аас гэрээ байгуулах зөвшөөрлийг тусгайлан олгох худалдан авалт байгаа эсэхийг ТУЗ-н шийдвэрт тодорхой тусгана.</p></div>
+      <div class="agent"><b>Agent:</b> if the quoted model or type differs from the budget line, ask for ГЗ or СХЗ approval (5.3).</div></div></details>
+
+    <details class="acc"><summary><span class="num">6</span><span class="st2">ХУДАЛДАН АВАЛТЫН ҮЙЛ АЖИЛЛАГААГ ЗОХИОН БАЙГУУЛАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">6.1</b>Худалдан авалтыг зохион байгуулах үйл ажиллагаа гэдэгт худалдан авалтын захиалгыг М Дижитал Хаб-д үүсгэх, худалдан авалтын арга сонгох, үнийн санал авах, худалдан авалтын шийдвэрийг баталгаажуулах, гэрээ хийж хянуулах, батлуулах, төлбөрийн хүсэлт бүртгэх, актаар бараа, ажил үйлчилгээг хүлээн авахыг хэлнэ.</p>
+      <p><b class="n">6.2</b>Дор дурдсанаас бусад тохиолдолд худалдан авалтын үйл ажиллагааг худалдан авалт, бүртгэлийн мэргэжилтэн зохион байгуулна.</p>
+      <p><b class="n">6.2.1</b>Нэгжүүдийн үйл ажиллагаанд ашиглагдах тоног төхөөрөмж, программ хангамж, нэвтрэх эрхтэй холбоотой худалдан авалтыг тухайн нэгжийн ажилтан болон удирдлага хариуцан энэхүү журмын дагуу зохион байгуулна.</p>
+      <p><b class="n">6.2.2</b>Салбар төвүүдэд шаардлагатай дүрэмт хувцас, засвар үйлчилгээ, тохижилттой холбоотой худалдан авалтыг холбогдох нэгжийн ажилтан болон удирдлага энэхүү журмын дагуу зохион байгуулна. Худалдан авалт, бүртгэлийн мэргэжилтэн тухай бүр хяналт тавьж ажиллана.</p>
+      <p><b class="n">6.2.3</b>Маркетингийн идэвхжүүлэлт, танилцуулга, зар сурталчилгаатай холбоотой худалдан авалтыг худалдан авалт, бүртгэлийн мэргэжилтэн маркетингийн нэгжтэй хамтран энэхүү журмын дагуу зохион байгуулна.</p>
+      <p><b class="n">6.2.4</b>Захиргаа, хүний нөөцийн нэгж бичиг хэрэгтэй холбоотой захиалгыг нэгжүүдээс авч, нэгтгэн худалдан авалтын захиалгыг худалдан авалт, бүртгэлийн мэргэжилтнээр хянуулж холбогдох худалдан авалтыг гүйцэтгэнэ.</p></div>
+      <div class="agent"><b>Agent:</b> 6.1 is the end-to-end flow. 6.2 decides who prepares the sheet (the "Prepared by" line).</div></div></details>
+
+    <details class="acc"><summary><span class="num">7</span><span class="st2">ХУДАЛДАН АВАЛТЫН ЗАХИАЛГА, ШИЙДВЭР БЭЛТГЭХ, БАТЛУУЛАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">7.1</b>Захиалагч нэгж худалдан авах бараа материал, ажил үйлчилгээний захиалгын мэдээллийг М Дижитал Хаб-д дэлгэрэнгүй бүртгэнэ.</p>
+      <p><b class="n">7.1.1</b>Худалдан авалтын шийдвэрийг бэлтгэхдээ батлагдсан төсвийн дүн, зүйлийг мөрдлөг болгох ба энэхүү журмын 4-р бүлэгт тусгагдсан худалдан авалтын шийдвэр гаргах эрх мэдлийн хуваарилалтын дагуу баталгаажсан шийдвэрийг үндэслэн бараа материал, ажил үйлчилгээний худалдан авалтыг гүйцэтгэнэ. 5 сая төгрөг хүртэлх шууд зардалд тусгагдах батлагдсан төсвийн хүрээнд худалдан авч байгаа бараа, ажил, үйлчилгээний худалдан авалтын шийдвэр нь төлбөр шилжүүлэх хүсэлт батлагдсанаар баталгаажсанд тооцно.</p>
+      <p><b class="n">7.1.2</b>Захиалагч нэгж аливаа нөөц бүхий бараа материал, ажил үйлчилгээг захиалахын өмнө бараа материал агуулахын үлдэгдэлд байгаа эсэхийг Санхүүгийн бүртгэл, тайлангийн нэгжээр шалгуулна.</p>
+      <p><b class="n">7.1.3</b>Нэгжийн худалдан авалтын хүсэлтийн төсвийг СУН-ээр хянуулсан байна. СУН нь тухайн захиалгын төсөвт суусан үнэ, нийт худалдан авалтын төсвөөс хэтэрсэн эсэх, тухайн худалдан авалтын дараа үлдэх төсвийн дүнг хянан зөвшөөрөл олгоно.</p>
+      <p><b class="n">7.1.4</b>Батлагдсан төсвийн хүрээнд тус төсвийг өөр төрлийн худалдан авалтад шилжүүлэн ашиглах зөвшөөрөл олгогдсон эсэхийг энэхүү журмын 5.3-ийн дагуу хянана.</p>
+      <p><b class="n">7.2</b>Батлагдсан төсөвгүй, яаралтай, жижиг хэмжээний засвар, бараа, ажил үйлчилгээний худалдан авалтын хувьд Гүйцэтгэх захиралд урьдчилан танилцуулж, зөвшөөрөл авах ба тухайн нэгж нь төсвийн тодотголоор нөхөж батлуулна.</p>
+      <p><b class="n">7.3</b>Батлагдсан төсөвтэй, яаралтай, жижиг хэмжээний засвар, ариун цэврийн материал, зочдын цай, кофе, хангамжийн материал, бусад бараа, ажил үйлчилгээний худалдан авалтыг Гүйцэтгэх захирлын тушаалаар батлуулсан лимитийн хүрээнд шууд захиран зарцуулж, санхүүгийн нэгжтэй 7 хоногийн дотор тооцоог хаалгана.</p></div>
+      <div class="agent"><b>Agent:</b> request form needs budget line, budget amount, stock-checked flag and СУН review. Direct ≤5 сая in a direct-expense budget can skip the sheet signature (7.1.1).</div></div></details>
+
+    <details class="acc"><summary><span class="num">8</span><span class="st2">НИЙЛҮҮЛЭГЧИЙН СОНГОН ШАЛГАРУУЛАЛТ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">8.1</b>Нийлүүлэгчдээс үнийн саналыг цаасаар эсвэл цахимаар авсан байна.</p>
+      <p><b class="n">8.2</b>Нийлүүлэгч байгууллагын чадварыг дараах үзүүлэлт, түүнд заасан хувь хэмжээгээр үнэлнэ. Мөн тухайн бараа, ажил, үйлчилгээний онцлогоос шалтгаалж доорх хувь хэмжээ, үзүүлэлтийг өөрчилж болно. (Жишээ нь: тухайн барааны хувьд худалдан авах хугацаа яаралтай бол хугацаанаас хамаарсан үнэлгээний хувь хэмжээг нэмэгдүүлэх гэх мэт.)</p>
+      <p><b class="n">8.3</b>Үнэлгээний шалгуур:</p>
+      <table><tr><th>Арга</th><th class="r">Үнийн санал*</th><th class="r">Хугацаа**</th><th class="r">Техникийн шаардлага***</th></tr>
+      <tr><td>Шууд</td><td class="r">90%</td><td class="r">5%</td><td class="r">5%</td></tr>
+      <tr><td>Харьцуулалт</td><td class="r">45%</td><td class="r">10%</td><td class="r">45%</td></tr>
+      <tr><td>Тендер шалгаруулалт</td><td colspan="3">Тендер шалгаруулалтаар шийдвэрлэнэ</td></tr>
+      <tr><td>Тусгай нөхцөл</td><td colspan="3">Эдгээр үнэлгээ хамаарахгүй</td></tr></table>
+      <p class="sm">*Төсөвт багтсан эсэх, үнэ хөнгөлөлт, урамшууллын нөхцөл байгаа эсэх, татвар хураамж, тээвэр логистикийн зардал гэх мэт нэмэлт зардлын нөлөөллийг ижил тооцох<br>** Төлбөрийн нөхцөл, баталгаат хугацааны нөхцөл, нийлүүлэх хугацааны нөхцөлийг харьцуулах<br>*** Техник үзүүлэлт, стандарт, чанар зэрэг нь шаардлагад нийцэж байгаа эсэх</p>
+      <p><b class="n">8.4</b>Худалдан авалт, бүртгэлийн мэргэжилтэн худалдан авалтын шийдвэр гарахын өмнө сонгосон худалдан авалтын арга зөв эсэх, үнийн санал бүрэн авагдсан эсэх, сонгон шалгаруулалтын онооны үр дүн нь шийдвэр гаргалттай нийцэж байгаа эсэх дээр хяналт тавина.</p></div>
+      <div class="agent"><b>Agent:</b> 8.4 is the core check list. Default weights come from 8.3; the Excel template uses 50/10/40, so an override needs a reason (see questions).</div></div></details>
+
+    <details class="acc"><summary><span class="num">9</span><span class="st2">ХУДАЛДАН АВАЛТЫН ГЭРЭЭ БАЙГУУЛАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">9.1</b>Нийлүүлэгч сонгон шалгаруулах үе шат бүрэн дуусаж, нийлүүлэгч бараа, ажил үйлчилгээг нийлүүлэхээр харилцан тохиролцсон тохиолдолд худалдан авалтын гэрээг байгуулна.</p>
+      <p><b class="n">9.2</b>Худалдан авалт, бараа, ажил үйлчилгээ гүйцэтгэх гэрээг банкийг төлөөлж захиалагч нэгжийн захирал эсвэл тухайн худалдан авч буй бараа, ажил, үйлчилгээг хариуцан ажиллаж буй ажилтан байгуулах ба Гүйцэтгэх захирал батална.</p>
+      <p><b class="n">9.3</b>Дараах худалдан авалтад үнийн дүнгээс үл хамааран гэрээг зайлшгүй бичгээр байгуулна. Үүнд: 9.3.1 Машин, тоног төхөөрөмж; 9.3.2 Үл хөдлөх хөрөнгө, барилга байгууламж бариулах, худалдан авах; 9.3.3 Баталгаат хугацаатай бараа, үйлчилгээ; 9.3.4 Зээлээр худалдан авалт хийх; 9.3.5 Программ хангамж худалдаж авах; 9.3.6 Урьдчилгаа төлбөрийн нөхцөлтэй худалдан авалт.</p>
+      <p><b class="n">9.4</b>Худалдан авах гэрээ байгуулахдаа Банк өөрийн гэрээний загварыг ашиглах ба шаардлагатай тохиолдолд Хууль зүй, Комплаенсийн нэгж болон Санхүүгийн бүртгэл, тайлангийн нэгжээр хянагдсаны үндсэн дээр Нийлүүлэгчийн загварыг ашиглаж болно. Банк нь олон давтамжтай худалдан авдаг бараа, ажил, үйлчилгээний нэгж үнэ, хөнгөлөлтийн хувь, төлбөрийн нөхцөл, нийлүүлэх хугацаа зэрэг гол нөхцөлүүдийг тохиролцож Мастер гэрээг байгуулж болно.</p>
+      <p><b class="n">9.4.1</b>Гэрээг 6 сараас 3 жил хүртэлх хугацаагаар байгуулна. <b class="n">9.4.2</b>Нэг болон түүнээс дээш Нийлүүлэгчтэй ижил төрлийн Мастер гэрээг байгуулах бол ижил нөхцөлийг шаардана. <b class="n">9.4.3</b>Мастер гэрээнд заасан бараа үйлчилгээг өөр Нийлүүлэгчээс тодорхой үндэслэл болон эрх бүхий албан тушаалтны зөвшөөрөлгүйгээр худалдан авахыг хориглоно. <b class="n">9.4.4</b>Гэрээнд хамаарах ангиллын бараа, үйлчилгээ худалдан авахдаа тухай бүр зах зээлийн өрсөлдөхүйц үнэ эсэхийг харьцуулж шалгана. <b class="n">9.4.5</b>Мастер гэрээ байгуулснаар Нийлүүлэгч талд илт давуу тал олгосон байхыг хориглоно.</p></div>
+      <div class="agent"><b>Agent:</b> flag "written contract required" when the item is equipment, has a warranty, is software, or the payment has an advance. Check the master-contract list before a direct purchase.</div></div></details>
+
+    <details class="acc"><summary><span class="num">10</span><span class="st2">ТӨЛБӨР ШИЛЖҮҮЛЭХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">10.1</b>Худалдан авалтын төлбөрийн хүсэлтийг "Power app" системээр дамжуулан илгээх ба дараах анхан шатны баримтуудыг хавсаргаж, эх хувийг Санхүүгийн бүртгэл, тайлангийн нэгж хүлээн авна. Үүнд: 10.1.1 Харилцагч байгууллагын нэхэмжлэл; 10.1.2 Худалдан авалтын шийдвэрийн хуудас, үнийн саналын хамт (Хавсралт 1-3); 10.1.3 Баталгаажсан гэрээний хувь; 10.1.4 Гэрээний гүйцэтгэлийн явц, эсвэл дууссаныг баталсан бараа үйлчилгээ хүлээн авсан акт эсвэл зарлагын баримт; 10.1.5 И-баримт</p>
+      <p><b class="n">10.2</b>"Power app" системээр илгээсэн төлбөрийн хүсэлтийг захиалагч нэгжийн удирдлага болон санхүүгийн шинжээч батална.</p>
+      <p><b class="n">10.3</b>Батлагдсан хүсэлтийг төлбөр тооцоо хариуцсан нягтлан бодогч шалган хүлээн авч төлбөр шилжүүлэх гүйлгээг бэлтгэн ахлах мэргэжилтэн эсвэл захирлаар хянуулж, Гүйцэтгэх захирал зөвшөөрснөөр бэлтгэн нийлүүлэгчийн дансанд шилжүүлнэ.</p>
+      <p><b class="n">10.4</b>Төлбөрийг долоо хоногийн бүрийн Пүрэв гаригт шилжүүлэх ба яаралтай гүйлгээг хариуцсан нэгж нь тусгайлан мэдэгдэж гүйлгээг тухай бүр хийлгэнэ.</p></div>
+      <div class="agent"><b>Agent:</b> the archive folder for one purchase = these five documents. Power App already exists, so the M365 route fits.</div></div></details>
+
+    <details class="acc"><summary><span class="num">11</span><span class="st2">ЧАНАР, ТЕХНИКИЙН ТУСГАЙ НӨХЦӨЛИЙН ХЯНАЛТ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">11.1</b>Чанар, техникийн тусгай нөхцөлийн шаардлага хангасан бараа материал, ажил үйлчилгээ захиалж, үйлдвэрлүүлж, хүлээн авах зорилгоор нийлүүлэлтийн чанар, техникийн хяналтыг захиалагч нэгж, шаардлагатай тохиолдолд Гүйцэтгэх захирлын тушаалаар тусгай нарийн мэргэжлийн баг эсвэл мэргэжилтэн томилох замаар дараах үе шаттайгаар хийнэ.</p>
+      <p><b class="n">11.1.1</b>Худалдан авалтын захиалгын шатанд бараа материал, ажил үйлчилгээний чанарын шаардлагыг тодорхойлж захиалгад тусгах;</p>
+      <p><b class="n">11.1.2</b>Худалдан авалтыг гүйцэтгэх шатанд нийлүүлэгчээс ирүүлсэн техникийн болон чанарын баримт бичгүүдийг хянаж, зөвшөөрөл авах. Үүнд харьцуулалтын шалгуур үзүүлэлт буюу техникийн үзүүлэлтийг оновчтой тодорхойлж, техникийн үнэлгээг бэлтгэсэн ажилтан, үнэлгээний үнэн зөв байдалд худалдан авалт бүртгэлийн мэргэжилтэн хяналт тавих ба дараалсан хяналтыг худалдан авалтын менежер тус бүр хийж худалдан авалтын шийдвэрийн хуудас дээр гарын үсэг зурснаар баталгаажна;</p>
+      <p><b class="n">11.1.3</b>Үйлдвэрлэл, тээвэрлэлт, нийлүүлэлтийн шатанд бараа материал, ажил үйлчилгээний үйлдвэрлэлийн чанарын хяналтыг хийж, тээвэрлэлтийг эхлүүлэх зөвшөөрөл авах /шаардлагатай бол/;</p>
+      <p><b class="n">11.1.4</b>Хүлээн авах, суурилуулах, шатанд хяналт хийж, хүлээн авах зөвшөөрөл авах.</p></div>
+      <div class="agent"><b>Agent:</b> 11.1.2 fixes the review chain on the sheet: prepared by → ХА specialist → ХА manager.</div></div></details>
+
+    <details class="acc"><summary><span class="num">12</span><span class="st2">БАРАА МАТЕРИАЛ, АЖИЛ ҮЙЛЧИЛГЭЭГ ХҮЛЭЭН АВАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">12.1</b>Аливаа бараа, ажил үйлчилгээг хүлээн авсан нэгжийн хариуцсан ажилтан нь хүлээн авсан баримтыг нэгжийн удирдлагаар баталгаажуулан Санхүүгийн бүртгэл, тайлангийн нэгжид хүргүүлэх үүрэг хүлээнэ.</p>
+      <p><b class="n">12.2</b>Хариуцсан ажилтан нь худалдан авалтаар хүлээн авсан бараа, ажил үйлчилгээний биет болоод биет бус зүйлийн бүрэн бүтэн байдал, чанарыг хариуцан ажиллана.</p>
+      <p><b class="n">12.3</b>Гэрээний нийт дүн гурван зуун (300) сая төгрөг болон түүнээс дээш гарсан тохиолдолд гэрээнд гүйцэтгэлийн үнэлгээ, шалгуурыг заавал тусгаж түүний дагуу үнэлж холбогдох арга хэмжээг авна.</p></div>
+      <div class="agent"><b>Agent:</b> the Акт template closes the purchase; attach it to the archive folder.</div></div></details>
+
+    <details class="acc"><summary><span class="num">13</span><span class="st2">ТАЙЛАГНАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">13.1</b>Санхүүгийн бүртгэл, тайлангийн хэлтсийн худалдан авалт, бүртгэлийн мэргэжилтэн худалдан авалтын тайланг сар бүрийн 10-ны өдрийн дотор банкны Гүйцэтгэх захирал болон нэгжийн удирдлагад тайлагнана.</p></div>
+      <div class="agent"><b>Agent:</b> the archive can generate this monthly report.</div></div></details>
+
+    <details class="acc"><summary><span class="num">14</span><span class="st2">ХАРИУЦЛАГА, ХЯНАЛТ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">14.1</b>Үнийн саналыг хуурамчаар үйлдэх, албан бусаар буюу аман хэлбэрээр үнийн санал авах, сонгон шалгаруулалтыг энэхүү журмын дагуу хийгээгүй нь Эрүүгийн болон Зөрчлийн хариуцлага хүлээлгэхээргүй байх тохиолдолд тухайн ажилтан болон захиалагч нэгжийн удирдлагад "Хөдөлмөрийн дотоод журам"-д заасны дагуу хариуцлага ногдуулна.</p>
+      <p><b class="n">14.2</b>Буруутай албан тушаалтанд хуулийн болон сахилгын хариуцлага хүлээлгэсэн эсэхээс үл хамаарч учирсан хохирлыг бүрэн төлүүлнэ.</p>
+      <p><b class="n">14.3</b>Хууль тогтоомжоор болон эрх бүхий байгууллагаас тогтоосон эсвэл банкны төлөөлөн удирдах зөвлөл, гүйцэтгэх удирдлагын хүчин төгөлдөр шийдвэрээр тогтоосон аливаа хязгаарлалт, баримтлах зарчим, шаардлагад нийцэж байгаа эсэхийг Санхүүгийн бүртгэл, тайлангийн хэлтсээс хянана.</p></div>
+      <div class="agent"><b>Agent:</b> a quote taken from a chat message is informal under 14.1. Read it, but mark it "needs a formal quote" until one is attached.</div></div></details>
+  </div>
+
+</div></section>
+
+<section class="band view" id="tender"><div class="wrap">
+  <div class="sec"><h2>Тендер шалгаруулалтын <span class="m">журам</span></h2>
+    <label class="search"><input id="q2" data-s type="search" placeholder="Журмаас хайх: хороо, үнэлгээ…" autocomplete="off"><span class="cnt"></span></label></div>
+  <p class="mut sm" style="margin:-8px 0 18px">Applies above 300 сая. The deck leaves tender out of the hackathon scope, but its evaluation rules are a good model for comparison. Хавсралт 2–3 (жингийн хувь) not provided.</p>
+  <div class="accs" data-kb>
+    <details class="acc"><summary><span class="num">1</span><span class="st2">НИЙТЛЭГ ҮНДЭСЛЭЛ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">1.1</b>Энэхүү журам нь банкны хэрэгцээнд бараа материал, ажил үйлчилгээ нийлүүлэгчийг Тендер шалгаруулалтын аргаар сонгох тэдгээртэй холбогдон үүсэх харилцааг зохицуулах, мөн тендерийн баримт бичигт заасан хугацаанд ирүүлсэн тендерүүдээс шаардлага хангасан, хамгийн сайн үнэлэгдсэн тендерийг тодорхойлоход оршино.</p>
+      <p><b class="n">1.2</b>"Худалдан авалтын үйл ажиллагааны журам"-д заасан тендер шалгаруулалтын аргаар худалдан авалтыг зохион байгуулах нөхцөл бүрдсэн тохиолдолд энэхүү журмыг баримтална.</p></div></div></details>
+
+    <details class="acc"><summary><span class="num">2</span><span class="st2">НЭР ТОМЬЁОНЫ ТАЙЛБАР</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">2.1.2</b><b>Тендерийн хороо</b> — Банкны Гүйцэтгэх захирлын тушаалаар томилогдсон, энэхүү журмын дагуу тендер шалгаруулалтын үйл ажиллагааг зохион байгуулах зорилгоор байгуулагдсан ажлын хэсгийг;</p>
+      <p><b class="n">2.1.5</b><b>Нээлттэй тендер шалгаруулалтын арга</b> — Тендерийн урилгыг М-Си-Эс нийлүүлэгчийн порталаар нээлттэй зарлан мэдээлж, сонирхогч этгээдийг тогтоосон хугацаанд тендер ирүүлж, тендерт оролцох адил, тэгш боломжоор хангахад чиглэгдсэн худалдан авалтын үйл ажиллагааг;</p>
+      <p><b class="n">2.1.6</b><b>Хязгаарлагдмал тендер шалгаруулалтын арга</b> — Тендерийг нээлттэй зарлахгүйгээр сонгогдсон нийлүүлэгчид М-Си-Эс нийлүүлэгчийн порталаар урилга илгээхийг;</p>
+      <p><b class="n">2.1.7</b><b>Шийдвэр баталгаажуулалт</b> — Аливаа шийдвэрийг М-Си-Эс нийлүүлэгчийн порталаар дамжуулан хүлээн авсан саналыг цаасаар болон цахим шуудангаар баталгаажуулахыг;</p></div></div></details>
+
+    <details class="acc"><summary><span class="num">3</span><span class="st2">ТЕНДЕР ШАЛГАРУУЛАЛТЫН ҮЙЛ АЖИЛЛАГАА</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">3.1</b>Тендер шалгаруулалт бүрт банкны Гүйцэтгэх захирлын тушаалаар тендерийн хороог томилно.</p>
+      <p><b class="n">3.2</b>Тендерийн хорооны бүх гишүүд ашиг сонирхлын зөрчил байгаа эсэх талаар мэдүүлсэн байна.</p>
+      <p><b class="n">3.3</b>Тендерийн хороо нь гурав болон түүнээс дээш сондгой тооны гишүүнтэй байна: Хорооны дарга; Худалдан авалтын мэргэжилтэн; Захиалагч нэгжийг төлөөлөх ажилтан; Чиг үүрэг бүхий холбогдох бусад нэгжийг төлөөлсөн ажилтан; Хяналтын гишүүн (дотоод аудит эсвэл комплаенс). Нэг гишүүн давхар үүрэг гүйцэтгэж болно.</p>
+      <p><b class="n">3.6</b>Хороо: тендер шалгаруулалтын аргыг сонгох; тендерийн баримт бичгийг боловсруулах, танилцах, батлах; оролцогчийн ирүүлсэн тендерийг нээх, хянан үзэх, үнэлэх, дүгнэлт гаргах; шалгарсан нийлүүлэгчтэй хэлэлцээр хийх, гэрээ байгуулах.</p>
+      <p><b class="n">3.7</b>Хорооны гишүүн тус бүр 1 саналын эрхтэй байх ба саналын эрхтэй нийт гишүүдийн 70% болон түүнээс дээш хувь нь хуралд оролцсоноор тухайн хурал хүчин төгөлдөр болно.</p>
+      <p><b class="n">3.8</b>Хорооны хуралд оролцсон нийт гишүүдийн олонхын саналаар тухайн хурлаас гарсан шийдвэр хүчин төгөлдөр болно.</p>
+      <p><b class="n">3.9</b>Хорооны шийдвэр хурлын тэмдэглэл хэлбэртэй байх бөгөөд хорооны бүх гишүүд гарын үсэг зурж баталгаажуулсан байна.</p>
+      <p class="sm mut">3.4 roles: the procurement officer keeps minutes, receives and stores bid documents, prepares the invitation, answers questions, consolidates the evaluation and reports, notifies bidders, acts as secretary.</p></div></div></details>
+
+    <details class="acc"><summary><span class="num">4</span><span class="st2">ТЕНДЕРИЙН УРЬДЧИЛСАН СУДАЛГАА</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">4.1</b>Тендерийн хороо худалдан авах бараа, ажил, үйлчилгээний урьдчилсан судалгааг тендер зарлахаас өмнө хийнэ: бараа, ажил, үйлчилгээний үзүүлэлт, тодорхойлолт; өмнө нь байгуулсан гэрээ, гэрээ дүгнэсэн акт, гүйцэтгэлийн үнэлгээ, худалдан авалтын түүх; дотоод мэдээллийн санд хандах; жилийн нийт зарцуулалт, тоо хэмжээ; тухайн зах зээлийн нөхцөл байдал; шинэ болон боломжит нийлүүлэгчийг тодорхойлох. Судалгааны дүнд үндэслэж тендер шалгаруулалтын арга болон үнэлгээний шалгуур, хувь хэмжээг тогтооно.</p>
+      <p><b class="n">4.2</b>Урьдчилсан судалгааг хийхдээ Хавсралт 3-н дагуу үзүүлэлт тус бүрийн ач холбогдлоор нь үнэлгээний хувь хэмжээг дэлгэрэнгүй тогтооно.</p></div>
+      <div class="agent"><b>Agent:</b> "purchase history" and "internal database" are exactly what the archive gives back.</div></div></details>
+
+    <details class="acc"><summary><span class="num">5</span><span class="st2">ТЕНДЕР ШАЛГАРУУЛАЛТЫН АРГА</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">5.1</b>Нээлттэй тендер: Тендерийн урилгыг М-Си-Эс нийлүүлэгчийн порталаар, шаардлагатай гэж үзсэн тохиолдолд үндэсний хэмжээний өдөр тутмын сонин, хэвлэл мэдээллийн бусад хэрэгслээр нийтэд зарлана.</p>
+      <p><b class="n">5.2</b>Хязгаарлагдмал тендер: 5.2.1 Гадаад худалдан авалт; 5.2.2 Мэргэжлийн өндөр ур чадвар, туршлага, техник, технологи шаардсан нарийн төвөгтэй бараа, ажил, үйлчилгээ гүйцэтгэх чадвартай гүйцэтгэгчийн тоо хязгаарлагдмал (нотлох баримтыг хавсаргах); 5.2.3 Тусгай зөвшөөрөл эзэмшигч этгээдийн тоо хязгаарлагдмал (нотлох баримтыг хавсаргах); 5.2.4 Албан ёсны эрх бүхий нийлүүлэгчийн тоо хязгаарлагдмал (нотлох баримтыг хавсаргах); 5.2.5 Банкны бизнесийн болон үйл ажиллагааны нууц задрах эрсдэлтэй гэж үзсэн тохиолдолд. (үндэслэлийг хавсаргах)</p>
+      <p><b class="n">5.3</b>Урилга илгээх нийлүүлэгчдийн жагсаалтыг бэлтгэн Гүйцэтгэх удирдлагад танилцуулж зөвшөөрөл авах ба уг зөвшөөрөл болон хаалттай зарлах нөхцөл бүрдсэн нотлох баримтыг тус тус тендерийн баримт бичигт хадгална.</p></div></div></details>
+
+    <details class="acc"><summary><span class="num">6</span><span class="st2">ТЕНДЕРИЙН БАРИМТ БИЧГИЙГ БЭЛТГЭХ, ОРОЛЦОГЧИД ОЛГОХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">6.1</b>Хороо тендерийн үнэлгээний шалгуур болон эзлэх хувь хэмжээг тодорхойлж, тендерийн урилга, баримт бичигт тусгасан байна.</p>
+      <p><b class="n">6.3</b>Бараа, ажил, үйлчилгээг зориулалт, нэр, төрөл, газар зүйн байрлалыг харгалзан тендерийг хоёр болон түүнээс дээш багцад хувааж болно.</p>
+      <p><b class="n">6.5</b>Хороо тендерт оролцогчоос тендерийн баталгаа ирүүлэхийг шаардаж болно.</p>
+      <p><b class="n">6.8</b>Тендер хүлээн авах эцсийн хугацааг тендерийг анх зарлан мэдээлсэн эсхүл урилга тараасан өдрөөс эхэлж хамгийн багадаа ажлын 5 буюу түүнээс дээш өдрөөр тогтооно.</p>
+      <p><b class="n">6.9</b>Дараах тохиолдолд хорооны шийдвэрээр тендер хүлээн авах хугацааг сунгаж болно: Тендерт оролцогчийн тоо 3-с доош; Тендерт оролцогч хугацаа сунгах хүсэлт тавьсан; Бусад хүндэтгэх шалтгаан.</p></div></div></details>
+
+    <details class="acc"><summary><span class="num">7</span><span class="st2">ТЕНДЕР ХҮЛЭЭН АВАХ, НЭЭХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">7.2</b>Нээлтийн тэмдэглэлд оролцогчдын ирүүлсэн тендерийн баримт бичгийн бүрдэл болон үнийн саналыг бүртгэнэ.</p>
+      <p><b class="n">7.3</b>Оролцогчийн баримт бичгийн бүрдэл дутуу, алдаатай тохиолдолд хорооны гишүүдийн саналыг үндэслэн тухайн оролцогчийн тендерийг үнэлгээнээс хасч эсхүл нэмэлт баримт бичгийг шаардаж болно.</p>
+      <p><b class="n">7.4</b>Тендер нээх үед тэмдэглэл заагаагүй үнэ, хөнгөлөлт болон хувилбарт тендерийн үнийг үнэлгээ хийхэд тооцохгүй.</p></div>
+      <div class="agent"><b>Agent:</b> 7.3 is the model for the missing-information warning: exclude or request more.</div></div></details>
+
+    <details class="acc"><summary><span class="num">8</span><span class="st2">ТЕНДЕР ҮНЭЛЭХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">8.1</b>Хорооны гишүүд оролцогчийн саналыг урьдчилж баталсан үнэлгээний шалгуур, эзлэх хувь хэмжээний хүрээнд нийцлийн, санхүүгийн, техникийн чадавх болон үнийг үнэлнэ.</p>
+      <p><b class="n">8.2</b>Үл нийцэл: Төлбөрийн болон мэргэжлийн чадвар (татан буугдаж байгаа, төлбөрийн чадвар нь эрсдэлд орсон; сүүлийн гурван жилд мэргэжлийн алдаа нийтэд ил болсон); Өр төлбөр (ШШГГ, татвар, нийгмийн даатгалын лавлагаагаар хугацаа хэтэрсэн өр); Эрх зүйн үл нийцэл (гэрээний үүргээ биелүүлээгүй; худал мэдээлэл; авлига, мөнгө угаах, терроризм; хориг арга хэмжээний жагсаалт; Банкны ажилтанд бэлэг өгсөн; сүүлийн 5 жилд ял шийтгэгдсэн).</p>
+      <p><b class="n">8.3</b>Үнийн саналыг үнэлэх: Үнэ, хөнгөлөлт, урамшууллын нөхцөл; Төлбөрийн нөхцөл; Бусад зардлын тооцоо үүнд даатгал, тээвэр, суурилуулалт, ашиглалтын зардал; Борлуулалтын дараах үйлчилгээ, техникийн туслалцаа; Сэлбэг, эд ангийн олдоц, нийлүүлэлт болон үнийн баталгаа.</p>
+      <p><b class="n">8.4</b>Техникийн ба бусад шалгуур: Бараа, ажил, үйлчилгээний үзүүлэлт; Ажлын туршлага; Чанар (гэрчилгээ, үйлдвэрлэгчийн итгэмжлэл); Баталгаат хугацаа, нөхцөл; Нийлүүлэх хугацаа, нөхцөл; Ажиллах хүч; Техник, тоног төхөөрөмжийн хүчин чадал.</p>
+      <p><b class="n">8.5</b>Санхүүгийн чадавх: Баталгаажсан санхүүгийн тайлан, шаардлагатай бол аудитлагдсан санхүүгийн тайлан.</p>
+      <p><b class="n">8.6</b>Санал тэнцсэн тохиолдолд давуу эрх: Монгол Улсын гарал үүсэлтэй бараа; орон нутагт харьяалалтай; хөгжлийн бэрхшээлтэй иргэн ажиллуулдаг; ажилтны гуравны хоёроос доошгүй хувь нь эмэгтэй; байгаль орчин, засаглалын сайн бодлого.</p></div>
+      <div class="agent"><b>Agent:</b> 8.4 is a ready-made list of technical criteria to offer when the ordering unit sets its own. 8.2 is a supplier checklist.</div></div></details>
+
+    <details class="acc"><summary><span class="num">9</span><span class="st2">БҮХ ТЕНДЕРЭЭС ТАТГАЛЗАХ, ДАХИН ЗАРЛАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <table><tr><th>Тохиолдол</th><th>Авах арга хэмжээ</th></tr>
+      <tr><td>Тендерт оролцох хүсэлт нэг ч оролцогч ирүүлээгүй; Шаардлагад нийцсэн нэг ч тендер ирээгүй</td><td>Тендер шалгаруулалтыг цуцлах; баримт бичигт шаардлагатай өөрчлөлт оруулан дахин зарлах</td></tr>
+      <tr><td>Шаардлагад нийцсэн бүх тендерийн үнэ төсөвт өртгөөс хэтэрсэн</td><td>Гэрээний үнийг төсөвт өртөгт багтаах зорилгоор оролцогчтой хэлэлцээ хийж, худалдан авалтын эрх мэдлийн хуваарилалтын дагуу шийдвэрлүүлэх</td></tr></table></div></div></details>
+
+    <details class="acc"><summary><span class="num">10</span><span class="st2">ШИЙДВЭР БАТЛУУЛАХ, ГЭРЭЭ БАЙГУУЛАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">10.1</b>Хороо тендерийн нэгдсэн үнэлгээгээр хамгийн өндөр оноо авсан оролцогчийг шалгаруулна. Хорооны шийдвэрээ Удирдлагын хороонд тайлагнаж, гэрээ байгуулах зөвшөөрөл авна.</p>
+      <p><b class="n">10.2</b>Дараах тохиолдолд банкны ТУЗ-аас гэрээ байгуулах зөвшөөрөл авна: 5.2-т зааснаас өөр үндэслэлээр хязгаарлагдмал хэлбэрээр зарласан бол; хязгаарлагдмал дотоод тендерийн үнийн дүн нэг тэрбум төгрөгөөс дээш бөгөөд ТУЗ-аар тусгайлан шийдвэрлэхээр баталсан бол.</p>
+      <p><b class="n">10.4</b>Шалгарсан оролцогч гэрээ байгуулахаас татгалзсан, гүйцэтгэлийн баталгаа ирүүлээгүй, заасан хугацаанд гэрээнд гарын үсэг зураагүй бол дараагийн хамгийн өндөр оноогоор үнэлэгдсэн оролцогчтой гэрээ байгуулна.</p>
+      <p><b class="n">10.5</b>Гэрээг банкны Хууль эрхзүй, нийцүүлэлтийн нэгж, Санхүүгийн бүртгэл, тайлангийн нэгжээр заавал хянуулсан байна.</p></div></div></details>
+
+    <details class="acc"><summary><span class="num">11</span><span class="st2">ХУДАЛДАН АВАХ АЖИЛЛАГААГ ТАЙЛАГНАХ</span><span class="chev"></span></summary><div class="body"><div class="cl">
+      <p><b class="n">11.1</b>Хадгалах баримт: Тендерийн хороо томилсон тушаал; урилга, баримт бичиг; нээлтийн тэмдэглэл, хурлын тэмдэглэл; оролцогчоос ирүүлсэн тендерийн эх хувь; үнэлгээний тайлан; гэрээ байгуулах эрх олгох хуудас; шалгараагүй оролцогчид өгсөн хариу; гэрээ; бичгээр болон и-мэйлээр гаргасан шийдвэрүүд.</p>
+      <p><b class="n">11.2</b>Оролцогчоос ирүүлсэн аливаа санал гомдлыг бүх төрлийн сувгаар хүлээн авч холбогдох нэгжид шилжүүлэн шийдвэрлэнэ.</p>
+      <p><b class="n">Хавсралт 1</b>Загвар: хороо томилох тушаал; тендерийн зар (supplier.mcs.mn); урьдчилсан судалгаа; урилга; баримт бичиг; үнэлгээний тайлан (нээлтийн тэмдэглэл, нэгтгэсэн үнэлгээ, үнийн ба техникийн саналын үнэлгээ, эрх олгох хуудас).</p></div></div></details>
+  </div>
+</div></section>
+
+<section class="band view" id="tasks"><div class="wrap">
+  <div class="sec"><h2>Даалгавар: <span class="m">3 жишээ худалдан авалт</span></h2><p>Each folder has a partly filled decision sheet plus the supplier documents. Quoted cells are the client's own notes from column K/L/N of the task files.</p></div>
+
+  <div class="tile">
+    <div class="sec" style="margin:0"><h3>Шууд даалгавар <span class="tag m">Шууд</span></h3><span class="mut sm">261207 Шууд ХА даалгавар.xlsx · Шууд үнийн санал.pdf</span></div>
+    <div class="task">
+      <div>
+        <dl class="kv"><dt>Захиалагч нэгж</dt><dd>Оффис менежмент</dd><dt>Зориулалт</dt><dd>Оффис тохижолт</dd><dt>Нийлүүлэгч</dt><dd>Топика ХХК, үнийн санал QU20546</dd><dt>Огноо</dt><dd>2026-09-07, хүчинтэй 2026-09-07</dd><dt>Төлбөр</dt><dd>Шууд төлбөр</dd></dl>
+        <div class="scroll"><table><tr><th>Бараа</th><th class="r">Тоо</th><th class="r">Нэгж үнэ</th><th class="r">Нийт</th></tr>
+        <tr><td>UTP Patch Cord 2m Cat5e</td><td class="r">10</td><td class="r">4,000</td><td class="r">40,000</td></tr>
+        <tr><td>UTP Patch Cord 0.5m Cat6A</td><td class="r">5</td><td class="r">3,500</td><td class="r">17,500</td></tr>
+        <tr><td>UTP Patch Cord 1m Cat6A</td><td class="r">10</td><td class="r">4,200</td><td class="r">42,000</td></tr>
+        <tr><td>UTP Patch Cord 3m Cat6A</td><td class="r">10</td><td class="r">7,200</td><td class="r">72,000</td></tr>
+        <tr><td colspan="3">Татваргүй 155,909.10 + НӨАТ 15,590.90</td><td class="r"><b>171,500₮</b></td></tr></table></div>
+      </div>
+      <div>
+        <p class="sm"><b>Client requirements</b></p>
+        <p class="q sm">Нийлүүлэгч, Огноо: Автоматаар бөглөгддөг байх</p>
+        <p class="q sm">Бараа: Автоматаар бөглөгддөг байх, олон item байж болох</p>
+        <p class="q sm">Төлбөрийн нөхцөл, Нийлүүлэх хугацаа, Баталгаат хугацаа, Худалдан авалтын дүн: Автоматаар бөглөгддөг байх</p>
+        <p class="q sm">Баталсан: Эрх мэдэл шилжүүлэх матрицын дагуу бөглөгдөх/Захиалагч нэгжээс хамаарч</p>
+        <p class="sm mut">Төсөв хянасан Ч. Дагвасүмбэрэл · ХА хянасан Н. Цолмонгэрэл · Бэлтгэсэн Д. Оюун-Эрдэнэ, Оффис менежментийн хэлтсийн менежер</p>
+        <p class="sm"><b>What the agent should catch</b></p>
+        <div class="flag"><b>Method</b> Шууд, ≤5 сая (3.3.3). Approver ≤5M: Хэлтсийн удирдлага (matrix) / НЗ (4.2).</div>
+        <div class="flag"><b>Expired</b> Quote valid only on its issue date.</div>
+        <div class="flag"><b>Missing</b> Нийлүүлэх хугацаа, баталгаат хугацаа, НИЙТ ТӨСӨВТ ДҮН. Ask the supplier and the unit.</div>
+        <div class="flag"><b>Shortcut</b> If in a direct-expense budget, the decision is confirmed by the approved payment request (7.1.1).</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tile" style="margin-top:18px">
+    <div class="sec" style="margin:0"><h3>Харьцуулалтын даалгавар <span class="tag m">Харьцуулалт</span></h3><span class="mut sm">261207 Харьцуулалт ХА даалгавар.xlsx · Uniin sanal 1.xlsx · 2.pdf · 3.xlsx</span></div>
+    <dl class="kv" style="margin-top:12px"><dt>Захиалагч нэгж</dt><dd>Оффис менежментийн хэлтэс</dd><dt>Зориулалт</dt><dd>М Hackaton/Драгон төв засал: батлагдсан зургийн дагуу оффис засал, 20.8 м²</dd><dt>Төсөвт дүн</dt><dd><b>30,000,000₮</b></dd><dt>Техник</dt><dd>Ерөнхий инженер: Инженертэй байх (20) · Туршлага: Оффис заслын туршлагатай байх, сүүлийн 3 жил (20)</dd><dt>Хугацаа</dt><dd>14 хоногт гүйцэтгэх (5) · Баталгаат хугацаа 1 жил байх (5)</dd></dl>
+    <div class="scroll" style="margin-top:12px"><table class="stack"><thead><tr><th>Санал</th><th>Нийлүүлэгч</th><th class="r">Нэгж үнэ / м²</th><th class="r">Нийт, НӨАТ-тэй</th><th class="r">Үнэ оноо 45 / 50</th><th>Төлбөр</th><th>Гүйцэтгэх</th><th>Баталгаа</th><th>Хүчинтэй</th><th>Ажиллах хүч, туршлага</th></tr></thead><tbody>
+      <tr><td data-l="Санал">1 · xlsx</td><td data-l="Нийлүүлэгч"><span class="tag r">нэр байхгүй</span></td><td data-l="Нэгж үнэ / м²" class="r">1,985,000</td><td data-l="Нийт, НӨАТ-тэй" class="r">41,288,000</td><td data-l="Үнэ оноо 45 / 50" class="r">23.4 / 26.0</td><td data-l="Төлбөр">60/20/20</td><td data-l="Гүйцэтгэх">20 хоног</td><td data-l="Баталгаа">1 жил</td><td data-l="Хүчинтэй">14 хоног</td><td data-l="Ажиллах хүч, туршлага">Ерөнхий инженер 18 жил; 12 projects, no years given</td></tr>
+      <tr><td data-l="Санал">2 · pdf</td><td data-l="Нийлүүлэгч"><span class="tag r">нэр байхгүй</span></td><td data-l="Нэгж үнэ / м²" class="r">—</td><td data-l="Нийт, НӨАТ-тэй" class="r">21,506,210</td><td data-l="Үнэ оноо 45 / 50" class="r">45.0 / 50.0</td><td data-l="Төлбөр">"ярилцах боломжтой"</td><td data-l="Гүйцэтгэх"><span class="tag r">—</span></td><td data-l="Баталгаа"><span class="tag r">—</span></td><td data-l="Хүчинтэй"><span class="tag r">—</span></td><td data-l="Ажиллах хүч, туршлага"><span class="tag r">—</span> Letter only, урилга MB26Q12</td></tr>
+      <tr><td data-l="Санал">3 · xlsx</td><td data-l="Нийлүүлэгч">Төгс эвт цамхаг ХХК</td><td data-l="Нэгж үнэ / м²" class="r">2,250,000</td><td data-l="Нийт, НӨАТ-тэй" class="r">46,800,000</td><td data-l="Үнэ оноо 45 / 50" class="r">20.7 / 23.0</td><td data-l="Төлбөр">50/45/5</td><td data-l="Гүйцэтгэх">16 хоног</td><td data-l="Баталгаа">1 жил</td><td data-l="Хүчинтэй">30 хоног</td><td data-l="Ажиллах хүч, туршлага">Ерөнхий инженер 40 жил; 3 contracts 2023–2025</td></tr>
+    </tbody></table></div>
+    <div class="task">
+      <div><p class="sm"><b>Client requirements</b></p>
+        <p class="q sm">Үнэлгээний нэгтгэл, Дүгнэлт, Огноо: Автоматаар бөглөгддөг байх</p>
+        <p class="q sm">Автоматаар нийт үнийн тооцон орж ирдэг байх, үнийн саналтай тулгадаг байх</p>
+        <p class="q sm">Техникийн саналын харьцуулалт: Автоматаар бөглөгдөн, мэдээлэл дутуу гээд санал болгодог байх</p>
+        <p class="q sm">Төлбөрийн нөхцөл/Шалгарсан, Худалдан авалтын дүн/Шалгарсан: Автоматаар бөглөгддөг байх</p>
+        <p class="q sm">Баталсан: Үнийн дүнгээс хамааран захиалагч нэгжийн захирал · Зөвшөөрсөн: Үнийн дүнгээс хамааран захиалагч нэгжийн менежер</p>
+        <p class="sm mut">Бэлтгэсэн Д. Оюун-Эрдэнэ · Төсөв хянасан Ч. Дагвасүмбэрэл · ХА хянасан Н. Цолмонгэрэл</p></div>
+      <div><p class="sm"><b>What the agent should catch</b></p>
+        <div class="flag"><b>Over budget</b> Quotes 1 and 3 exceed 30 сая; choosing either needs ТУЗ (4.3), or negotiate down.</div>
+        <div class="flag"><b>Missing</b> Quote 2 has no breakdown, timeline, warranty, staff or experience; quotes 1 and 2 have no supplier name.</div>
+        <div class="flag"><b>Deadline</b> No quote meets 14 days (20 and 16 days).</div>
+        <div class="flag"><b>Evidence</b> Insurance (min 50 сая) and тусгай зөвшөөрөл required by the quote instructions; none attached. Over 10 сая: М-Си-Эс announcement (3.4.2).</div>
+        <div class="flag"><b>Contract</b> 60% / 50% advance → written contract (9.3.6). Quotes dated 2026-04-21 have expired.</div></div>
+    </div>
+  </div>
+
+  <div class="tile" style="margin-top:18px">
+    <div class="sec" style="margin:0"><h3>Тусгай нөхцөл даалгавар <span class="tag m">Тусгай нөхцөл</span></h3><span class="mut sm">261207 Tусгай ХА даалгавар.xlsx · Uniin sanal Canon.pdf · Letter of Certification_ITZone (Canon).pdf</span></div>
+    <div class="task">
+      <div>
+        <dl class="kv"><dt>Захиалагч нэгж</dt><dd>Оффис менежмент</dd><dt>Зориулалт</dt><dd>Canon printer 1 өнгөт 1 харыг авах</dd><dt>Нийлүүлэгч</dt><dd>Ай Ти Зон ХХК, үнийн санал №044660</dd><dt>Огноо</dt><dd>2026-11-18, хүчинтэй 14 хоног</dd><dt>Нотлох баримт</dt><dd>Canon Singapore letter: ITZONE LLC is an appointed distributor in Mongolia, valid until 31 March 2027</dd></dl>
+        <div class="scroll"><table><tr><th>Бараа</th><th class="r">Тоо</th><th class="r">Нийт, НӨАТ-тэй</th></tr>
+        <tr><td>imageFORCE C3130 (A3 өнгөт, 12 сар)</td><td class="r">1</td><td class="r">23,044,900</td></tr>
+        <tr><td>imageRUNNER ADVANCE DX 4935i (A3 хар, 12 сар)</td><td class="r">1</td><td class="r">21,839,900</td></tr>
+        <tr><td>Pedestal, модон суурь</td><td class="r">2</td><td class="r">290,000</td></tr>
+        <tr><td>uniFLOW Cloud license, 12 сар</td><td class="r">2</td><td class="r">4,029,600</td></tr>
+        <tr><td>Micard reader</td><td class="r">2</td><td class="r">2,788,000</td></tr>
+        <tr><td>uniFLOW суурьлуулалт, тохиргоо</td><td class="r">2</td><td class="r">1,100,000</td></tr>
+        <tr><td colspan="2">53,092,400 − хөнгөлөлт 11% (5,840,164)</td><td class="r"><b>47,252,236₮</b></td></tr>
+        <tr><td colspan="2" class="mut">Template lines: Дүн (НӨАТ-гүй) / НӨАТ 10%</td><td class="r mut">42,956,578.18 / 4,295,657.82</td></tr></table></div>
+      </div>
+      <div>
+        <p class="sm"><b>Client requirements</b></p>
+        <p class="q sm">ҮҮССЭН ТУСГАЙ НӨХЦӨЛ: Автоматаар сонгодог байх</p>
+        <p class="q sm">ТАЙЛБАР (үндэслэл): Автоматаар санал болгодог байх</p>
+        <p class="q sm">Төлбөрийн нөхцөл, Нийлүүлэх хугацаа, Баталгаат хугацаа, Худалдан авалтын дүн: Автоматаар сонгодог байх</p>
+        <p class="q sm">Баталсан, Зөвшөөрсөн: Эрх мэдэл шилжүүлэх матрицын дагуу бөглөгдөх/Захиалагч нэгжээс хамаарч</p>
+        <p class="sm mut">Бэлтгэсэн Б. Номин, Захиргааны ажилтан · Төсөв хянасан Ч. Дагвасүмбэрэл · ХА хянасан Н. Цолмонгэрэл</p>
+        <p class="sm"><b>What the agent should catch</b></p>
+        <div class="flag"><b>Condition</b> Suggest №2 Нийлүүлэгч хязгаарлагдмал (албан ёсны эрх бүхий нийлүүлэгч). But the letter says "appointed", and Canon sells "directly or through its authorised distributors/resellers": ask for proof the number is limited, or run a comparison (3.6).</div>
+        <div class="flag"><b>Approver</b> 4.2: Санхүү хариуцсан захирал (5–50 сая). Matrix: 20–50M Хариуцсан захирал or ХН захирал for office management.</div>
+        <div class="flag"><b>Scope</b> Order says 2 printers; quote adds software, card readers, stands (5.3).</div>
+        <div class="flag"><b>Contract</b> Equipment, warranty, software → written contract (9.3.1, 9.3.3, 9.3.5). Payment terms missing. Quote expired 2026-12-02.</div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band view" id="templates"><div class="wrap">
+  <div class="sec"><h2>Шийдвэрийн хуудасны <span class="m">загвар</span></h2><p>261207 ХА шийдвэр загварууд M hackaton.xlsx: one sheet per method plus the acceptance act. These are the output format.</p></div>
+  <div class="grid">
+    <div class="tile"><h3>ШУУД ХУДАЛДАН АВАЛТЫН ШИЙДВЭР</h3><p class="mut sm">Direct procurement decision</p><ul class="l sm">
+      <li>Захиалагч нэгж, Захиалгын зориулалт, Нийлүүлэгч, Огноо</li><li>ЗАХИАЛГЫН НЭР, ТӨРӨЛ, ТОО ХЭМЖЭЭ: хүлээн авагч нэгж, төрөл, нэр, нэгж, тоо, нэгж үнэ, нийт</li><li>ЧАНАР, ТЕХНИКИЙН ШААРДЛАГА</li><li>БУСАД НӨХЦӨЛ: төлбөр, хугацаа, баталгаа, НИЙТ ТӨСӨВТ ДҮН, ХУДАЛДАН АВАЛТЫН ДҮН (НӨАТ-орсон / ороогүй)</li><li>Signers: Баталсан (захиалагч нэгжийн захирал), Төсөв хянасан, ХА нэгж хянасан, Бэлтгэсэн</li><li>Хавсралт: үнийн санал болон түүнтэй дүйцэх нэхэмжлэх</li></ul></div>
+    <div class="tile"><h3>ХАРЬЦУУЛАЛТЫН ХУДАЛДАН АВАЛТЫН ШИЙДВЭР</h3><p class="mut sm">Evaluation procurement decision</p><ul class="l sm">
+      <li>ҮНЭЛГЭЭНИЙ НЭГТГЭЛ: Үнийн санал 50 (min/үнэ × 50), Техникийн санал 40, Хугацааны санал 10, Нийт оноо, Дүгнэлт</li><li>ҮНИЙН САНАЛЫН ХАРЬЦУУЛАЛТ: 3 suppliers × нэгж үнэ, нийт</li><li>ТЕХНИКИЙН САНАЛЫН ХАРЬЦУУЛАЛТ: шалгуур, шаардлага, дээд оноо, оноо + тайлбар</li><li>ХУГАЦААНЫ САНАЛЫН ХАРЬЦУУЛАЛТ: гүйцэтгэх хугацаа, баталгаат хугацаа</li><li>Signers: Баталсан, Зөвшөөрсөн, Төсөв хянасан, ХА хянасан, Бэлтгэсэн</li><li>Хавсралт: үнийн санал; оролцох боломжгүй нийлүүлэгчийн имэйл</li></ul></div>
+    <div class="tile"><h3>ТУСГАЙ НӨХЦӨЛӨӨР ХУДАЛДАН АВАХ ШИЙДВЭР</h3><p class="mut sm">Sole-source procurement decision</p><ul class="l sm">
+      <li>Up to 6 item lines with spec, standard, unit, qty, price</li><li>Дүн, НӨАТ 10%, Нийт</li><li>ҮҮССЭН ТУСГАЙ НӨХЦӨЛ: 5 checkboxes matching журам 3.6</li><li>ТАЙЛБАР: тусгай нөхцөл үүсэх болсон үндэслэл</li><li>Signers: Баталсан, Зөвшөөрсөн (захиалагч нэгжийн захирал), Төсөв, ХА, Бэлтгэсэн</li><li>Хавсралт: үнийн санал; тусгай нөхцөлийн нотлох баримт</li></ul></div>
+    <div class="tile"><h3>БАРАА, АЖИЛ ҮЙЛЧИЛГЭЭ ХҮЛЭЭЛЦСЭН АКТ</h3><p class="mut sm">Acceptance act</p><ul class="l sm">
+      <li>Гэрээний дугаар, нэр, хугацаа; нийлүүлэгч</li><li>Бараа: гэрээгээрх vs гүйцэтгэлээрх тоо, зөрүү</li><li>Ажил үйлчилгээ: гүйцэтгэлийн хувь</li><li>Хугацаа: эхлэх, дуусах, зөрүү хоног</li><li>Чанар; гэрээний нөхцөлийн зөрчил; эцсийн шийдвэр</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band view" id="questions"><div class="wrap">
+  <div class="sec"><h2>Нээлттэй <span class="m">асуултууд</span></h2><p>Where the documents disagree. Ask the mentor before building the rules engine.</p></div>
+  <div class="grid">
+    <div class="tile"><span class="tag r">Эрх мэдэл</span><h3 style="margin-top:10px">Which approval table wins?</h3><p class="sm">Журам 4.2 and the slide 9 matrix name different approvers for 5–50 сая, and only the matrix gives signature order. Working assumption: the matrix is the ГЗ's delegation under 4.1.</p></div>
+    <div class="tile"><span class="tag r">Жин</span><h3 style="margin-top:10px">Comparison weights</h3><p class="sm">Журам 8.3 says 45 / 10 / 45 (үнэ / хугацаа / техник). The Excel template uses 50 / 10 / 40. 8.2 allows changes per purchase: default and override rule?</p></div>
+    <div class="tile"><span class="tag r">Тусгай</span><h3 style="margin-top:10px">Is a distributor letter enough?</h3><p class="sm">For condition №2, does an "appointed distributor" letter prove a limited number of suppliers? Or does 3.3.2 (direct via distributor agreement) apply above 5 сая?</p></div>
+    <div class="tile"><span class="tag r">Суваг</span><h3 style="margin-top:10px">Chat quotes vs 14.1</h3><p class="sm">Quotes may arrive over Viber, but 14.1 forbids informal quotes. Is a chat screenshot acceptable if a formal quote follows?</p></div>
+    <div class="tile"><span class="tag b">Өгөгдөл</span><h3 style="margin-top:10px">Data we still need</h3><p class="sm">Master contract list (9.4), approver names per unit, budget lines, Тендер журам Хавсралт 2–3, past purchase history for price comparison. Mock these for the prototype (see Хакатоны хүрээ).</p></div>
+    <div class="tile"><span class="tag b">Платформ</span><h3 style="margin-top:10px">How do we send an Agent Run?</h3><p class="sm">The organisers want the agent's run sent to their platform as an Agent Run. Ask them for the format or endpoint, and which steps (tool calls, decisions, approvals) it should show.</p></div>
+  </div>
+</div></section>
+
+<section class="band view" id="scope"><div class="wrap">
+  <div class="sec"><h2>Хакатоны хүрээ: <span class="m">Agentic AI prototype</span></h2><p>From the organisers' clarification (M Hackathon 2026 зохион байгуулах баг). It sets what we build and how it is judged.</p></div>
+  <div class="grid">
+    <div class="tile span2"><h3>Зорилго</h3>
+      <p class="q">Асуудлыг бие даан шийддэг ажилладаг жижиг агент prototype.</p>
+      <p class="sm">The goal is to prove the agent can solve the problem, not to hand over a full system. The agent understands the situation, calls tools step by step to decide, and asks a person before important actions. Production-level completeness is not expected.</p>
+      <div class="agent"><b>For us:</b> one agent that takes a quote, picks the method, checks it against the журам and matrix, fills the decision sheet and stops for approval. Show what it does and why at each step.</div></div>
+    <div class="tile"><span class="tag m">Шүүлт</span><h3 style="margin-top:10px">How it is judged</h3><p class="sm">Clarity of what the agent does and why it decides. The Agent Run on the platform is the strongest evidence. Mock-data teams are judged the same as teams with real integration.</p></div>
+    <div class="tile span2"><h3>Хийх зүйлс</h3>
+      <table class="stack"><thead><tr><th>#</th><th>Requirement</th><th>In our agent</th></tr></thead><tbody>
+      <tr><td data-l="#">1</td><td data-l="Requirement">Show the main flow: input, tool calls, decisions</td><td data-l="In our agent">Quote file in → read quote → pick method (3.1) → check thresholds, splitting, master contract → compare and score (8.3) → fill sheet → route by matrix → archive.</td></tr>
+      <tr><td data-l="#">2</td><td data-l="Requirement">Mock data and simulated tools</td><td data-l="In our agent">The 3 task folders are the cases. Simple functions stand in for M Digital Hub, the matrix, the contract list and the archive.</td></tr>
+      <tr><td data-l="#">3</td><td data-l="Requirement">Approval Checkpoint before important decisions</td><td data-l="In our agent">A person confirms the method and the winner, and edits or signs the decision sheet before it goes to approvers.</td></tr>
+      <tr><td data-l="#">4</td><td data-l="Requirement">Send the run to the platform as an Agent Run</td><td data-l="In our agent">Log every step (input, tool, result, decision, approval) and send it. Format still to confirm (see Нээлттэй асуулт).</td></tr>
+      <tr><td data-l="#">5</td><td data-l="Requirement">Run the prototype locally</td><td data-l="In our agent">Runs on a team laptop; no hosting needed.</td></tr>
+      </tbody></table></div>
+    <div class="tile"><span class="tag r">Хийхгүй</span><h3 style="margin-top:10px">Out of bounds</h3><ul class="l sm">
+      <li>Connecting to production systems or data.</li>
+      <li>Deploying to production or pre.</li>
+      <li>Making integration a requirement: the agent must work on mock tools.</li></ul></div>
+    <div class="tile span2"><h3>Mock tools <span class="m">swap later for real ones</span></h3>
+      <p class="sm mut">The organisers' point: a good agent works with a real system once its tools are swapped. Keep each tool behind one function.</p>
+      <table class="stack"><thead><tr><th>Tool</th><th>Mock now</th><th>Real later</th></tr></thead><tbody>
+      <tr><td data-l="Tool">read_quote</td><td data-l="Mock now">Parse the sample PDF / Excel quotes</td><td data-l="Real later">Email, Viber, scanned files</td></tr>
+      <tr><td data-l="Tool">get_request</td><td data-l="Mock now">JSON of the task sheet fields</td><td data-l="Real later">M Digital Hub request</td></tr>
+      <tr><td data-l="Tool">lookup_approvers</td><td data-l="Mock now">Slide 9 matrix as a table</td><td data-l="Real later">HR / org directory</td></tr>
+      <tr><td data-l="Tool">check_master_contract</td><td data-l="Mock now">Small made-up contract list</td><td data-l="Real later">Contract register (9.4)</td></tr>
+      <tr><td data-l="Tool">fill_decision_sheet</td><td data-l="Mock now">Write the Excel template locally</td><td data-l="Real later">Same, saved to SharePoint</td></tr>
+      <tr><td data-l="Tool">send_for_approval</td><td data-l="Mock now">Console prompt or local page</td><td data-l="Real later">E-approval workflow</td></tr>
+      <tr><td data-l="Tool">archive_purchase</td><td data-l="Mock now">Local folder + JSON index</td><td data-l="Real later">Document archive</td></tr>
+      </tbody></table></div>
+    <div class="tile"><span class="tag b">Заавал биш</span><h3 style="margin-top:10px">Test or pre data</h3><ul class="l sm">
+      <li>Access only through the set procedure and the owning unit.</li>
+      <li>Data never leaves and is not shared; no customer information in the demo or slides.</li>
+      <li>Earns no extra points.</li></ul></div>
+    <div class="tile"><h3>Дараагийн шат</h3><p class="sm">Selected agents may be built for real with the owning unit after the hackathon. Real integration, data and environments are handled then, by the proper procedure.</p><p class="sm mut">Unclear? Ask the challenge owner or the organisers.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+  <p>Sources: Хакатоны сорилтын тайлбар; Хакатоны төслийн хүрээний тухай тодруулга (зохион байгуулах баг);261207 M Hackaton Procurement.pptx; 261207 ХА шийдвэр загварууд M hackaton.xlsx; three task folders; Худалдан авалтын үйл ажиллагааны журам; Тендер шалгаруулалтын журам. Figures from the supplier files; price scores computed here.</p>
+</div></footer>
+
+<script>
+{
+  document.querySelectorAll('input[data-s]').forEach(q => {
+    const view = q.closest('.view');
+    const cnt = q.parentElement.querySelector('.cnt');
+    const box = view.querySelector('[data-kb]');
+    const items = [...box.querySelectorAll('.acc')];
+    const bar = document.createElement('div');
+    bar.className = 'acctools';
+    bar.innerHTML = '<button type="button" data-a="1">Бүгдийг нээх</button><button type="button" data-a="0">Бүгдийг хаах</button>';
+    box.before(bar);
+    bar.addEventListener('click', e => { const b = e.target.closest('button'); if (b) items.forEach(d => { if (!d.classList.contains('hide')) d.open = b.dataset.a === '1'; }); });
+    const run = () => {
+      const v = q.value.trim().toLowerCase();
+      let n = 0;
+      items.forEach(d => { const hit = !v || d.textContent.toLowerCase().includes(v); d.classList.toggle('hide', !hit); if (v) d.open = hit; if (hit) n++; });
+      cnt.textContent = v ? n + ' / ' + items.length : items.length + ' бүлэг';
+    };
+    q.addEventListener('input', run);
+    run();
+  });
+  const views = [...document.querySelectorAll('.view')];
+  const back = document.getElementById('back');
+  const show = () => {
+    let id = location.hash.slice(1);
+    const el = id ? document.getElementById(id) : null;
+    if (!el || !el.classList.contains('view')) id = 'home';
+    views.forEach(v => v.classList.toggle('on', v.id === id));
+    back.hidden = id === 'home';
+    window.scrollTo(0, 0);
+  };
+  window.addEventListener('hashchange', show);
+  show();
+}
+</script>
+</body>
+</html>

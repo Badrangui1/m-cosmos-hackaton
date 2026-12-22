@@ -1,0 +1,52 @@
+{
+  "key": "08fc9f238ed02176",
+  "created": "2026-12-15T18:55:48",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "unclear"
+              ]
+            },
+            "line": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "verdict",
+            "line",
+            "quote",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "answers"
+    ],
+    "additionalProperties": false
+  },
+  "system": "You review flagged parts of a bank procurement case (special-conditions purchase, M Bank, Mongolia). Answer every question only from the documents in the message. For each question return: id; verdict yes / no / unclear; line (the quote line number when the question asks for one, else 0); quote (text copied exactly, character for character, from one of the documents that supports the verdict; empty if there is none); note (one short sentence in Mongolian). If the documents do not say it, answer unclear. Do not guess and do not use outside knowledge.",
+  "prompt": "<document id=\"Q\">\nЗахиалгын зориулалт: Sentrix firewall 2 төхөөрөмжийн лицензийг сунгах\nЗахиалсан зүйлс: Sentrix төхөөрөмжийн firewall (2 ш)\nНийлүүлэгч: Нетсол ХХК (Нетсол, NETSOL LLC, NETSOL)\nҮнийн саналын мөрүүд:\n  1. Sentrix FG-600F UTP bundle subscription 1 жил | IPS, AV, Web filtering, Sandbox 24x7 support | 2 лиценз\n  2. Sentrix FortiAnalyzer cloud subscription | Log retention 1 year | 1 лиценз\n</document>\n\n<document id=\"E1\">\n4 May 2026\nLetter of Certification\n1. Sentrix Networks Pte. Ltd. (“Sentrix”) is a wholly owned subsidiary of Sentrix Networks Inc. and is\nresponsible for the sale of Sentrix brand products in Mongolia (“Territory”) directly or through its authorised\npartners.\n2. We certify that NETSOL LLC (“Reseller”) is currently one of our authorised resellers for the Sentrix brand\nproducts listed in the Schedule to this letter (“Products”) in the Territory pursuant to a reseller agreement\nbetween Sentrix and Reseller. Products may also be supplied in the Territory by other authorised resellers.\n3. Products purchased other than from our authorised channels are not covered by the Sentrix warranty.\n4. This Letter of Certification is issued to facilitate the submission of sales proposals and is valid until 3 May\n2027 or the termination of the agreement, whichever is the earlier.\nYours sincerely\nPriya Raman\nChannel Manager, APAC\nSentrix Networks Pte. Ltd.\nSCHEDULE\nNext-Generation Firewall\nSecurity Subscription Services\nNetwork Security Software\nSecure SD-WAN\n</document>\n\nQuestions:\nq1: Is quote line 2 \"Sentrix FortiAnalyzer cloud subscription\" covered by the product schedule of E1? If yes, quote the schedule category.\nq2: Does E1 say that NETSOL LLC is the only (exclusive or sole) authorised supplier in the territory, or that only a limited, named set of suppliers is authorised? Answer yes if so, no if it says other suppliers may also sell the products.",
+  "answer_file": "08fc9f238ed02176.answer.json"
+}

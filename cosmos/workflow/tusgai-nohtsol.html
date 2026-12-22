@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тусгай нөхцөл workflow</title>
+<meta name="claude:search" content="Agent workflow for sole-source (special conditions) procurement: a swimlane flowchart from request and supplier quote through condition classification, decision-sheet filling, human checkpoints, e-approval and archive. Below it, a step-by-step agent run on a printer purchase case, the decision-sheet field map, condition rules, an approval-amount ruler and the mock tool list. Dark tiles with a mint accent, like a team runbook or process map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0a0b0d;--s1:#141518;--s2:#1b1d21;--s3:#26282e;--line:rgba(255,255,255,.12);--ink:#f3f4f6;--mut:#a7acb4;--mint:#2ee0aa;--mintbg:rgba(46,224,170,.13);--red:#ff8577;--redbg:rgba(255,133,119,.12);--blue:#8ec9ff;--bluebg:rgba(142,201,255,.12);--amb:#ffd27a;--ambbg:rgba(255,210,122,.12)}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--mint)}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,50px);text-wrap:balance}
+h2{font-size:clamp(26px,3vw,36px);text-wrap:balance}
+h3{font-size:19px;line-height:1.25}
+p{margin:.5em 0}
+.m{color:var(--mint)}.mut{color:var(--mut)}.sm{font-size:14px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.nav{position:sticky;top:0;z-index:5;background:rgba(10,11,13,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,16px);scrollbar-width:none}
+.nav a{flex:none;color:var(--mut);text-decoration:none;font-weight:600;font-size:14px;padding:10px 12px;border-radius:10px}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--s2);outline:none}
+.tile{background:linear-gradient(160deg,var(--s2),var(--s1) 70%);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,2.4vw,30px)}
+.sec{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 24px;margin-bottom:22px}
+.sec p{color:var(--mut);max-width:44em;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;border-radius:8px;padding:2px 9px;white-space:nowrap}
+.tag.ok{background:var(--mintbg);color:var(--mint)}.tag.fl{background:var(--redbg);color:var(--red)}.tag.ask{background:var(--ambbg);color:var(--amb)}.tag.hu{background:var(--bluebg);color:var(--blue)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+.lead{font-size:18px;color:#d9dce0;max-width:46em}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin-top:18px}
+.fact{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.fact b{display:block;font-size:22px;font-weight:800}
+.fact span{font-size:13px;color:var(--mut)}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;max-width:60em}
+.scroll{overflow-x:auto}
+svg.flow{display:block;width:100%;min-width:1000px;height:auto;color:var(--ink)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-size:13px;color:var(--mut);font-weight:700}
+td.r,th.r{text-align:right;white-space:nowrap}
+code{font-size:13.5px;background:var(--s3);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.run{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.run li{display:grid;grid-template-columns:2.4em minmax(0,13em) minmax(0,1fr) auto;gap:4px 16px;align-items:start;background:var(--s1);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.run .n{font-weight:800;color:var(--mut)}
+.run .t code{background:none;padding:0;color:var(--mint);font-weight:700;font-size:14px}
+.run .t small{display:block;color:var(--mut);font-size:13px}
+.run .x{font-size:15px}
+.run li.cp{border-color:var(--blue);background:linear-gradient(160deg,rgba(142,201,255,.08),var(--s1))}
+@media(max-width:720px){.run li{grid-template-columns:2em minmax(0,1fr)}.run .x,.run .s{grid-column:2}}
+.q{border-left:3px solid var(--mint);padding:10px 14px;background:var(--mintbg);border-radius:0 12px 12px 0;font-size:15px;margin:10px 0}
+.ruler{display:flex;gap:4px;margin:18px 0 6px}
+.seg{flex:1;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;position:relative}
+.seg b{display:block;font-size:15px}
+.seg.on{border-color:var(--mint);background:var(--mintbg)}
+.seg.on::after{content:"Canon · 47.3 сая";position:absolute;top:-30px;left:8px;font-size:13px;font-weight:800;color:#06281d;background:var(--mint);border-radius:8px;padding:2px 8px;white-space:nowrap}
+@media(max-width:720px){.ruler{flex-direction:column;margin-top:36px}.seg.on::after{top:-28px}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.flag{border:1px solid rgba(255,133,119,.35);background:var(--redbg);border-radius:14px;padding:10px 14px;font-size:15px;margin:8px 0}
+.copy{font:inherit;font-size:14px;font-weight:700;background:var(--mint);color:#06281d;border:0;border-radius:999px;padding:10px 18px;min-height:44px;cursor:pointer}
+.copy:focus-visible,.nav a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="nav">
+  <a href="#flow">Урсгал</a><a href="#run">Canon agent run</a><a href="#sheet">Шийдвэрийн хуудас</a><a href="#rules">Нөхцөлийн дүрэм</a><a href="#approve">Батлах эрх</a><a href="#tools">Tools</a><a href="#ask">Ментороос асуух</a>
+</nav>
+
+<section class="band" id="flow"><div class="wrap hero">
+  <div>
+    <h1>Тусгай нөхцөлийн агент: <span class="m">санал ирснээс сан хүртэл</span></h1>
+    <p class="lead">Агент үнийн санал, нотлох баримтыг уншиж, журмын 3.6-ийн 5 нөхцөлийн алийг хангаж буйг тогтоож, үндэслэлийг бичиж, шийдвэрийн хуудсыг бөглөнө. Хүн хоёр цэг дээр шалгаад, эрх мэдлийн матрицаар цахимаар батална.</p>
+  </div>
+  <div class="tile">
+    <figure>
+      <div class="scroll">
+      <svg class="flow" viewBox="0 0 1420 420" role="img" aria-label="Тусгай нөхцөлийн workflow: агент санал уншиж, шалгаж, нөхцөл ангилж, үндэслэл бичиж, хуудас бөглөнө; хүн хоёр удаа шалгана; батлагчид цахимаар батлаад сан руу хадгална. Нөхцөл таарахгүй бол харьцуулалт руу шилжинэ.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+          <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ff8577"/></marker>
+        </defs>
+        <g font-family="Manrope,system-ui,sans-serif">
+          <rect x="0" y="10" width="1420" height="125" rx="16" fill="rgba(46,224,170,.06)"/>
+          <rect x="0" y="145" width="1420" height="125" rx="16" fill="rgba(142,201,255,.06)"/>
+          <rect x="0" y="280" width="1420" height="130" rx="16" fill="rgba(255,255,255,.04)"/>
+          <text x="14" y="32" font-size="12" font-weight="800" fill="#2ee0aa">Агент</text>
+          <text x="14" y="167" font-size="12" font-weight="800" fill="#8ec9ff">Хүн: шалгах цэг</text>
+          <text x="14" y="302" font-size="12" font-weight="800" fill="#a7acb4">Батлагч, сан</text>
+          <g id="boxes"></g>
+        </g>
+      </svg>
+      </div>
+      <figcaption>Шулуун сум: үндсэн урсгал. Улаан тасархай сум: буцаалт (дутуу мэдээлэл, засвар, цуцлалт). Хуудас батлагч руу явахаас өмнө хүн хоёр удаа шалгана (журам 8.4, 11.1.2).</figcaption>
+    </figure>
+    <div class="facts">
+      <div class="fact"><b>47,252,236₮</b><span>Canon санал, НӨАТ орсон, 11% хөнгөлөлттэй</span></div>
+      <div class="fact"><b>№2</b><span>Санал болгох нөхцөл: нийлүүлэгч хязгаарлагдмал</span></div>
+      <div class="fact"><b>6 анхааруулга</b><span>хугацаа дууссан, төсөв, төлбөр, хүрээ, нотолгоо, батлагч</span></div>
+      <div class="fact"><b>2 шалгах цэг</b><span>бэлтгэсэн ажилтан, ХА мэргэжилтэн</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="run"><div class="wrap">
+  <div class="sec"><h2>Agent run: <span class="m">Canon хувилагч</span></h2><p>Даалгаврын хавтасны 3 файл дээр агент алхам бүрт ямар tool дуудаж, юу олж, юу шийдсэн нь. Энэ лог нь платформ руу илгээх Agent Run болно.</p></div>
+  <ol class="run" id="runlist"></ol>
+  <p class="sm mut" style="margin-top:12px">Огноог өнөөдрөөр (2026-12-14) тооцсон. Төсөв, мастер гэрээний хариулт нь mock өгөгдөл.</p>
+</div></section>
+
+<section class="band" id="sheet"><div class="wrap">
+  <div class="sec"><h2>Шийдвэрийн хуудас: <span class="m">агент юу бөглөх вэ</span></h2><p>261207 Tусгай ХА даалгавар.xlsx загварын нүд бүр, бөглөх утга, эх сурвалж. Хуудас Excel хэвээр, засвар хийх боломжтой үлдэнэ.</p></div>
+  <div class="cols">
+    <div class="tile">
+      <h3>Бараа, үнэ (мөр 12–20)</h3>
+      <p class="sm mut">Загварт хөнгөлөлтийн мөр байхгүй тул 11%-ийг нэгж үнэ бүрт хувааж, НӨАТ-гүй үнээр бичнэ. Нийт дүн санал дээрхтэй яг таарна.</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Бараа</th><th class="r">Тоо</th><th class="r">Хөнгөлөлттэй нийт</th></tr></thead>
+        <tbody id="items"></tbody>
+      </table></div>
+    </div>
+    <div class="tile">
+      <h3>Бусад талбар</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Нүд</th><th>Утга</th><th>Эх сурвалж</th></tr></thead>
+        <tbody id="fields"></tbody>
+      </table></div>
+    </div>
+  </div>
+  <div class="tile" style="margin-top:16px">
+    <div class="sec" style="margin-bottom:8px"><h3>ТАЙЛБАР: агентийн санал болгох үндэслэл (B30)</h3><button class="copy" id="cp" type="button">Copy</button></div>
+    <p class="q" id="just">Оффис менежментийн хэлтэс нь Canon брендийн A3 өнгөт (imageFORCE C3130) болон хар (imageRUNNER ADVANCE DX 4935i) олон үйлдэлт хувилагч, тэдгээрийн uniFLOW Cloud хэвлэлтийн удирдлагын лиценз, карт уншигчийг худалдан авах шаардлагатай. Canon Singapore Pte. Ltd.-ийн 2026 оны 4-р сарын 1-ний Letter of Certification-аар Ай Ти Зон ХХК (ITZONE LLC) нь Монгол Улс дахь Canon брендийн бүтээгдэхүүн, жинхэнэ сэлбэг, хэрэглээний материалын албан ёсны эрх бүхий дистрибьютер бөгөөд баталгаат болон борлуулалтын дараах үйлчилгээг хариуцдаг болох нь батлагдсан (хүчинтэй 2027.03.31 хүртэл). Иймд Худалдан авалтын журмын 3.6-д заасан 2-р нөхцөл (албан ёсны эрх бүхий нийлүүлэгчийн тоо хязгаарлагдмал)-ийн дагуу тусгай нөхцөлөөр худалдан авах саналтай. Нотлох баримтыг хавсаргав (3.7).</p>
+    <p class="sm mut">Хүн шалгах цэг 1 дээр засаж болно. Захидал "authorised distributors/resellers" гэж олон тоогоор бичсэн тул нотолгоо дутуу гэсэн анхааруулга хамт гарна.</p>
+  </div>
+</div></section>
+
+<section class="band" id="rules"><div class="wrap">
+  <div class="sec"><h2>Нөхцөл ангилах <span class="m">дүрэм</span></h2><p>Журам 3.6, 3.7: тусгай нөхцөл нь нэг нийлүүлэгчээс авах арга, харьцуулалт, тендерийг аль болох илүүд үзнэ, нотлох баримт заавал. Агент нөхцөл бүрт шаардах баримт, түүнийг шалгах дохиог доор харуулав.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>№</th><th>Нөхцөл (B23–B27)</th><th>Шаардах нотлох баримт</th><th>Агент шалгах зүйл</th><th>Ангилж чадахгүй бол</th></tr></thead>
+    <tbody id="rulerows"></tbody>
+  </table></div>
+  <div class="grid" style="margin-top:16px">
+    <div class="tile"><span class="tag hu">Шийдвэрийн дүрэм</span><p class="sm">Таарсан нөхцөл бүрт итгэлийн түвшин (өндөр / дунд / бага) өгнө. <b>Өндөр</b>: хуудас бөглөнө. <b>Дунд</b>: бөглөнө, анхааруулгатай. <b>Бага</b> эсвэл таарахгүй: хуудас бөглөхгүй, хүнд арга солих санал гаргана (≤5 сая Шууд, 5–300 сая Харьцуулалт, түүнээс дээш Тендер).</p></div>
+    <div class="tile"><span class="tag hu">Нэгээс олон нөхцөл</span><p class="sm">Хэд хэдэн нөхцөл таарвал (жишээ нь №2 ба №3) бүгдийг чагтлах ба ТАЙЛБАР-т нөхцөл бүрийн үндэслэлийг тусад нь бичнэ.</p></div>
+    <div class="tile"><span class="tag hu">Хамаарахгүй дүрмүүд</span><p class="sm">Хуваах хориг (3.2) болон үнэлгээний жин (8.3) тусгай нөхцөлд хамаарахгүй. Харин мастер гэрээ (9.4.3), төсөв (4.3), бичгээр гэрээ (9.3) хамаарна.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="approve"><div class="wrap">
+  <div class="sec"><h2>Батлах эрх: <span class="m">дүнгээр чиглүүлэх</span></h2><p>Слайд 9-ийн матриц (тусгай нөхцөл, НӨАТ-тэй дүн). Оффис менежментийн ХА-д 100 сая хүртэл ХН хариуцсан захирал мөн батална.</p></div>
+  <div class="ruler" id="ruler"></div>
+  <div class="cols" style="margin-top:18px">
+    <div class="tile">
+      <h3>Canon: 20–50 сая мөр</h3>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>Дараалал</th><th>Хэн</th><th>Үүрэг</th><th>Хуудасны мөр</th></tr></thead>
+        <tbody id="signers"></tbody>
+      </table></div>
+    </div>
+    <div class="tile">
+      <h3>Агент анхааруулна</h3>
+      <div class="flag"><b>Хоёр хүснэгт зөрнө.</b> Журам 4.2 тусгай нөхцөл 5–50 саяыг Санхүү хариуцсан захиралд өгдөг; матриц 20–50 саяыг Хариуцсан захиралд өгдөг. Ажлын таамаг: ГЗ эрхээ тушаалаар шилжүүлсэн (4.1) тул матриц давамгайлна.</div>
+      <div class="flag"><b>Төсөвгүй бол ТУЗ.</b> Төсөв хэтэрсэн эсвэл төсөвт тусгаагүй бол шийдвэрийг ТУЗ гаргана (4.3); яаралтай бол ГЗ-ын урьдчилсан зөвшөөрөл (7.2).</div>
+      <div class="flag"><b>1 тэрбумаас дээш.</b> Төсөв батлахдаа ТУЗ-аар тусгайлан шийдэхээр заасан бол эцсийн шийдвэр ТУЗ (4.5).</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="tools"><div class="wrap">
+  <div class="sec"><h2>Mock tools: <span class="m">дараа нь бодит системээр солино</span></h2><p>Tool бүр нэг функцийн ард. Хакатон дээр даалгаврын файлууд болон жижиг JSON хүснэгтүүд дээр ажиллана.</p></div>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Tool</th><th>Оролт</th><th>Гаралт</th><th>Mock одоо</th><th>Бодит дараа</th></tr></thead>
+    <tbody id="toolrows"></tbody>
+  </table></div>
+</div></section>
+
+<section class="band" id="ask"><div class="wrap">
+  <div class="sec"><h2>Ментороос <span class="m">асуух</span></h2><p>Н. Цолмонгэрэлээс дүрмийн хөдөлгүүрийг хийхээс өмнө тодруулах зүйлс.</p></div>
+  <div class="grid" id="qs"></div>
+</div></section>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* ---- flow diagram ---- */
+const X=i=>60+i*136, W=112, H=62, LY=[62,197,332];
+const B=[
+ [0,0,'Оролт','хүсэлт, санал, баримт'],
+ [1,0,'read_quote','мөр, дүн, НӨАТ'],
+ [2,0,'validate','хугацаа, хүрээ, төсөв'],
+ [3,0,'D','Нөхцөл?'],
+ [4,0,'Үндэслэл','ТАЙЛБАР бичих'],
+ [5,0,'fill_sheet','xlsx + анхааруулга'],
+ [2,1,'Дутууг асуух','нийлүүлэгч, нэгж'],
+ [3,1,'Арга солих','Шууд / Харьцуулалт'],
+ [6,1,'Шалгах цэг 1','бэлтгэсэн ажилтан'],
+ [7,1,'Шалгах цэг 2','ХА мэргэжилтэн'],
+ [8,2,'Цахим батлалт','матрицаар дараалан'],
+ [9,2,'Гэрээ, сан','хавсралттай хадгалах']
+];
+const cx=b=>X(b[0])+W/2, cy=b=>LY[b[1]]+H/2;
+let s='';
+const line=(x1,y1,x2,y2,red,label,lx,ly)=>{
+  s+=`<path d="M${x1} ${y1}L${x2} ${y2}" fill="none" stroke="${red?'#ff8577':'currentColor'}" stroke-width="1.6" ${red?'stroke-dasharray="5 4"':''} marker-end="url(#${red?'arr':'ar'})" opacity="${red?1:.75}"/>`;
+  if(label) s+=`<text x="${lx}" y="${ly}" font-size="11.5" fill="${red?'#ff8577':'#a7acb4'}" text-anchor="middle">${esc(label)}</text>`;
+};
+const poly=(pts,red,label,lx,ly)=>{
+  s+=`<path d="M${pts.map(p=>p.join(' ')).join('L')}" fill="none" stroke="${red?'#ff8577':'currentColor'}" stroke-width="1.6" ${red?'stroke-dasharray="5 4"':''} marker-end="url(#${red?'arr':'ar'})" opacity="${red?1:.75}"/>`;
+  if(label) s+=`<text x="${lx}" y="${ly}" font-size="11.5" fill="${red?'#ff8577':'#a7acb4'}" text-anchor="middle">${esc(label)}</text>`;
+};
+const yA=LY[0]+H/2, yH=LY[1]+H/2, yB=LY[2]+H/2;
+for(let i=0;i<5;i++) if(i!==2) line(X(i)+W,yA,X(i+1)-(i+1===3?2:0),yA);
+line(X(2)+W,yA,X(3)+8,yA);
+line(X(3)+W-8,yA,X(4),yA);
+line(X(2)+W/2,LY[0]+H,X(2)+W/2,LY[1],true,'дутуу',X(2)+W/2+24,LY[0]+H+30);
+poly([[X(2)+16,LY[1]],[X(2)+16,LY[0]+H+4]],true);
+line(X(3)+W/2,yA+30,X(3)+W/2,LY[1],true,'таарахгүй',X(3)+W/2+34,LY[0]+H+30);
+poly([[X(5)+W,yA],[X(6)+W/2,yA],[X(6)+W/2,LY[1]]]);
+line(X(6)+W,yH,X(7),yH);
+poly([[X(6)+W/2-20,LY[1]],[X(6)+W/2-20,yA+10],[X(5)+W,yA+10]],true,'засах',X(6)+W/2-46,yA+38);
+poly([[X(7)+W/2,LY[1]+H],[X(7)+W/2,yB],[X(8),yB]]);
+line(X(8)+W,yB,X(9),yB);
+poly([[X(8)+W/2,LY[2]],[X(8)+W/2,yH+12],[X(7)+W,yH+12]],true,'цуцлах',X(8)+W/2+28,LY[2]-22);
+for(const b of B){
+  const x=X(b[0]), y=LY[b[1]], hum=b[1]===1, red=b[2]==='Арга солих'||b[2]==='Дутууг асуух';
+  if(b[2]==='D'){
+    const c=x+W/2;
+    s+=`<path d="M${c} ${y-4}L${c+W/2-4} ${y+H/2}L${c} ${y+H+4}L${c-W/2+4} ${y+H/2}z" fill="#141518" stroke="#2ee0aa" stroke-width="1.6"/>`;
+    s+=`<text x="${c}" y="${y+H/2+4}" font-size="13" font-weight="800" fill="#f3f4f6" text-anchor="middle">${esc(b[3])}</text>`;
+    continue;
+  }
+  const st=hum?(red?'#ff8577':'#8ec9ff'):(b[1]===2?'#a7acb4':'#2ee0aa');
+  s+=`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="12" fill="#141518" stroke="${st}" stroke-width="${hum&&!red?2.2:1.4}"/>`;
+  s+=`<text x="${x+W/2}" y="${y+26}" font-size="13" font-weight="800" fill="#f3f4f6" text-anchor="middle">${esc(b[2])}</text>`;
+  s+=`<text x="${x+W/2}" y="${y+45}" font-size="11.5" fill="#a7acb4" text-anchor="middle">${esc(b[3])}</text>`;
+}
+document.getElementById('boxes').innerHTML=s;
+
+/* ---- agent run ---- */
+const R=[
+ ['get_request','Захиалга','Оффис менежмент · "Canon printer 1 өнгөт 1 харыг авах". НИЙТ ТӨСӨВТ ДҮН хоосон, Төсөвтэй/Төсөвгүй сонгоогүй.','ask'],
+ ['read_quote','Uniin sanal Canon.pdf','Ай Ти Зон ХХК, №044660, 2026-11-18. 6 мөр, 53,092,400₮ − 11% (5,840,164₮) = 47,252,236₮, НӨАТ орсон.','ok'],
+ ['check_math','Арифметик','Мөрүүдийн нийлбэр, хөнгөлөлт яг таарч байна. НӨАТ-гүй 42,956,578.18₮ + НӨАТ 4,295,657.82₮.','ok'],
+ ['check_validity','Хүчинтэй хугацаа','14 хоног → 2026-12-02 хүртэл. Өнөөдөр 2026-12-14: 12 хоногийн өмнө дууссан. Шинэчилсэн санал авах.','fl'],
+ ['check_scope','Хүрээ','Захиалга 2 принтер, харин санал uniFLOW лиценз ×2, карт уншигч ×2, суурь ×2, тохиргоо ×2 нэмсэн (хөнгөлөлтөөс өмнө 8,207,600₮). Нэгжээс баталгаажуулах (5.3).','ask'],
+ ['check_budget','Төсөв (mock СУН)','Төсвийн мөр олдсонгүй. Төсөвгүй бол ТУЗ (4.3) эсвэл ГЗ-ын урьдчилсан зөвшөөрөл (7.2).','ask'],
+ ['method_by_amount','Аргын босго','47.25 сая → ердийн арга Харьцуулалт (3.1). Тусгай нөхцөл хүссэн тул нотлох баримт шаардана (3.6, 3.7).','ok'],
+ ['check_master_contract','Мастер гэрээ','Canon / хувилагч ангилалд мастер гэрээ байхгүй (mock). 9.4.3 саад болохгүй.','ok'],
+ ['classify_condition','Letter of Certification','№2 Нийлүүлэгч хязгаарлагдмал, итгэл дунд. Үйлдвэрлэгч олгосон, Монгол Улс, "Business Multifunction Device/Copier" жагсаалтад бий, 2027-03-31 хүртэл хүчинтэй, ITZONE LLC = Ай Ти Зон ХХК. Сул тал: онцгой эрх гэж заагаагүй, "distributors/resellers" олон тоо.','fl'],
+ ['draft_justification','ТАЙЛБАР','Үндэслэлийн текст бичиж, захидлыг хавсралтад нэмэв (3.7).','ok'],
+ ['check_contract','Гэрээ','Тоног төхөөрөмж, баталгаат хугацаа, программ хангамж → бичгээр гэрээ заавал (9.3.1, 9.3.3, 9.3.5). Төлбөрийн нөхцөл санал дээр алга.','ask'],
+ ['lookup_approvers','Эрх мэдлийн матриц','20–50 сая мөр: Хариуцсан захирал + ХН хариуцсан захирал батална. Журам 4.2-той зөрнө.','fl'],
+ ['fill_sheet','xlsx','Тусгай нөхцөлийн загварыг бөглөж, 6 анхааруулгыг K баганад бичив.','ok'],
+ ['CHECKPOINT 1','Б. Номин, бэлтгэсэн','Нөхцөл, үндэслэл, анхааруулгыг шалгана: зөвшөөрөх / засах / Харьцуулалт руу шилжүүлэх.','hu'],
+ ['CHECKPOINT 2','ХА мэргэжилтэн','Арга зөв эсэх, санал бүрэн эсэх, баримт хавсарсан эсэх (8.4, 11.1.2).','hu'],
+ ['route_approval → archive','Цахим батлалт','Батлагчдад дарааллаар илгээж, батлагдсан хуудас, санал, захидлыг сан руу хадгална.','hu']
+];
+const lab={ok:'OK',fl:'Анхааруулга',ask:'Асуух',hu:'Хүн'};
+document.getElementById('runlist').innerHTML=R.map((r,i)=>`<li class="${r[3]==='hu'?'cp':''}"><span class="n">${i+1}</span><span class="t"><code>${esc(r[0])}</code><small>${esc(r[1])}</small></span><span class="x">${esc(r[2])}</span><span class="s"><span class="tag ${r[3]}">${lab[r[3]]}</span></span></li>`).join('');
+
+/* ---- items ---- */
+const I=[['Canon imageFORCE C3130, A3 өнгөт',1,23044900],['Canon imageRUNNER ADVANCE DX 4935i, A3 хар',1,21839900],['Canon Pedestal, модон суурь',2,145000],['uniFLOW Cloud лиценз, 12 сар',2,2014800],['Micard reader',2,1394000],['uniFLOW суурилуулалт, тохиргоо',2,550000]];
+const f=n=>n.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:2});
+let tot=0;
+const rows=I.map(r=>{const t=Math.round(r[1]*r[2]*0.89);tot+=t;return `<tr><td>${esc(r[0])}</td><td class="r">${r[1]}</td><td class="r">${f(t)}</td></tr>`;}).join('');
+const ex=Math.round(tot/1.1*100)/100;
+document.getElementById('items').innerHTML=rows+`<tr><td>Дүн, НӨАТ-гүй</td><td></td><td class="r">${f(ex)}</td></tr><tr><td>НӨАТ 10%</td><td></td><td class="r">${f(Math.round((tot-ex)*100)/100)}</td></tr><tr><td><b>Нийт</b></td><td></td><td class="r"><b>${f(tot)}</b></td></tr>`;
+
+/* ---- fields ---- */
+const F=[
+ ['D7 Нийлүүлэгч','Ай Ти Зон ХХК','Санал, толгой'],
+ ['D8 Огноо','2026-11-18 (санал №044660)','Санал'],
+ ['ҮҮССЭН ТУСГАЙ НӨХЦӨЛ','☑ 2. Нийлүүлэгч хязгаарлагдмал','classify_condition'],
+ ['Төлбөрийн нөхцөл','Дутуу: нийлүүлэгчээс асуух','Санал дээр алга'],
+ ['Нийлүүлэх хугацаа','Бэлэн (нөөцөд байгаа)','Санал, багана'],
+ ['Баталгаат хугацаа','12 сар; хувилагчид 2 жилийн стандарт үйлчилгээ','Санал, мөр 1–2'],
+ ['НИЙТ ТӨСӨВТ ДҮН','Дутуу: нэгжээс асуух','get_request'],
+ ['ХУДАЛДАН АВАЛТЫН ДҮН','47,252,236₮ НӨАТ орсон','Санал, нийт'],
+ ['Баталсан / Зөвшөөрсөн','Матрицын 20–50 сая мөрөөс','lookup_approvers'],
+ ['Хавсралт','Үнийн санал; Letter of Certification','3.7']
+];
+document.getElementById('fields').innerHTML=F.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---- condition rules ---- */
+const C=[
+ ['1','Хэвийн үйл ажиллагаа алдагдах','Осол, гэмтлийн тэмдэглэл, яаралтай байдлын албан бичиг','Гэнэтийн үйл явдлын огноо, нөлөөлөх үйл ажиллагаа, хүлээвэл гарах хохирол','Яаралтай, төсөвгүй бол ГЗ-ын урьдчилсан зөвшөөрөл (7.2)'],
+ ['2','Нийлүүлэгч хязгаарлагдмал','Үйлдвэрлэгчийн дистрибьютерийн захидал, онцгой эрх, тусгай зөвшөөрөл','Олгогч нь үйлдвэрлэгч эсэх, нутаг дэвсгэр, бүтээгдэхүүн жагсаалтад багтсан эсэх, хүчинтэй хугацаа, нэр таарах, онцгой эсэх','Өөр эрх бүхий борлуулагч байвал Харьцуулалт'],
+ ['3','Анхны нийлүүлэгч','Анхны худалдан авалтын гэрээ, нэхэмжлэх','Сангаас өмнөх худалдан авалт, ижил нийлүүлэгч, сэлбэг/дагалдах/засвар мөн эсэх','Ердийн аргаар'],
+ ['4','Анхны гэрээлэгч','Хүчинтэй гэрээ, нэмэлт гэрээний төсөл','Гэрээ хүчинтэй эсэх, ижил төстэй ажил мөн эсэх, үнэ анхны гэрээнээс илүү ашигтай эсэх','Ердийн аргаар'],
+ ['5','Төслийн захиалагчийн шаардлага','Төслийн захиалагчийн албан бичиг, нийлүүлэгчийг нэрлэсэн','Албан бичиг нийлүүлэгчийг нэрээр заасан эсэх, төсөлтэй холбоо','Ердийн аргаар']
+];
+document.getElementById('rulerows').innerHTML=C.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---- approval ruler ---- */
+const S=[['≤5 сая','Хэлтсийн удирдлага'],['5–20 сая','Газрын удирдлага'],['20–50 сая','Хариуцсан захирал'],['50–100 сая','Дэд захирал, Санхүү хар. захирал'],['100–300 сая','ГЗ / Дэд захирал'],['300 сая–1 тэрбум','ГЗ / Дэд захирал'],['>1 тэрбум','ТУЗ, хэрэв 4.5']];
+document.getElementById('ruler').innerHTML=S.map((x,i)=>`<div class="seg ${i===2?'on':''}"><b>${esc(x[0])}</b>${esc(x[1])}</div>`).join('');
+const G=[
+ ['1','Хариуцсан захирал','Батлах','Баталсан'],
+ ['1','ХН хариуцсан захирал','Батлах (оффис менежментийн ХА)','Баталсан'],
+ ['2','Газрын удирдлага','Хянах','Зөвшөөрсөн'],
+ ['3','Хэлтсийн удирдлага','Санал оруулах','Зөвшөөрсөн'],
+ ['–','Ч. Дагвасүмбэрэл, санхүү','Хянах','Төсөв хянасан'],
+ ['–','Н. Цолмонгэрэл, ХА хэлтэс','Хянах','ХА хуудас хянасан'],
+ ['–','Б. Номин, захиргаа','Бэлтгэх','Бэлтгэсэн']
+];
+document.getElementById('signers').innerHTML=G.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---- tools ---- */
+const T=[
+ ['get_request','request_id','нэгж, зориулалт, төсөв, төсвийн мөр','Даалгаврын xlsx-ийн JSON','М Дижитал Хаб'],
+ ['read_quote','файл (pdf, xlsx, зураг)','нийлүүлэгч, мөрүүд, НӨАТ, хөнгөлөлт, хугацаа','PDF текст + LLM задлал','Имэйл, Viber, скан'],
+ ['read_evidence','файл','олгогч, нутаг, бүтээгдэхүүн, хүчинтэй хугацаа','Canon захидал','Баримтын сан'],
+ ['check_budget','нэгж, дүн','төсөвтэй эсэх, үлдэгдэл','Жижиг JSON хүснэгт','СУН'],
+ ['check_master_contract','нийлүүлэгч, ангилал','гэрээ байгаа эсэх','Зохиомол жагсаалт','Гэрээний бүртгэл'],
+ ['classify_condition','санал, баримт, хүсэлт','нөхцөл №, итгэл, дутуу баримт','Дүрэм + LLM','Ижил'],
+ ['lookup_approvers','дүн, нэгж, арга','гарын үсгийн дараалал','Слайд 9 матриц','ХН / байгууллагын бүтэц'],
+ ['fill_sheet','бүх утга','бөглөсөн xlsx','openpyxl загвар','SharePoint'],
+ ['route_approval','хуудас, батлагчид','батлах / цуцлах, хэн, хэзээ','Консолын асуулт','Power Automate'],
+ ['archive','хуудас + хавсралт','дугаар, индекс','Локал хавтас + JSON','SharePoint сан']
+];
+document.getElementById('toolrows').innerHTML=T.map(r=>`<tr><td><code>${esc(r[0])}</code></td>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+/* ---- questions ---- */
+const Q=[
+ ['Нотолгоо','Дистрибьютерийн захидал хангалттай юу?','Canon-ий захидал "appointed distributor" гэсэн ч онцгой эрх гэж заагаагүй. №2-т онцгой эрх шаардах уу, эсвэл Монголд өөр эрх бүхий борлуулагч байхгүйг нотлох уу?'],
+ ['Арга','3.3.2 ба 3.6','Дистрибьютерийн гэрээгээр Шууд (3.3.2) нь 5 саяас дээш хэрэглэгдэх үү? Эсвэл тусгай нөхцөл заавал уу?'],
+ ['Эрх мэдэл','Аль хүснэгт давамгайлах вэ?','Журам 4.2 (Санхүү хариуцсан захирал) уу, слайд 9 матриц (Хариуцсан захирал + ХН захирал) уу?'],
+ ['Үнэ','Хөнгөлөлтийг хэрхэн бичих вэ?','Загварт хөнгөлөлтийн мөр алга. Нэгж үнэ бүрт хуваах уу, тусдаа мөр нэмэх үү?'],
+ ['Хугацаа','Хугацаа дууссан санал','Хугацаа дууссан саналаар хуудас бэлтгэж, шинэчилсэн саналыг дараа нь хавсаргаж болох уу?'],
+ ['Сан','Нотолгоог дахин ашиглах','Захидал 2027-03-31 хүртэл хүчинтэй. Дараагийн Canon худалдан авалтад сангаас автоматаар хавсаргах уу?']
+];
+document.getElementById('qs').innerHTML=Q.map(q=>`<div class="tile"><span class="tag fl">${esc(q[0])}</span><h3 style="margin-top:10px">${esc(q[1])}</h3><p class="sm">${esc(q[2])}</p></div>`).join('');
+
+/* ---- copy ---- */
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('just').textContent);cp.textContent='Copied';}catch(e){cp.textContent='Copy failed';}setTimeout(()=>cp.textContent='Copy',1800);});
+}
+</script>
+</body>
+</html>

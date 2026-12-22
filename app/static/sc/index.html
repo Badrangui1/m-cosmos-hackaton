@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Тусгай нөхцөл · COSMOS агент</title>
+<link rel="stylesheet" href="/dash/dash.css?v=28">
+<style>
+:root {
+  --black: #0a0b0d;
+  --fill-1: #1b1c20;
+  --fill-2: #26282f;
+  --fill-3: #343741;
+  --sep: rgba(84, 84, 88, 0.5);
+  --label: #f2f4f5;
+  --label-2: #a3aab1;
+  --label-3: #8b929a;
+  --ok: #2ee0a8;
+  --ask: #ffd27a;
+  --flag: #ff9b90;
+  --focus: rgba(46, 224, 168, 0.75);
+  --font: Manrope, system-ui, sans-serif;
+  --ease: cubic-bezier(0.25, 1, 0.5, 1);
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: #000f0a; }
+body {
+  padding: 0;
+  background: #000f0a url(/bg.svg?v=4) center/cover no-repeat fixed; color: var(--label);
+  font-family: var(--font); font-size: 17px; line-height: 1.47;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 10px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+[hidden] { display: none !important; }
+
+.bar { height: 52px; display: flex; align-items: center; gap: 24px; padding: 0 clamp(20px, 4vw, 40px); }
+.wordmark { font-weight: 600; letter-spacing: 0.01em; }
+.nav { display: flex; gap: 4px; }
+.nav button { all: unset; cursor: pointer; font-size: 15px; color: var(--label-2); padding: 6px 12px; border-radius: 8px; }
+.nav button:hover { color: var(--label); background: var(--fill-1); }
+.nav button[aria-current="page"] { color: var(--label); background: var(--fill-2); }
+.nav button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.demo-date { margin-left: auto; font-size: 13px; color: var(--ask); }
+.span1 { grid-column: span 1; }
+/* archive */
+.arch { display: grid; gap: 10px; }
+.arow { background: var(--fill-1); border-radius: 16px; }
+.arow > button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid;
+  grid-template-columns: 120px 96px minmax(0, 1.4fr) minmax(0, 1fr) 150px; gap: 14px; align-items: baseline; padding: 16px 20px; font-size: 15px; }
+.arow > button:hover { background: var(--fill-2); border-radius: 16px; }
+.arow > button:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; border-radius: 16px; }
+.arow .no { font-weight: 600; }
+.arow .dim { color: var(--label-2); }
+.arow .amt { text-align: right; font-variant-numeric: tabular-nums; font-weight: 500; }
+.adetail { padding: 0 20px 18px; display: grid; gap: 14px; font-size: 14px; }
+.adetail table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.adetail th { text-align: left; font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--label-3); padding: 6px 8px; }
+.adetail td { padding: 6px 8px; border-top: 1px solid var(--fill-2); }
+.adetail td.n { text-align: right; }
+.adetail .files a { color: #2ee0a8; text-decoration: none; margin-right: 14px; }
+.adetail .files a:hover { text-decoration: underline; }
+.badge { font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 6px; }
+.badge.ok { color: var(--ok); background: rgba(48, 209, 88, .14); }
+.badge.bad { color: var(--flag); background: rgba(255, 69, 58, .14); }
+.badge.warn { color: var(--ask); background: rgba(255, 159, 10, .14); }
+.badge.dim { color: var(--label-2); background: var(--fill-2); }
+.arow .st { display: block; margin-top: 4px; }
+.cp-sugg { font-size: 14px; color: var(--label-2); margin: 0 0 6px; }
+.cp-sugg button { all: unset; cursor: pointer; color: #2ee0a8; margin-left: 6px; }
+.cp-sugg button:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.trail { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.trail li { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.trail .ico svg { width: 16px; height: 16px; display: block; margin-top: 2px; }
+.trail .at { color: var(--label-3); font-variant-numeric: tabular-nums; }
+.summary .trail { margin-bottom: 20px; font-size: 14px; }
+@media (max-width: 760px) { .arow > button { grid-template-columns: 1fr 1fr; } .arow .amt { text-align: left; } }
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 24px 16px 96px; }
+.shell { max-width: 1240px; margin: 0 auto; padding: 0 16px; }
+.shell .bar { padding: 0; margin-top: 10px; }
+
+/* ------------------------------------------------ headline */
+.now { margin-bottom: 40px; }
+.now h1 {
+  font-size: clamp(24px, 3vw, 32px); line-height: 1.04; letter-spacing: -0.03em;
+  font-weight: 600; margin: 0; text-wrap: balance;
+}
+.now h1.swap { animation: swap .3s var(--ease); }
+@keyframes swap { from { opacity: 0; transform: translateY(6px); } }
+.now p { margin: 12px 0 0; color: var(--label-2); font-size: 19px; }
+.progress { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 28px; max-width: 420px; }
+.progress i { height: 4px; border-radius: 2px; background: var(--fill-2); overflow: hidden; position: relative; }
+.progress i::after { content: ""; position: absolute; inset: 0; background: var(--label); transform: scaleX(0); transform-origin: left; transition: transform .5s var(--ease); }
+.progress i.done::after { transform: scaleX(1); }
+.progress i.active::after { transform: scaleX(0.5); background: var(--label-2); }
+
+/* ------------------------------------------------ cards */
+.card { background: var(--fill-1); border-radius: 18px; }
+
+/* upload tiles */
+/* request form (replaces the task sheet upload) */
+.reqform { padding: 22px 24px 20px; margin-bottom: 12px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px 14px; }
+.reqform h2 { grid-column: 1 / -1; font-size: 17px; font-weight: 600; margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.reqform h2 span { font-size: 13px; font-weight: 400; color: var(--label-3); }
+.fld { display: grid; gap: 6px; min-width: 0; }
+.fld > span { font-size: 13px; color: var(--label-2); }
+.fld > span b { color: var(--flag); font-weight: 500; }
+.fld input, .fld textarea, .fld select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 0; background: var(--fill-2); color: var(--label); font: inherit; font-size: 15px; }
+.fld textarea { min-height: 64px; resize: vertical; line-height: 1.4; }
+.fld input:disabled { opacity: .4; }
+.span2 { grid-column: span 2; } .span3 { grid-column: span 3; } .span4 { grid-column: span 4; } .span6 { grid-column: 1 / -1; }
+.seg { display: inline-flex; background: var(--fill-2); border-radius: 10px; padding: 3px; gap: 3px; }
+.seg label { position: relative; }
+.seg input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.seg span { display: block; padding: 7px 14px; border-radius: 8px; font-size: 15px; color: var(--label-2); }
+.seg input:checked + span { background: var(--fill-3); color: var(--label); }
+.seg input:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 1px; }
+.reqform.locked { opacity: .6; pointer-events: none; }
+.files { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; border-radius: 22px; transition: box-shadow .2s; }
+.files.over { box-shadow: 0 0 0 2px var(--label-2); }
+.tile {
+  all: unset; box-sizing: border-box; position: relative;
+  min-height: 132px; padding: 18px 18px 16px; border-radius: 18px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  background: var(--fill-1);
+}
+.tile.empty { cursor: pointer; background: transparent; box-shadow: inset 0 0 0 1.5px var(--fill-3); transition: background .15s; }
+.tile.empty:hover { background: var(--fill-1); }
+.tile.empty:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tile-ico { width: 30px; height: 30px; }
+.tile-ico svg { width: 30px; height: 30px; display: block; }
+.tile-role { font-size: 15px; color: var(--label-2); }
+.tile.empty .tile-role { color: var(--label); }
+.tile-name { font-size: 15px; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.tile-x {
+  all: unset; cursor: pointer; position: absolute; top: 12px; right: 12px;
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--fill-2); color: var(--label-2);
+}
+.tile-x:hover { background: var(--fill-3); color: var(--label); }
+.tile-x:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.locked .tile-x, .locked .tile-add, .locked .row-x { display: none; }
+/* evidence tile: many files, each with its own remove button */
+.tile.multi { justify-content: flex-start; gap: 12px; }
+.tile-files { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; min-width: 0; }
+.tile-files li { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tile-files .tile-name { flex: 1 1 auto; min-width: 0; }
+.row-x { all: unset; cursor: pointer; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; color: var(--label-2); }
+.row-x:hover { background: var(--fill-3); color: var(--label); }
+.row-x:focus-visible, .tile-add:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+.tile-add { all: unset; cursor: pointer; align-self: flex-start; font-size: 14px; font-weight: 500; color: #2ee0a8; padding: 2px 0; }
+.tile-add:hover { text-decoration: underline; }
+.locked .tile.multi { flex-direction: row; align-items: center; }
+.locked .tile-files { gap: 0; }
+/* per-file evidence results */
+.evlist { padding: 18px 8px 8px; margin-top: 12px; }
+.evlist h2 { font-size: 17px; font-weight: 600; margin: 0 16px 8px; display: flex; align-items: center; gap: 8px; }
+.evrow { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding: 9px 16px; font-size: 15px; }
+.evrow .ico svg { width: 18px; height: 18px; display: block; margin-top: 2px; }
+.evrow b { font-weight: 500; overflow-wrap: anywhere; }
+.evrow .k { color: var(--label-3); font-size: 13px; margin-left: 6px; }
+.evrow p { margin: 2px 0 0; color: var(--label-2); font-size: 14px; line-height: 1.45; }
+.evrow .used { color: var(--ok); font-size: 12px; font-weight: 600; letter-spacing: .04em; margin-left: 6px; }
+.locked .tile.empty { cursor: default; opacity: .5; }
+/* once a run starts the files step back into a quiet row */
+.locked .tile { min-height: 0; padding: 12px 14px; flex-direction: row; align-items: center; gap: 12px; justify-content: flex-start; border-radius: 14px; }
+.locked .tile > div { min-width: 0; }
+.locked .tile-ico, .locked .tile-ico svg { width: 22px; height: 22px; }
+.locked .tile-role { font-size: 13px; display: block; }
+.locked .tile-name { font-size: 14px; }
+
+.actions { display: flex; gap: 10px; align-items: center; margin-top: 20px; flex-wrap: wrap; }
+.msg { font-size: 15px; color: var(--flag); }
+
+.btn {
+  appearance: none; border: 0; cursor: pointer; text-decoration: none;
+  height: 50px; padding: 0 28px; border-radius: 980px;
+  font-size: 17px; font-weight: 500;
+  display: inline-flex; align-items: center; justify-content: center;
+  transition: transform .12s var(--ease), background .15s, opacity .15s;
+}
+.btn:active { transform: scale(0.98); }
+.btn[disabled] { opacity: .35; cursor: default; transform: none; }
+.btn.primary { background: var(--ok); color: #04150f; }
+.btn.primary:hover:not([disabled]) { background: #5ceabf; }
+.btn.secondary { background: var(--fill-2); color: var(--label); }
+.btn.secondary:hover:not([disabled]) { background: var(--fill-3); }
+.btn.small { height: 40px; padding: 0 18px; font-size: 15px; }
+
+/* ------------------------------------------------ result */
+.result { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 12px; margin-top: 48px; }
+.summary { padding: 26px 26px 24px; display: flex; flex-direction: column; }
+.summary .who { color: var(--label-2); font-size: 15px; }
+.summary .amount { font-size: clamp(34px, 4vw, 44px); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; margin: 4px 0 22px; font-variant-numeric: tabular-nums; }
+.facts { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 8px; margin-bottom: 24px; }
+.fact { background: var(--fill-2); border-radius: 12px; padding: 12px 14px; }
+.fact b { display: block; font-weight: 500; font-size: 17px; line-height: 1.25; }
+.fact span { font-size: 13px; color: var(--label-2); }
+.summary .actions { margin-top: auto; }
+
+.issues { padding: 22px 8px 10px; }
+.issues h2 { font-size: 17px; font-weight: 600; margin: 0 16px 10px; display: flex; align-items: center; gap: 8px; }
+.count { font-size: 13px; font-weight: 600; min-width: 22px; height: 22px; padding: 0 7px; border-radius: 11px; display: inline-grid; place-items: center; background: var(--fill-2); color: var(--label-2); }
+.list { list-style: none; margin: 0; padding: 0; }
+.item { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 10px; align-items: start; padding: 10px 16px; border-radius: 12px; font-size: 15px; }
+.item:hover { background: var(--fill-2); }
+.item:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.item .ico { padding-top: 2px; }
+.item .ico svg { width: 18px; height: 18px; display: block; }
+.item .clause { font-size: 13px; color: var(--label-3); padding-top: 1px; }
+.more { font-size: 14px; color: var(--label-2); padding: 0 16px 12px 46px; line-height: 1.45; }
+.none { color: var(--label-2); font-size: 15px; padding: 4px 16px 14px; margin: 0; }
+
+.item .tag-dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 7px; }
+
+/* ------------------------------------------------ issue cards */
+.icards { display: grid; gap: 12px; margin-top: 12px; }
+.icards-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 36px 4px 2px; }
+.icards-head h2 { font-size: 22px; font-weight: 600; letter-spacing: -0.01em; margin: 0; }
+.icards-head span { font-size: 14px; color: var(--label-2); }
+.icard { background: var(--fill-1); border-radius: 18px; padding: 22px 24px 20px 28px; scroll-margin-top: 24px; }
+.icard.lvl-fix { box-shadow: inset 4px 0 0 var(--flag); }
+.icard.lvl-check { box-shadow: inset 4px 0 0 var(--ask); }
+.icard.flash { animation: flash 1.2s var(--ease); }
+@keyframes flash { 0%, 30% { background: var(--fill-2); } }
+.ihead { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 13px; }
+.tag { font-weight: 600; letter-spacing: .04em; padding: 3px 9px; border-radius: 6px; }
+.lvl-fix .tag { color: var(--flag); background: rgba(255, 69, 58, 0.14); }
+.lvl-check .tag { color: var(--ask); background: rgba(255, 159, 10, 0.14); }
+.ihead .cl { color: var(--label-3); }
+.ititle { font-size: 20px; font-weight: 600; line-height: 1.3; margin: 0; letter-spacing: -0.01em; }
+.ianswer { color: var(--label-2); font-size: 16px; margin: 6px 0 0; }
+.isec { margin-top: 16px; }
+.isec > h4 { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--label-3); margin: 0 0 8px; }
+.src { background: var(--fill-2); border-radius: 12px; padding: 12px 14px; }
+.src + .src { margin-top: 8px; }
+.src-head { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--label-2); flex-wrap: wrap; }
+.src-head b { color: var(--label); font-weight: 500; overflow-wrap: anywhere; }
+.src-head .role { color: var(--label-3); }
+.src-head a { margin-left: auto; color: #2ee0a8; text-decoration: none; font-weight: 500; white-space: nowrap; }
+.src-head a:hover { text-decoration: underline; }
+.src q { display: block; margin-top: 8px; font-size: 15px; line-height: 1.5; quotes: "“" "”"; }
+.src q::before { content: open-quote; color: var(--label-3); }
+.src q::after { content: close-quote; color: var(--label-3); }
+mark { background: rgba(255, 214, 10, 0.3); color: var(--label); border-radius: 3px; padding: 0 2px; }
+.cmp { display: grid; grid-template-columns: minmax(90px, auto) minmax(0, 1fr) minmax(0, 1fr); border-radius: 12px; overflow: hidden; font-size: 15px; }
+.cmp > div { padding: 9px 12px; background: var(--fill-2); border-top: 1px solid var(--black); }
+.cmp > .h { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--label-3); border-top: 0; }
+.cmp > .lbl { color: var(--label-2); }
+.lvl-fix .cmp > .have { color: #FF8A80; }
+.lvl-check .cmp > .have { color: #FFC266; }
+.todo { margin: 0; padding-left: 22px; font-size: 16px; }
+.todo li + li { margin-top: 4px; }
+.rule { margin-top: 14px; font-size: 14px; color: var(--label-2); }
+.rule summary { cursor: pointer; color: var(--label-3); list-style: none; }
+.rule summary::before { content: "▸ "; }
+.rule[open] summary::before { content: "▾ "; }
+.rule p { margin: 6px 0 0; line-height: 1.5; }
+.more-btn { all: unset; cursor: pointer; margin-top: 12px; font-size: 14px; color: #2ee0a8; }
+.more-btn:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+.notes { margin: 14px 4px 0; font-size: 14px; color: var(--label-3); }
+.allgood { padding: 22px 24px; color: var(--label-2); }
+
+/* ------------------------------------------------ pipeline */
+.pipeline { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.stage { padding: 18px 8px 10px; transition: box-shadow .3s; }
+.stage.active { box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.28); }
+.stage-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 10px 10px; }
+.stage-head h3 { font-size: 15px; font-weight: 600; margin: 0; }
+.stage-head .n { color: var(--label-3); font-weight: 500; margin-right: 6px; }
+.stage-state { width: 20px; height: 20px; flex: none; }
+.stage-state svg { width: 20px; height: 20px; display: block; }
+.spin { width: 18px; height: 18px; margin: 1px; border-radius: 50%; border: 2px solid var(--fill-3); border-top-color: var(--label); animation: rot .8s linear infinite; }
+@keyframes rot { to { transform: rotate(360deg); } }
+.check { all: unset; box-sizing: border-box; width: 100%; display: grid; grid-template-columns: 16px minmax(0, 1fr); gap: 8px; align-items: start; padding: 7px 10px; border-radius: 10px; font-size: 14px; line-height: 1.35; color: var(--label-3); }
+.check.has { color: var(--label); cursor: pointer; }
+.check.has:hover { background: var(--fill-2); }
+.check:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.check .ico { padding-top: 1px; }
+.check .ico svg { width: 16px; height: 16px; display: block; }
+.check.skip { color: var(--label-3); text-decoration: line-through; text-decoration-color: var(--fill-3); }
+.check.landed { animation: land .35s var(--ease); }
+@keyframes land { from { background: var(--fill-3); } }
+.check-more { font-size: 13px; color: var(--label-2); padding: 0 10px 10px 34px; line-height: 1.45; }
+
+/* ------------------------------------------------ checkpoint */
+.cp { margin-top: 28px; padding: 24px 26px 22px; }
+.cp.blocked { box-shadow: inset 4px 0 0 var(--flag); }
+.cp .cp-kicker { font-size: 13px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--label-3); }
+.cp h2 { font-size: 24px; font-weight: 600; letter-spacing: -0.01em; margin: 4px 0 6px; }
+.cp .cp-facts { color: var(--label-2); font-size: 15px; margin: 0 0 14px; }
+.cp .cp-block { background: rgba(255, 69, 58, 0.12); border-radius: 12px; padding: 12px 16px; margin: 0 0 14px; }
+.cp .cp-block b { color: #FF8A80; font-weight: 600; display: block; margin-bottom: 4px; }
+.cp .cp-block ul { margin: 0; padding-left: 20px; font-size: 15px; }
+.cp .cp-rec { font-size: 15px; color: #FFC266; margin: 0 0 14px; }
+.cp textarea { width: 100%; min-height: 110px; margin: 4px 0 6px; padding: 12px 14px; border-radius: 12px; border: 0; background: var(--fill-2); color: var(--label); font: inherit; font-size: 15px; line-height: 1.45; resize: vertical; }
+.cp .actions { margin-top: 10px; }
+
+@media (max-width: 980px) {
+  .pipeline { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .result { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .wrap { padding-top: 32px; }
+  .icard { padding: 18px 16px 16px 20px; }
+  .cmp { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cmp > .lbl { grid-column: 1 / -1; padding-bottom: 0; }
+  .cmp > .h:first-child { display: none; }
+  .files { grid-template-columns: 1fr; }
+  .reqform { grid-template-columns: 1fr; }
+  .reqform .fld { grid-column: 1 / -1; }
+  .tile { min-height: 0; flex-direction: row; align-items: center; gap: 14px; justify-content: flex-start; padding-right: 52px; }
+  .tile > div { min-width: 0; }
+  .locked .tile { padding-right: 14px; }
+  .actions .btn { flex: 1 1 auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+<header></header>
+<div class="shell"><nav class="tabs" id="tabs" aria-label="Үндсэн цэс"></nav><div class="bar"><span class="wordmark">COSMOS агент</span>
+  <nav class="nav" aria-label="Хэсэг">
+    <button type="button" id="nav-case" aria-current="page">Шалгалт</button>
+    <button type="button" id="nav-archive">Агентын сан</button>
+  </nav>
+  <span class="demo-date" id="demo-date" hidden></span>
+</div></div>
+
+<main class="wrap" id="archive-view" hidden aria-label="Баримтын сан">
+  <section class="now"><h1>Шийдвэрийн сан</h1>
+    <p>Агентаар орсон бүх худалдан авалт: батлагдсан, буцаасан, шилжүүлсэн, шийдэгдээгүй. Шинэ худалдан авалт ирэхэд агент эндээс ижил төстэйг нь олж, өмнөх шийдвэр, буцаалтын шалтгаан, үнэлгээг санал болгоно. Батлагдсан худалдан авалтын файл архивт засварлагдахгүй (SHA-256).</p></section>
+  <form class="card reqform" id="arch-form" autocomplete="off">
+    <label class="fld span4"><span>Хайх — нийлүүлэгч, бараа, нэгж, дугаар</span>
+      <input id="a-q" type="search" placeholder="Canon, Ай Ти Зон, ХА-2026-001…"></label>
+    <label class="fld span2"><span>Төлөв</span>
+      <select id="a-status">
+        <option value="">Бүгд</option><option value="approved">Батлагдсан</option>
+        <option value="returned">Буцаасан</option><option value="switched">Шилжүүлсэн</option>
+        <option value="blocked">Хүлээгдэж буй</option><option value="stopped">Зогссон</option>
+      </select></label>
+    <label class="fld span2"><span>Огноо — эхлэх</span><input id="a-from" type="date"></label>
+    <label class="fld span2"><span>Огноо — дуусах</span><input id="a-to" type="date"></label>
+    <label class="fld span1"><span>Дүн ≥ ₮</span><input id="a-min" inputmode="numeric"></label>
+    <label class="fld span1"><span>Дүн ≤ ₮</span><input id="a-max" inputmode="numeric"></label>
+  </form>
+  <p class="notes" id="a-count"></p>
+  <div class="arch" id="a-list"></div>
+</main>
+
+<main class="wrap" id="case-view">
+  <section class="now" aria-live="polite">
+    <h1 id="headline">Файлаа оруулна уу</h1>
+    <p id="subline">Үлдсэнийг агент хийнэ.</p>
+    <div class="progress" id="progress" hidden aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </section>
+
+  <form class="card reqform" id="reqform" autocomplete="off" novalidate>
+    <h2>Хүсэлт <span>Шийдвэрийн хуудасны загвар агентад бий — зөвхөн энэ мэдээллийг бөглөнө</span></h2>
+    <label class="fld span2"><span>Захиалагч нэгж <b>*</b></span>
+      <input id="f-unit" list="units" required placeholder="Оффис менежмент"></label>
+    <label class="fld span4"><span>Захиалгын зориулалт <b>*</b></span>
+      <input id="f-purpose" required placeholder="Canon printer 1 өнгөт 1 харыг авах"></label>
+    <label class="fld span6"><span>Захиалсан зүйлс — мөр бүрт нэг (хоосон бол зориулалтаас гаргана)</span>
+      <textarea id="f-items" placeholder="Canon өнгөт принтер&#10;Canon хар принтер"></textarea></label>
+    <div class="fld span2"><span>Төсөв <b>*</b></span>
+      <div class="seg" role="radiogroup" aria-label="Төсөв">
+        <label><input type="radio" name="f-budgeted" value="yes"><span>Төсөвтэй</span></label>
+        <label><input type="radio" name="f-budgeted" value="no"><span>Төсөвгүй</span></label>
+      </div></div>
+    <label class="fld span2"><span>Нийт төсөвт дүн, ₮ (НӨАТ-тэй)</span>
+      <input id="f-amount" inputmode="numeric" placeholder="50,000,000"></label>
+    <label class="fld span2"><span>Бэлтгэсэн ажилтан</span>
+      <input id="f-preparer" placeholder="Б. Номин, Захиргааны ажилтан"></label>
+    <datalist id="units"></datalist>
+  </form>
+
+  <section aria-label="Худалдан авалтын файлууд">
+    <div class="files" id="files"></div>
+    <input type="file" id="picker" accept=".pdf,.xlsx" multiple hidden>
+    <div class="actions">
+      <button class="btn primary" id="run" disabled>Шалгах</button>
+      <button class="btn secondary" id="reset" hidden>Шинэ худалдан авалт</button>
+      <span class="msg" id="msg" role="status"></span>
+    </div>
+  </section>
+
+  <section class="card cp" id="checkpoint" hidden aria-live="assertive" aria-label="Шалгах цэг"></section>
+
+  <section class="result" id="result" hidden>
+    <div class="card summary">
+      <span class="who" id="r-who"></span>
+      <span class="amount" id="r-amount"></span>
+      <div class="facts" id="r-facts"></div>
+      <ul class="trail" id="r-trail" hidden aria-label="Цахим батлалт"></ul>
+      <div class="actions">
+        <a class="btn primary small" id="r-sheet">Шийдвэрийн хуудас татах</a>
+        <a class="btn secondary small" id="r-log">Лог</a>
+      </div>
+    </div>
+    <div class="card issues">
+      <h2>Анхаарах <span class="count" id="r-count">0</span></h2>
+      <ul class="list" id="r-issues"></ul>
+    </div>
+  </section>
+
+  <section id="r-detail" hidden aria-label="Анхаарах зүйлс дэлгэрэнгүй">
+    <div class="card evlist" id="r-evidence" hidden></div>
+    <div class="icards-head"><h2>Юуг, хаанаас шалгах вэ</h2><span>Ишлэл бүр таны оруулсан файлаас</span></div>
+    <div class="icards" id="r-cards"></div>
+    <p class="notes" id="r-notes" hidden></p>
+  </section>
+
+  <section class="pipeline" id="pipeline" hidden aria-label="Агентын алхмууд"></section>
+</main>
+
+<script src="/dash/common.js?v=4"></script>
+<script>frame("sc").catch(() => {});</script>
+<script type="module">
+"use strict";
+
+const PHASES = [
+  { title: "Баримт", doing: "Баримт уншиж байна", tools: ["get_request", "read_quote", "read_evidence"] },
+  { title: "Шалгалт", doing: "Журмаар шалгаж байна", tools: ["check_math", "check_validity", "check_scope", "check_budget", "method_by_amount", "check_master_contract"] },
+  { title: "Нөхцөл", doing: "Тусгай нөхцөл тогтоож байна", tools: ["classify_condition", "ai_review", "ai_merge", "proof_gate", "precedent", "draft_justification"] },
+  { title: "Хуудас", doing: "Шийдвэрийн хуудас бөглөж байна", tools: ["build_sheet_lines", "price_history", "check_contract_required", "lookup_approvers", "check_approver_conflict", "gate", "fill_sheet"] },
+  { title: "Батлалт", doing: "Цахимаар батлуулж байна", tools: ["checkpoint_1", "checkpoint_2", "route_approval", "archive"] },
+];
+const LABEL = {
+  get_request: "Хүсэлт", read_quote: "Үнийн санал", read_evidence: "Нотлох баримт",
+  check_math: "Тооцоо", check_validity: "Хугацаа", check_scope: "Захиалгын хүрээ",
+  check_budget: "Төсөв", method_by_amount: "Арга", check_master_contract: "Мастер гэрээ",
+  classify_condition: "Нөхцөл", ai_review: "AI шалгалт", ai_merge: "Нэгтгэл", proof_gate: "Нотолгоо",
+  draft_justification: "Үндэслэл",
+  precedent: "Өмнөх шийдвэр", build_sheet_lines: "Мөрүүд", price_history: "Өмнөх үнэ", check_contract_required: "Гэрээ", lookup_approvers: "Батлагчид",
+  check_approver_conflict: "Эрх", gate: "Шийдэх зүйл", fill_sheet: "Хуудас бөглөх",
+  checkpoint_1: "Бэлтгэсэн ажилтан", checkpoint_2: "ХА мэргэжилтэн", route_approval: "Цахим батлалт", archive: "Архив",
+};
+const ROLES = [
+  { role: "quote", name: "Үнийн санал", accept: ".pdf,.xlsx" },
+  { role: "evidence", name: "Нотлох баримт", accept: ".pdf", multi: true },
+];
+const CONF = { high: "өндөр", medium: "дунд", low: "бага" };
+const RANK = { ok: 0, human: 0, ask: 1, flag: 2 };
+const STEP_MS = matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 170;
+
+const SVG = {
+  ok: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#30D158"/><path d="M6 10.3l2.6 2.6L14 7.4" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  ask: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FF9F0A"/><path d="M10 5.6v5.2" stroke="#000" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.15" fill="#000"/></svg>',
+  flag: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#FF453A"/><path d="M10 5.6v5.2" stroke="#000" stroke-width="2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.15" fill="#000"/></svg>',
+  wait: '<svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.25" fill="none" stroke="#3A3A3C" stroke-width="1.5"/></svg>',
+  plus: '<svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#2C2C2E"/><path d="M15 9.5v11M9.5 15h11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  doc: '<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M8 3.5h9.5L23 9v16.5a1 1 0 01-1 1H8a1 1 0 01-1-1v-21a1 1 0 011-1z" fill="#fff"/><path d="M17.5 3.5V9H23" fill="#C7C7CC"/></svg>',
+  x: '<svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M3 3l6 6M9 3l-6 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>',
+};
+const ico = sev => SVG[sev === "human" ? "ok" : sev] || SVG.ok;
+
+/* ---------------------------------------------------------------- helpers */
+const $ = s => document.querySelector(s);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v; else if (k === "html") el.innerHTML = v; else el.setAttribute(k, v);
+  }
+  for (const k of kids.flat()) if (k != null && k !== false) el.append(k.nodeType ? k : String(k));
+  return el;
+}
+const money = n => (n == null ? "—" : Math.round(n).toLocaleString("en-US") + "₮");
+const fname = p => (p || "").split(/[\\/]/).pop();
+function shorten(text, max = 46) {
+  let t = String(text || "").split(/(?<=[.:;])\s|:\s/)[0].replace(/[.:;]$/, "").trim();
+  if (t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, "") + "…";
+  return t;
+}
+async function api(method, url, body) {
+  const opt = { method, headers: { "X-Requested-With": "shha" } };   // нэгдсэн платформын CSRF шалгалт
+  if (body !== undefined) {
+    if (body instanceof Blob) opt.body = body;
+    else { opt.body = JSON.stringify(body); opt.headers["Content-Type"] = "application/json"; }
+  }
+  const res = await fetch(url, opt);
+  const data = await res.json().catch(() => ({}));
+  if (res.status === 401) { location.href = "/"; throw new Error("Нэвтэрнэ үү"); }
+  if (!res.ok) throw new Error(data.error || (typeof data.detail === "string" ? data.detail : "") || `Сервер ${res.status} алдаа буцаалаа.`);
+  return data;
+}
+function setNow(title, sub) {
+  const h1 = $("#headline");
+  if (h1.textContent !== title) {
+    h1.textContent = title;
+    h1.classList.remove("swap"); void h1.offsetWidth; h1.classList.add("swap");
+  }
+  $("#subline").textContent = sub || "";
+  $("#subline").hidden = !sub;
+}
+function say(text) { $("#msg").textContent = text || ""; }
+
+/* short words for a step, shown in place of the agent's long sentences */
+function brief(step) {
+  const d = step.data || {};
+  const f = (d.findings && d.findings[0]) || {};
+  const fd = f.data || {};
+  const sev = step.severity;
+  switch (step.tool) {
+    case "check_validity": return sev === "ok" ? "Хүчинтэй" : fd.days_expired ? `Санал ${fd.days_expired} хоногийн өмнө дууссан` : "Саналын хугацаа тодорхойгүй";
+    case "check_scope": return sev === "ok" ? "Захиалгатай таарсан" : fd.extra_lines ? `Захиалгад байхгүй ${fd.extra_lines.length} мөр` : "Захиалгатай зөрсөн";
+    case "check_budget": return sev === "ok" ? "Төсөвт багтсан" : fd.budget == null ? "Төсөв тодорхойгүй" : "Төсвөөс хэтэрсэн";
+    case "check_contract_required": return fd.required ? "Гэрээ байгуулна, төлбөрийн нөхцөл тодруулах" : "Гэрээ шаардлагагүй";
+    case "check_approver_conflict": return sev === "ok" ? "Зөрчилгүй" : "Журам, матрицын батлах эрх зөрсөн";
+    case "check_math": return sev === "ok" ? "Зөв" : "Тооцоо зөрсөн";
+    case "method_by_amount": return fd.method ? `Дүнгээр ${fd.method}` : "";
+    case "classify_condition": return d.condition_no ? `Нөхцөл ${d.condition_no}, итгэл ${CONF[d.confidence] || d.confidence}` : "Нөхцөл тогтоогдсонгүй";
+    case "ai_review":
+      if (!d.questions) return shorten(step.output_summary, 60);
+      if (!d.answers) return `AI алгассан, ${d.questions.length} асуулт хүнд үлдсэн`;
+      return `${d.questions.length} асуулт, ${(d.changes || []).length} баталгаажсан`;
+    case "ai_merge": {
+      const [b, a] = [d.before || [], d.after || []];
+      return b[1] === a[1] && b[0] === a[0] ? "Дүгнэлт өөрчлөгдөөгүй" : `Итгэл ${CONF[b[1]] || "—"} → ${CONF[a[1]] || "—"}`;
+    }
+    case "proof_gate": return "Цөөн эсэхийг ХА мэргэжилтэн үнэлнэ";
+    case "precedent": return !(fd.cases || []).length ? "Ижил төстэй худалдан авалт алга"
+      : sev === "ok" ? `${fd.cases.length} ижил худалдан авалт, нийцсэн` : `${fd.cases.length} ижил худалдан авалт — анхаарах`;
+    case "price_history": return !(fd.hits || []).length ? "Архивт өмнөх үнэ алга" : sev === "ok" ? "Өмнөх үнэтэй нийцсэн" : "Өмнөхөөс үнэтэй";
+    case "route_approval": return shorten(step.output_summary, 60);
+    case "gate": return (d.blockers || []).length ? `${d.blockers.length} зүйл шийдэх — батлахгүй` : "Шийдэх зүйл алга";
+    case "checkpoint_1": case "checkpoint_2": return shorten(step.output_summary, 60);
+  }
+  return shorten(step.output_summary);
+}
+
+/* ---------------------------------------------------------------- files */
+let caseId = null, files = [], running = false, pickRole = null;
+
+/* open the file picker for one section; the server stores the files in that section */
+function pick(r) {
+  if (running) return;
+  pickRole = r.role;
+  const p = $("#picker");
+  p.accept = r.accept;
+  p.multiple = !!r.multi;
+  p.click();
+}
+
+function renderFiles() {
+  const box = $("#files");
+  box.replaceChildren();
+  for (const r of ROLES) {
+    const mine = files.filter(f => f.role === r.role);
+    if (!mine.length) {
+      const t = h("button", { class: "tile empty", type: "button", "data-role": r.role },
+        h("span", { class: "tile-ico", html: SVG.plus }),
+        h("span", { class: "tile-role" }, r.multi ? `${r.name} (олон файл)` : r.name));
+      t.onclick = () => pick(r);
+      box.append(t);
+      continue;
+    }
+    if (r.multi) {                    // evidence: every file listed with its own remove button
+      const list = h("ul", { class: "tile-files" }, mine.map(f => {
+        const x = h("button", { class: "row-x", type: "button", "aria-label": `${f.name} хасах`, html: SVG.x });
+        x.onclick = () => removeFile([f]);
+        return h("li", {}, h("span", { class: "tile-name", title: f.name }, f.name), x);
+      }));
+      const add = h("button", { class: "tile-add", type: "button" }, "+ Файл нэмэх");
+      add.onclick = () => pick(r);
+      box.append(h("div", { class: "tile multi", "data-role": r.role },
+        h("span", { class: "tile-ico", html: SVG.doc }),
+        h("div", { style: "min-width:0;display:grid;gap:8px" },
+          h("span", { class: "tile-role" }, `${r.name} · ${mine.length}`), list, add)));
+      continue;
+    }
+    const t = h("div", { class: "tile", "data-role": r.role },
+      h("span", { class: "tile-ico", html: SVG.doc }),
+      h("div", {},
+        h("span", { class: "tile-role" }, r.name),
+        mine.map(f => h("span", { class: "tile-name", title: f.name }, f.name))));
+    const x = h("button", { class: "tile-x", type: "button", "aria-label": `${mine[0].name} хасах`, html: SVG.x });
+    x.onclick = () => removeFile(mine);
+    t.append(x);
+    box.append(t);
+  }
+  const locked = running || !$("#pipeline").hidden;
+  box.classList.toggle("locked", locked);
+  $("#reqform").classList.toggle("locked", locked);
+  const missing = formMissing();
+  const hasQuote = files.some(f => f.role === "quote");
+  const ready = !missing.length && hasQuote;
+  $("#run").disabled = running || !ready;
+  if (!running && $("#result").hidden) {
+    const todo = [...missing, ...(hasQuote ? [] : ["үнийн санал"])];
+    setNow(ready ? "Шалгахад бэлэн" : "Хүсэлтээ бөглөөд саналаа оруулна уу",
+           ready ? (files.some(f => f.role === "evidence") ? "" : "Нотлох баримтгүй бол тусгай нөхцөл тогтоогдохгүй.")
+                 : `Дутуу: ${todo.join(", ")}.`);
+  }
+}
+
+/* ---------------------------------------------------------------- request form */
+const FORM_KEY = "cosmos.request";
+function readForm() {
+  const b = document.querySelector('input[name="f-budgeted"]:checked');
+  return {
+    unit: $("#f-unit").value.trim(),
+    purpose: $("#f-purpose").value.trim(),
+    items: $("#f-items").value,
+    budgeted: b ? b.value === "yes" : null,
+    budget_amount: b && b.value === "yes" ? $("#f-amount").value.trim() : "",
+    preparer: $("#f-preparer").value.trim(),
+  };
+}
+function formMissing() {
+  const f = readForm(), out = [];
+  if (!f.unit) out.push("захиалагч нэгж");
+  if (!f.purpose) out.push("зориулалт");
+  if (f.budgeted === null) out.push("төсөвтэй эсэх");
+  if (f.budget_amount && !/^[\d\s,]+(\.\d+)?$/.test(f.budget_amount)) out.push("төсвийн дүн (тоо)");
+  return out;
+}
+function syncForm() {
+  const f = readForm();
+  $("#f-amount").disabled = f.budgeted !== true;
+  try { localStorage.setItem(FORM_KEY, JSON.stringify(f)); } catch (e) { /* private mode */ }
+  renderFiles();
+}
+function loadForm() {
+  let f = null;
+  try { f = JSON.parse(localStorage.getItem(FORM_KEY) || "null"); } catch (e) { f = null; }
+  if (f) {
+    $("#f-unit").value = f.unit || ""; $("#f-purpose").value = f.purpose || "";
+    $("#f-items").value = f.items || ""; $("#f-amount").value = f.budget_amount || "";
+    $("#f-preparer").value = f.preparer || "";
+    if (f.budgeted !== null && f.budgeted !== undefined)
+      document.querySelector(`input[name="f-budgeted"][value="${f.budgeted ? "yes" : "no"}"]`).checked = true;
+  }
+  $("#f-amount").disabled = !(f && f.budgeted === true);
+}
+$("#reqform").addEventListener("input", syncForm);
+$("#reqform").addEventListener("change", syncForm);
+$("#reqform").addEventListener("submit", e => e.preventDefault());
+
+async function addFiles(list, role) {
+  const picked = [...list];
+  if (!picked.length || running) return;
+  say("");
+  const errors = [];
+  try {
+    if (!caseId) caseId = (await api("POST", "/api/sc/cases")).id;
+  } catch (e) { say(e.message); return; }
+  for (const f of picked) {           // one bad file does not stop the others
+    try {
+      const q = role ? `?role=${role}` : "";
+      const r = await api("PUT", `/api/sc/cases/${caseId}/files/${encodeURIComponent(f.name)}${q}`, f);
+      files = r.files;
+      renderFiles();
+    } catch (e) { errors.push(e.message); }
+  }
+  say(errors.join(" "));
+}
+
+async function removeFile(list) {
+  try {
+    for (const f of list) files = (await api("POST", `/api/sc/cases/${caseId}/remove/${encodeURIComponent(f.id)}`)).files;
+    renderFiles();
+  } catch (e) { say(e.message); }
+}
+
+$("#picker").addEventListener("change", e => { addFiles(e.target.files, pickRole); pickRole = null; e.target.value = ""; });
+const zone = $("#files");
+window.addEventListener("dragover", e => { e.preventDefault(); if (!running) zone.classList.add("over"); });
+window.addEventListener("dragleave", e => { if (!e.relatedTarget) zone.classList.remove("over"); });
+window.addEventListener("drop", e => {
+  e.preventDefault(); zone.classList.remove("over");
+  // dropped on a section: files go there; dropped elsewhere: the server works out each file's role
+  const tile = e.target.closest && e.target.closest("[data-role]");
+  addFiles(e.dataTransfer.files, tile ? tile.dataset.role : null);
+});
+
+/* ---------------------------------------------------------------- pipeline */
+const rows = {};      // tool -> { el, steps: [] }
+function buildPipeline() {
+  const box = $("#pipeline");
+  box.replaceChildren();
+  PHASES.forEach((p, i) => {
+    const list = h("div", { class: "checks" });
+    for (const tool of p.tools) {
+      const el = h("button", { class: "check", type: "button", disabled: "" },
+        h("span", { class: "ico", html: SVG.wait }), h("span", { class: "lbl" }, LABEL[tool], h("span", { class: "sr" })));
+      const more = h("div", { class: "check-more", hidden: "" });
+      el.onclick = () => { more.hidden = !more.hidden; el.setAttribute("aria-expanded", String(!more.hidden)); };
+      rows[tool] = { el, more, steps: [] };
+      list.append(el, more);
+    }
+    p.card = h("article", { class: "card stage" },
+      h("div", { class: "stage-head" },
+        h("h3", {}, h("span", { class: "n" }, i + 1), p.title),
+        h("span", { class: "stage-state", html: SVG.wait })),
+      list);
+    p.state = "wait";
+    box.append(p.card);
+  });
+}
+
+function phaseOf(tool) { return PHASES.findIndex(p => p.tools.includes(tool)); }
+
+function setPhase(i, state) {
+  const p = PHASES[i];
+  if (!p || p.state === state) return;
+  p.state = state;
+  p.card.classList.toggle("active", state === "active");
+  const slot = p.card.querySelector(".stage-state");
+  if (state === "active") slot.innerHTML = '<span class="spin" aria-label="Явж байна"></span>';
+  else if (state === "done") {
+    const worst = p.tools.flatMap(t => rows[t].steps).reduce((w, s) => (RANK[s.severity] > RANK[w] ? s.severity : w), "ok");
+    slot.innerHTML = ico(worst);
+  }
+  document.querySelectorAll("#progress i").forEach((bar, k) => {
+    bar.className = PHASES[k].state === "done" ? "done" : PHASES[k].state === "active" ? "active" : "";
+  });
+}
+
+function addStep(step) {
+  const row = rows[step.tool];
+  const i = phaseOf(step.tool);
+  if (i >= 0) {
+    for (let k = 0; k < i; k++) setPhase(k, "done");
+    setPhase(i, "active");
+    setNow(PHASES[i].doing, "");
+  }
+  if (!row) return;
+  if (step.data && step.data.rerun) row.steps = [];   // re-run after the AI review replaces the first result
+  row.steps.push(step);
+  const worst = row.steps.reduce((w, s) => (RANK[s.severity] > RANK[w.severity] ? s : w), row.steps[0]);
+  row.el.querySelector(".ico").innerHTML = ico(worst.severity);
+  row.el.querySelector(".sr").textContent = `: ${brief(worst)}`;
+  row.el.disabled = false;
+  row.el.classList.add("has");
+  row.el.setAttribute("aria-expanded", "false");
+  row.el.classList.remove("landed"); void row.el.offsetWidth; row.el.classList.add("landed");
+  row.more.textContent = step.tool === "route_approval"
+    ? row.steps.map(s => `${s.input_summary.replace(/^[\d/]+\.\s*/, "")}: ${s.output_summary}`).join("\n")
+    : brief(worst);
+  row.more.style.whiteSpace = "pre-line";
+}
+
+/* ---------------------------------------------------------------- run */
+let runId = null, nextEvent = 0, queue = [], pumping = false, ended = false, allSteps = [];
+const closedIds = new Set();   // checkpoints already decided (by anyone)
+
+async function startRun() {
+  if (running || !caseId) return;
+  running = true; ended = false; queue = []; nextEvent = 0; allSteps = [];
+  say("");
+  renderFiles();
+  $("#run").hidden = true;
+  $("#result").hidden = true;
+  $("#r-detail").hidden = true;
+  buildPipeline();
+  $("#pipeline").hidden = false;
+  $("#progress").hidden = false;
+  setNow("Эхэлж байна", "");
+  try {
+    runId = (await api("POST", "/api/sc/run", { case: caseId, request: readForm() })).id;
+    poll();
+  } catch (e) {
+    stopped(e.message);
+  }
+}
+
+async function poll() {
+  try {
+    const r = await api("GET", `/api/sc/runs/${runId}?since=${nextEvent}`);
+    nextEvent = r.next;
+    if (r.events.length) {
+      queue.push(...r.events);
+      // a checkpoint closed by the server (timeout) — or, in the merged platform, answered by another
+      // person (ХА мэргэжилтэн, батлагч) — must reach the page even while the pump waits
+      for (const e of r.events) {
+        if (e.type !== "checkpoint_closed") continue;
+        closedIds.add(e.id);
+        if (e.id !== openCheckpoint) continue;
+        closeCheckpoint(e);
+        if (!e.timeout) { say("Энэ шатыг эрх бүхий өөр хүн шийдвэрлэлээ."); resumePump(); }
+      }
+      pump();
+    }
+    if (!r.events.some(e => e.type === "done" || e.type === "error")) setTimeout(poll, 250);
+  } catch (e) { setTimeout(poll, 1500); }
+}
+
+function pump() {
+  if (pumping) return;
+  const ev = queue.shift();
+  if (!ev) return;
+  pumping = true;
+  let wait = 0;
+  if (ev.type === "step") { allSteps.push(ev.step); addStep(ev.step); wait = STEP_MS; }
+  else if (ev.type === "checkpoint" && !closedIds.has(ev.id)) { showCheckpoint(ev); return; }   // the pump waits for the answer
+  // (a checkpoint already decided — seen when joining a run in progress — is skipped)
+  else if (ev.type === "checkpoint_closed") closeCheckpoint(ev);
+  else if (ev.type === "done") finish(ev.result);
+  else if (ev.type === "error") stopped(ev.message);
+  setTimeout(() => { pumping = false; pump(); }, wait);
+}
+
+/* ---------------------------------------------------------------- checkpoint
+   The run waits on the server until the person chooses. With red issues only
+   "switch method" and "send back" are offered: the case cannot be approved. */
+let openCheckpoint = null;
+
+function resumePump() { pumping = false; pump(); }
+
+function showCheckpoint(ev) {
+  openCheckpoint = ev.id;
+  const box = $("#checkpoint");
+  const blocked = ev.blockers.length > 0;
+  box.className = `card cp${blocked ? " blocked" : ""}`;
+  box.replaceChildren();
+  setNow(ev.title.split(" — ")[1] || ev.title, blocked ? "Батлах боломжгүй — шийдэх зүйл байна." : "Таны шийдвэрийг хүлээж байна.");
+  const facts = [ev.supplier, ev.amount != null ? money(ev.amount) : null,
+                 ev.condition ? `Нөхцөл ${ev.condition.replace(/\s*\(.*\)\s*$/, "")}` : "Нөхцөл тогтоогдоогүй",
+                 ev.confidence ? `итгэл ${CONF[ev.confidence]}` : null].filter(Boolean).join(" · ");
+  box.append(
+    h("span", { class: "cp-kicker" }, ev.title.split(" — ")[0]),
+    h("h2", {}, ev.title.split(" — ")[1] || ev.title),
+    h("p", { class: "cp-facts" }, facts));
+  if (blocked) {
+    box.append(h("div", { class: "cp-block" },
+      h("b", {}, `Батлуулах боломжгүй: ${ev.blockers.length} зүйл шийдэх`),
+      h("ul", {}, ev.blockers.map(b => h("li", {}, b)))));
+  }
+  if (ev.recommend_switch) box.append(h("p", { class: "cp-rec" }, `Зөвлөмж: ${ev.options.find(o => o.choice === "3")?.label || "өөр арга руу шилжүүлэх"}.`));
+
+  let text = null;
+  if (ev.kind === "approval") {
+    // one signer of the e-approval route: what was decided so far, the sheet, approve / return
+    if (ev.trail && ev.trail.length) box.append(trailList(ev.trail));
+    if (ev.sheet) box.append(h("p", { class: "cp-facts" },
+      h("a", { href: `/api/sc/file?path=${encodeURIComponent(ev.sheet)}`, style: "color:#2ee0a8" }, "Шийдвэрийн хуудсыг үзэх ↓")));
+    text = h("textarea", { "aria-label": "Тайлбар", placeholder: "Буцаах бол шалтгаанаа заавал бичнэ" });
+    box.append(h("label", { class: "cp-kicker" }, `${ev.action} — тайлбар (буцаахад заавал)`), text);
+  } else if (ev.judgement) {
+    // condition 2, letter not exclusive: the procurement specialist approves only with a written assessment
+    text = h("textarea", { "aria-label": "ХА мэргэжилтний үнэлгээ", placeholder: "Жишээ: Монголд Canon-ий албан ёсны борлуулагч 2…" });
+    box.append(h("p", { class: "cp-rec" }, ev.judgement), h("label", { class: "cp-kicker" }, "Үнэлгээ — зөвшөөрөхөд заавал"));
+    if (ev.suggestion) {
+      // a past specialist's assessment for a similar purchase: offered, never filled in silently
+      const use = h("button", { type: "button" }, "Эхлэл болгох");
+      use.onclick = () => { text.value = ev.suggestion.text; text.focus(); };
+      box.append(h("p", { class: "cp-sugg" }, `Өмнөх үнэлгээ (${ev.suggestion.from}): «${ev.suggestion.text}»`, use));
+    }
+    box.append(text);
+  } else if (ev.options.some(o => o.choice === "2")) {
+    text = h("textarea", { "aria-label": "Үндэслэл (ТАЙЛБАР)" });
+    text.value = ev.justification;
+    box.append(h("label", { class: "cp-kicker" }, "Үндэслэл — засах бол энд засаад «Засах»-ыг дарна"), text);
+  }
+  const acts = h("div", { class: "actions" });
+  const needsText = c => (ev.kind === "approval" && c === "4") || (ev.judgement && c === "1");
+  for (const o of ev.options) {
+    const b = h("button", { class: `btn ${o.choice === ev.default ? "primary" : "secondary"}`, type: "button" }, o.label);
+    b.onclick = () => {
+      if (needsText(o.choice) && !(text && text.value.trim())) {
+        err.textContent = ev.kind === "approval" ? "Буцаах шалтгаанаа бичнэ үү." : "Үнэлгээгээ бичнэ үү.";
+        text && text.focus();
+        return;
+      }
+      err.textContent = "";
+      answer(ev.id, o.choice, text ? text.value : null, acts);
+    };
+    acts.append(b);
+  }
+  const err = h("span", { class: "msg", role: "status" });
+  acts.append(err);
+  box.append(acts);
+  box.hidden = false;
+  if (ev.review) renderCards(ev.review.cards || [], ev.review.notes || [], ev.review.evidence || []);   // read the issues before choosing
+  box.scrollIntoView({ behavior: "smooth", block: "start" });
+  acts.querySelector(".primary")?.focus({ preventScroll: true });
+}
+
+async function answer(id, choice, justification, acts) {
+  acts.querySelectorAll("button").forEach(b => (b.disabled = true));
+  try {
+    await api("POST", `/api/sc/runs/${runId}/answer`, { checkpoint: id, choice, justification });
+    closeCheckpoint({ id });
+    resumePump();
+  } catch (e) {
+    const err = acts.querySelector(".msg");
+    if (err) err.textContent = e.message; else say(e.message);
+    acts.querySelectorAll("button").forEach(b => (b.disabled = false));
+  }
+}
+
+/* the e-approval trail: who decided what, and when */
+function trailList(trail) {
+  return h("ul", { class: "trail" }, trail.map(s => h("li", {},
+    h("span", { class: "ico", html: ico(/Буцаасан/.test(s.decision) ? "flag" : "ok") }),
+    h("span", {}, `${s.role}${s.name ? " (" + s.name + ")" : ""} — ${s.decision}${s.comment ? ": " + s.comment : ""}`),
+    h("span", { class: "at" }, s.at || ""))));
+}
+
+function closeCheckpoint(ev) {
+  if (openCheckpoint !== ev.id) return;
+  openCheckpoint = null;
+  $("#checkpoint").hidden = true;
+  $("#r-detail").hidden = true;
+  if (ev.timeout) { say("Хариу ирээгүй тул худалдан авалтыг буцаалаа."); resumePump(); }
+}
+
+function stopped(message) {
+  running = false;
+  renderFiles();
+  $("#reset").hidden = false;
+  $("#run").hidden = true;
+  setNow("Шалгалт зогслоо", message);
+}
+
+function finish(result) {
+  running = false;
+  PHASES.forEach((p, i) => {
+    for (const t of p.tools) if (!rows[t].steps.length) { rows[t].el.classList.add("skip"); rows[t].el.querySelector(".ico").innerHTML = ""; }
+    if (p.tools.some(t => rows[t].steps.length)) setPhase(i, "done");
+  });
+  renderFiles();
+  $("#reset").hidden = false;
+
+  const s = result.summary;
+  const sheet = result.outputs && result.outputs.sheet;
+  const quote = allSteps.find(x => x.tool === "read_quote" && x.data && x.data.supplier);
+  const cond = allSteps.findLast(x => x.tool === "classify_condition");
+
+  $("#r-who").textContent = quote ? quote.data.supplier : "Нийлүүлэгч тодорхойгүй";
+  $("#r-amount").textContent = money(s.amount || (quote && quote.data.total));
+  const facts = $("#r-facts");
+  const cd = cond && cond.data.condition_no ? cond.data : null;
+  const conf = s.confidence ? CONF[s.confidence] : "";
+  facts.replaceChildren(
+    h("div", { class: "fact" },
+      h("b", {}, cd ? cd.condition_name.replace(/\s*\(.*\)\s*$/, "") : "Тогтоогдоогүй"),
+      h("span", {}, cd ? `Тусгай нөхцөл ${cd.condition_no}` : "Тусгай нөхцөл")),
+    h("div", { class: "fact" },
+      h("b", {}, conf ? conf[0].toUpperCase() + conf.slice(1) : "—"), h("span", {}, "Итгэл")));
+  const sh = $("#r-sheet");
+  sh.hidden = !sheet;
+  if (sheet) sh.href = `/api/sc/file?path=${encodeURIComponent(sheet)}`;
+  const blocked = (s.blockers || []).length > 0;
+  sh.textContent = blocked ? "Төсөл хуудас татах (батлагдаагүй)" : "Шийдвэрийн хуудас татах";
+  sh.className = `btn ${blocked ? "secondary" : "primary"} small`;
+  $("#r-log").href = `/api/sc/file?path=${encodeURIComponent("out/agent_run.json")}`;
+
+  // issue cards built by the agent (issues.py): each with the exact text and place in the files
+  const review = result.review || { cards: [], fix: 0, check: 0, notes: [], verdict: "" };
+  const cards = review.cards || [];
+  const headline = s.approved ? "Батлагдсан, архивт орсон"
+    : /^Шилжүүлсэн/.test(s.outcome || "") ? s.outcome.replace(/^Шилжүүлсэн:\s*/, "").replace(/\s*\(.*\)$/, "") + " руу шилжүүлсэн"
+    : review.fix ? `${review.fix} зүйл шийдэх` : "Буцаасан";
+  setNow(headline, s.approved
+    ? `${(result.approvals || []).length} гарын үсэг цахимаар бүртгэгдсэн.` + (s.judgement ? ` ХА мэргэжилтний үнэлгээ: ${s.judgement}` : "")
+    : `${s.outcome}. ${review.verdict}`);
+  const tr = $("#r-trail");
+  tr.replaceChildren(...((result.approvals || []).length ? trailList(result.approvals).children : []));
+  tr.hidden = !(result.approvals || []).length;
+  $("#r-count").textContent = cards.length;
+  const ul = $("#r-issues");
+  ul.replaceChildren();
+  if (!cards.length) ul.append(h("p", { class: "none" }, "Анхаарах зүйл алга."));
+  for (const c of cards) {
+    const b = h("button", { class: "item", type: "button" },
+      h("span", { class: "ico", html: ico(c.level === "fix" ? "flag" : "ask") }), h("span", {}, c.title),
+      h("span", { class: "clause" }, c.rule ? c.rule.clause : ""));
+    b.onclick = () => {
+      const el = document.getElementById(`card-${c.id}`);
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+      const more = el.querySelector(".more-btn"); if (more) more.click();
+    };
+    ul.append(h("li", {}, b));
+  }
+  renderCards(cards, review.notes || [], review.evidence || []);
+  $("#result").hidden = false;
+}
+
+/* one issue card: what is wrong, where it is written, what it should be, what to do */
+function marked(text, mark) {
+  const span = h("span");
+  const i = mark ? text.toLowerCase().indexOf(mark.toLowerCase()) : -1;
+  if (i < 0) { span.append(text); return span; }
+  span.append(text.slice(0, i), h("mark", {}, text.slice(i, i + mark.length)), text.slice(i + mark.length));
+  return span;
+}
+
+function fileLink(e) {
+  if (!e.path) return null;
+  const isPdf = /\.pdf$/i.test(e.path);
+  const url = `/api/sc/file?path=${encodeURIComponent(e.path)}${isPdf ? "&view=1" : ""}${isPdf && e.page ? `#page=${e.page}` : ""}`;
+  return h("a", { href: url, target: "_blank", rel: "noopener" }, isPdf ? (e.page ? `${e.page}-р хуудсыг нээх ↗` : "Нээх ↗") : "Татах ↓");
+}
+
+/* every uploaded evidence file: what the agent found in it and whether it proved the condition */
+function renderEvidence(list) {
+  const box = $("#r-evidence");
+  box.replaceChildren();
+  box.hidden = !list || !list.length;
+  if (box.hidden) return;
+  box.append(h("h2", {}, "Шалгасан нотлох баримт", h("span", { class: "count" }, list.length)));
+  for (const s of list) {
+    box.append(h("div", { class: "evrow" },
+      h("span", { class: "ico", html: ico(s.level) }),
+      h("div", {},
+        h("b", {}, s.file), h("span", { class: "k" }, s.kind),
+        s.used ? h("span", { class: "used" }, "АШИГЛАСАН") : null,
+        h("p", {}, s.text + (s.detail ? ` (${s.detail})` : "")))));
+  }
+}
+
+function renderCards(cards, notes, evidence) {
+  const box = $("#r-cards");
+  box.replaceChildren();
+  $("#r-detail").hidden = false;
+  renderEvidence(evidence);
+  if (!cards.length) box.append(h("div", { class: "card allgood" }, "Шалгах зүйл үлдсэнгүй. Хуудсыг татаж гарын үсэгт оруулна уу."));
+  for (const c of cards) {
+    const fix = c.level === "fix";
+    const card = h("article", { class: `icard lvl-${c.level}`, id: `card-${c.id}` },
+      h("div", { class: "ihead" },
+        h("span", { class: "tag" }, fix ? "ШИЙДЭХ" : "ШАЛГАХ"),
+        c.rule ? h("span", { class: "cl" }, `Журам ${c.rule.clause}`) : null),
+      h("h3", { class: "ititle" }, c.title),
+      c.answer && c.answer !== c.title ? h("p", { class: "ianswer" }, c.answer) : null);
+
+    const detail = h("div", {});
+    if (c.evidence.length) {
+      detail.append(h("div", { class: "isec" }, h("h4", {}, "Баримтад ингэж бичсэн"),
+        c.evidence.map(e => h("div", { class: "src" },
+          h("div", { class: "src-head" },
+            h("span", { class: "role" }, e.role), h("b", {}, e.file), e.where ? h("span", {}, "· " + e.where) : null,
+            fileLink(e)),
+          e.text ? h("q", {}, marked(e.text, e.mark)) : null))));
+    }
+    if (c.compare.length) {
+      const [need, have] = c.columns || ["Шаардлага", "Баримтад"];
+      const grid = h("div", { class: "cmp" }, h("div", { class: "h" }, ""), h("div", { class: "h" }, need), h("div", { class: "h" }, have));
+      for (const r of c.compare) grid.append(h("div", { class: "lbl" }, r.label), h("div", {}, r.need), h("div", { class: "have" }, r.have));
+      detail.append(h("div", { class: "isec" }, h("h4", {}, "Харьцуулбал"), grid));
+    }
+    if (c.actions.length) {
+      detail.append(h("div", { class: "isec" }, h("h4", {}, "Хийх зүйл"),
+        h("ol", { class: "todo" }, c.actions.map(a => h("li", {}, a)))));
+    }
+    if (c.rule && c.rule.text) {
+      detail.append(h("details", { class: "rule" }, h("summary", {}, `Журам ${c.rule.clause}-д юу гэж заасан`), h("p", {}, c.rule.text)));
+    }
+    card.append(detail);
+    if (!fix) {                       // yellow: the answer is shown, the proof one click away
+      detail.hidden = true;
+      const more = h("button", { class: "more-btn", type: "button", "aria-expanded": "false" }, "Ишлэл, хийх зүйлийг харах");
+      more.onclick = () => {
+        detail.hidden = !detail.hidden;
+        more.setAttribute("aria-expanded", String(!detail.hidden));
+        more.textContent = detail.hidden ? "Ишлэл, хийх зүйлийг харах" : "Хураах";
+      };
+      card.append(more);
+    }
+    box.append(card);
+  }
+  const n = $("#r-notes");
+  n.hidden = !notes.length;
+  n.textContent = notes.map(x => "ⓘ " + x).join("  ");
+}
+
+function reset() {
+  caseId = null; files = []; running = false;
+  $("#result").hidden = true;
+  $("#r-detail").hidden = true;
+  $("#checkpoint").hidden = true;
+  openCheckpoint = null;
+  $("#pipeline").hidden = true;
+  $("#progress").hidden = true;
+  $("#reset").hidden = true;
+  $("#run").hidden = false;
+  say("");
+  renderFiles();
+}
+
+/* ---------------------------------------------------------------- archive (deck proposal 5) */
+function showView(name) {
+  const arch = name === "archive";
+  $("#archive-view").hidden = !arch;
+  $("#case-view").hidden = arch;
+  $("#nav-archive").toggleAttribute("aria-current", arch);
+  $("#nav-case").toggleAttribute("aria-current", !arch);
+  if (arch) { $("#nav-archive").setAttribute("aria-current", "page"); loadArchive(); }
+  else $("#nav-case").setAttribute("aria-current", "page");
+}
+let archTimer = null;
+const STATUS = { approved: ["Батлагдсан", "ok"], returned: ["Буцаасан", "bad"], switched: ["Шилжүүлсэн", "warn"],
+                 blocked: ["Хүлээгдэж буй", "bad"], stopped: ["Зогссон", "dim"] };
+async function loadArchive() {
+  const p = new URLSearchParams({ q: $("#a-q").value.trim(), status: $("#a-status").value });
+  let items = [];
+  try { items = (await api("GET", `/api/sc/history?${p}`)).items; }
+  catch (e) { $("#a-count").textContent = e.message; return; }
+  const num = v => Number(String(v).replace(/[^\d.]/g, "")) || null;
+  const from = $("#a-from").value, to = $("#a-to").value, min = num($("#a-min").value), max = num($("#a-max").value);
+  items = items.filter(it => (!from || (it.date || "") >= from) && (!to || (it.date || "") <= to)
+                           && (min == null || (it.amount || 0) >= min) && (max == null || (it.amount || 0) <= max));
+  const n = s => items.filter(i => i.status === s).length;
+  $("#a-count").textContent = items.length
+    ? `${items.length} худалдан авалт · ${n("approved")} батлагдсан · ${n("returned")} буцаасан · ${n("switched")} шилжүүлсэн · ${n("blocked")} хүлээгдэж буй`
+    : "Тохирох худалдан авалт олдсонгүй.";
+  $("#a-list").replaceChildren(...items.map(archiveRow));
+}
+function archiveRow(it) {
+  const [stLabel, stCls] = STATUS[it.status] || [it.status, "dim"];
+  const reason = it.returned_by && it.returned_by.comment ? `${it.returned_by.role || ""}: ${it.returned_by.comment}` : "";
+  const detail = h("div", { class: "adetail", hidden: "" },
+    h("div", {},
+      h("span", { class: `badge ${stCls}` }, it.outcome || stLabel), " ",
+      it.archive_number ? h("span", { class: `badge ${it.changed.length ? "bad" : "ok"}` },
+        it.changed.length ? `Өөрчлөгдсөн: ${it.changed.join(", ")}` : "Архивын файл өөрчлөгдөөгүй (SHA-256)") : null,
+      " ", h("span", { class: "dim" }, [it.condition, it.manufacturer && `үйлдвэрлэгч ${it.manufacturer}`,
+        (it.attempts || []).length > 1 && `${it.attempts.length} удаа шалгуулсан`].filter(Boolean).join(" · "))),
+    it.purpose ? h("div", { class: "dim" }, it.purpose) : null,
+    reason ? h("div", {}, h("b", {}, "Шалтгаан: "), reason) : null,
+    (it.blockers || []).length ? h("div", {}, h("b", {}, "Шийдэх байсан: "), it.blockers.join("; ")) : null,
+    (it.items || []).length ? h("table", {},
+      h("thead", {}, h("tr", {}, h("th", {}, "Бараа"), h("th", {}, "Тоо"), h("th", {}, "Нэгж үнэ (НӨАТ-тэй)"), h("th", {}, "Нийт"))),
+      h("tbody", {}, it.items.map(l => h("tr", {}, h("td", {}, l.name), h("td", { class: "n" }, `${l.qty} ${l.unit || ""}`),
+        h("td", { class: "n" }, money(l.unit_price)), h("td", { class: "n" }, money(l.total))))))
+      : null,
+    it.discount_pct ? h("div", { class: "dim" }, `Хөнгөлөлт ${it.discount_pct}%`) : null,
+    it.judgement ? h("div", {}, h("b", {}, "ХА мэргэжилтний үнэлгээ: "), it.judgement) : null,
+    (it.approvals || []).length ? trailList(it.approvals) : null,
+    (it.files || []).length ? h("div", { class: "files" }, it.files.map(f => h("a", {
+      href: `/api/sc/file?path=${encodeURIComponent(f.path)}${/\.pdf$/i.test(f.path) ? "&view=1" : ""}`,
+      target: "_blank", rel: "noopener" }, f.name))) : null);
+  const head = h("button", { type: "button", "aria-expanded": "false" },
+    h("span", {}, h("span", { class: "no" }, it.archive_number || "—"), h("span", { class: `badge ${stCls} st` }, stLabel)),
+    h("span", { class: "dim" }, it.date),
+    h("span", {}, it.supplier || "нийлүүлэгч ?"), h("span", { class: "dim" }, `${it.unit || ""} · ${it.method || ""}`),
+    h("span", { class: "amt" }, it.amount != null ? money(it.amount) : ""));
+  head.onclick = () => { detail.hidden = !detail.hidden; head.setAttribute("aria-expanded", String(!detail.hidden)); };
+  return h("div", { class: "arow" }, head, detail);
+}
+$("#nav-archive").addEventListener("click", () => showView("archive"));
+$("#nav-case").addEventListener("click", () => showView("case"));
+$("#a-status").addEventListener("change", loadArchive);
+$("#arch-form").addEventListener("input", () => { clearTimeout(archTimer); archTimer = setTimeout(loadArchive, 200); });
+$("#arch-form").addEventListener("submit", e => { e.preventDefault(); loadArchive(); });
+
+$("#run").addEventListener("click", startRun);
+$("#reset").addEventListener("click", reset);
+loadForm();
+renderFiles();
+/* opened straight from disk (file://) or as a file preview (data:): the /api calls need the agent's server */
+if (!/^https?:$/.test(location.protocol)) {
+  setNow("Хуудсыг серверээр нээнэ үү",
+         "Энэ файлыг шууд нээсэн байна. agent хавтсанд «py server.py» ажиллуулаад http://127.0.0.1:8765 хаягаар нээнэ үү.");
+  $("#files").classList.add("locked");
+  $("#reqform").classList.add("locked");
+  $("#run").disabled = true;
+  running = true;            // pick() and addFiles() do nothing while "running"
+  renderFiles = () => {};   // keep the message; nothing here can reach the agent
+  throw new Error("COSMOS: page opened without the server, open http://127.0.0.1:8765 instead");
+}
+api("GET", "/api/sc/config").then(c => {
+  $("#units").replaceChildren(...(c.units || []).map(u => h("option", { value: u })));
+}).catch(() => {});
+api("GET", "/api/sc/health").then(r => {
+  if (r.demo_date) { const d = $("#demo-date"); d.textContent = `Demo огноо: ${r.today}`; d.hidden = false; }
+}).catch(() => setNow("Агенттай холбогдсонгүй", "agent хавтсанд py server.py ажиллуулаад хуудсыг дахин ачаална уу."));
+api("GET", "/api/sc/runs/current").then(r => {     // нэгдсэн платформ: ээлж нь ирсэн ХА мэргэжилтэн, батлагч явж буй ажиллагаанд нэгдэнэ
+  if (!r.id || !r.pending || !r.yours || running) return;
+  setNow(`Таны ээлж: ${r.pending.title}`, "Явж буй ажиллагаанд нэгдэж байна…");
+  $("#run").hidden = true; buildPipeline(); $("#pipeline").hidden = false; $("#progress").hidden = false;
+  running = true; ended = false; queue = []; nextEvent = 0; allSteps = []; runId = r.id; poll();
+}).catch(() => {});
+</script>
+</body>
+</html>

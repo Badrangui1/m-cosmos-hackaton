@@ -1,0 +1,12 @@
+{
+  "case": "08_atm_spare_parts_original_supplier",
+  "summary": "ATM-ийн сэлбэг, засвар. Нөхцөл 3 (анхны нийлүүлэгч). Нотолгоо нь 2023 оны анхны нийлүүлэлтийн гэрээний хуулбар.",
+  "today": "2026-12-14",
+  "condition_no": 3,
+  "confidence": "medium",
+  "method_by_amount": "Харьцуулалт",
+  "notes": [
+    "Сэлбэг/засвар + анхны гэрээ → нөхцөл 3",
+    "read_evidence гэрээний хуулбарыг 'original_contract' гэж таних ёстой (Монгол текст)"
+  ]
+}

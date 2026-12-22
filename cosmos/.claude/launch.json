@@ -1,0 +1,23 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "cosmos-agent-ui",
+      "runtimeExecutable": "py",
+      "runtimeArgs": ["agent/server.py"],
+      "port": 8765
+    },
+    {
+      "name": "cosmos-agent-ui-8766",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "$env:PORT='8766'; py agent/server.py"],
+      "port": 8766
+    },
+    {
+      "name": "cosmos-agent-ui-demo",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": ["-NoProfile", "-Command", "$env:PORT='8767'; $env:COSMOS_TODAY='2026-12-01'; $env:COSMOS_AI='0'; py -X utf8 agent/server.py"],
+      "port": 8767
+    }
+  ]
+}

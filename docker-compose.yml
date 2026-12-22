@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: shha
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD тохируулна уу}
+      POSTGRES_DB: shha
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shha"]
+      interval: 5s
+      retries: 10
+  web:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://shha:${DB_PASSWORD}@db:5432/shha
+      AUTH_MODE: ${AUTH_MODE:-ldap}
+      LDAP_URL: ${LDAP_URL:-}
+      LDAP_DOMAIN: ${LDAP_DOMAIN:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-true}
+      SMTP_HOST: ${SMTP_HOST:-}
+      MAIL_FROM: ${MAIL_FROM:-procurement@example.local}
+      APP_URL: ${APP_URL:-http://localhost:8000}
+      TENDER_MODEL: ${TENDER_MODEL:-claude-opus-4-6}
+      CLAUDE_KEY_FILE: /srv/data/claude.env     # Claude API-ийн ганц түлхүүр (Админ самбар → Тохиргоо энд бичнэ)
+      COSMOS_AI: ${COSMOS_AI:-1}
+      COSMOS_TODAY: ${COSMOS_TODAY:-}
+    volumes:
+      - platformdata:/srv/data
+      - cosmosout:/srv/cosmos/agent/out
+    ports:
+      - "127.0.0.1:8000:8000"   # гадагш нь HTTPS reverse proxy-гоор гаргана
+volumes:
+  pgdata:
+  platformdata:
+  cosmosout:

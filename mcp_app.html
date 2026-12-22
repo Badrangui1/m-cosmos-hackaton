@@ -1,0 +1,1313 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>COSMOS · Худалдан авалтын AI агент</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg0: #0a0b0d; --bg1: #0e1526; --bg2: #151d33; --bg3: #1f2430;
+  --glass: 255 255 255;
+  --card-bg: rgba(15,22,40,.72);
+  --card-sh: inset 0 1px 0 0 rgba(255,255,255,.06), 0 24px 60px -32px rgba(0,0,0,.7);
+  --rule: rgba(255,255,255,.1); --rule-hot: rgba(255,255,255,.18);
+  --surface: rgba(255,255,255,.04); --surface-2: rgba(255,255,255,.07); --surface-3: rgba(255,255,255,.11);
+  --paper: #dcd9d2; --paper-strong: #f2f4f5; --paper-dim: #a3aab1; --paper-faint: #707a88;
+  --ac: #2ee0a8; --ac-s: #5ceabf; --ac-soft: rgba(60,193,152,.13); --ac-line: rgba(60,193,152,.38);
+  --signal: #ff9b90; --signal-s: #ff8466; --signal-soft: rgba(255,107,74,.14); --signal-line: rgba(255,107,74,.42);
+  --sage: #2ee0a8; --sage-soft: rgba(79,209,139,.16);
+  --amber: #ffd27a; --amber-soft: rgba(245,165,36,.15);
+  --stone-soft: rgba(140,147,163,.16);
+  --radius: 16px; --radius-sm: 12px; --radius-xs: 8px;
+  --ease-out: cubic-bezier(.16,1,.3,1);
+  --header-bg: rgba(11,17,32,.92);
+  font-family: Manrope, system-ui, sans-serif; font-size: 14px; color: var(--paper-strong);
+}
+html, body {
+  background: linear-gradient(165deg, #000f0a 0%, #060d1a 40%, #0a1628 100%);
+  min-height: 100vh; line-height: 1.6; -webkit-font-smoothing: antialiased;
+}
+[x-cloak] { display: none !important; }
+.wrap { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  border-bottom: 1px solid var(--rule);
+  background: var(--header-bg);
+  backdrop-filter: blur(24px); -webkit-backdrop-filter: blur(24px);
+}
+.site-header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px; max-width: 1100px; margin: 0 auto; padding: 0 20px;
+}
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.logo-mark {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: var(--ac); display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 12px; color: #031a12; letter-spacing: -.5px;
+  box-shadow: 0 0 0 1px var(--ac-line), 0 4px 14px var(--ac-soft);
+}
+.logo-name { font-size: 13px; font-weight: 700; color: var(--paper-strong); }
+.logo-sub { font-size: 10.5px; color: var(--paper-faint); }
+
+/* Tabs */
+.tabs { display: flex; gap: 2px; }
+.tab-btn {
+  padding: 6px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+  color: var(--paper-faint); background: none; border: 1px solid transparent;
+  cursor: pointer; transition: all .15s; white-space: nowrap;
+}
+.tab-btn:hover { color: var(--paper-dim); background: var(--surface); }
+.tab-btn.active { color: var(--ac); background: var(--ac-soft); border-color: var(--ac-line); }
+
+/* Cards */
+.card {
+  background: var(--card-bg); border: 1px solid var(--rule);
+  box-shadow: var(--card-sh); border-radius: var(--radius);
+  backdrop-filter: blur(10px); margin-bottom: 16px;
+}
+.card-pad { padding: 20px 24px; }
+.card-head {
+  padding: 16px 24px; border-bottom: 1px solid var(--rule);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.card-title { font-size: 15px; font-weight: 600; color: var(--paper-strong); }
+
+/* KPI grid */
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.kpi {
+  padding: 16px; border-radius: var(--radius-sm);
+  background: var(--surface); border: 1px solid var(--rule);
+}
+.kpi-val {
+  font-size: 28px; font-weight: 700; letter-spacing: -1px; line-height: 1; color: var(--paper-strong);
+}
+.kpi-val.teal { color: var(--ac); }
+.kpi-val.amber { color: var(--amber); }
+.kpi-val.red { color: var(--signal); }
+.kpi-label { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--paper-faint); margin-top: 6px; }
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+.tbl th {
+  text-align: left; padding: 8px 12px; font-size: 10px; font-weight: 600;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--paper-faint);
+  border-bottom: 1px solid var(--rule); white-space: nowrap;
+}
+.tbl td {
+  padding: 8px 12px; border-bottom: 1px solid rgba(255,255,255,.04);
+  color: var(--paper-dim); vertical-align: top;
+}
+.tbl tr:hover td { background: var(--surface); }
+.tbl-wrap { overflow-x: auto; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  height: 40px; padding: 0 18px; border-radius: var(--radius-sm);
+  font-size: 13.5px; font-weight: 600; cursor: pointer;
+  border: 1px solid rgba(var(--glass)/.12); background: rgba(var(--glass)/.05);
+  color: var(--paper-dim); font-family: inherit; transition: all .14s; white-space: nowrap;
+}
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn:not(:disabled):hover { background: rgba(var(--glass)/.09); border-color: rgba(var(--glass)/.2); color: var(--paper-strong); }
+.btn-primary {
+  background: var(--ac); color: #031a12; border-color: var(--ac);
+  box-shadow: 0 0 0 1px var(--ac-line), 0 4px 16px var(--ac-soft);
+}
+.btn-primary:not(:disabled):hover { background: var(--ac-s); border-color: var(--ac-s); }
+.btn-sm { height: 32px; padding: 0 12px; font-size: 12px; }
+.btn-lg { height: 48px; padding: 0 28px; font-size: 15px; border-radius: var(--radius); }
+
+/* Pills/badges */
+.pill {
+  font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px;
+  white-space: nowrap;
+}
+.pill-ok { background: var(--sage-soft); color: var(--sage); }
+.pill-warn { background: var(--amber-soft); color: var(--amber); }
+.pill-err { background: var(--signal-soft); color: var(--signal); }
+.pill-muted { background: var(--stone-soft); color: var(--paper-faint); }
+
+/* Progress */
+.prog-track { height: 3px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+.prog-fill { height: 100%; background: var(--ac); border-radius: 3px; transition: width .4s var(--ease-out); }
+
+/* Score bar */
+.score-bar { display: flex; align-items: center; gap: 8px; }
+.score-track { flex: 1; height: 6px; background: var(--surface-3); border-radius: 3px; overflow: hidden; }
+.score-fill { height: 100%; border-radius: 3px; transition: width .4s var(--ease-out); }
+.score-fill.green { background: var(--ac); }
+.score-fill.amber { background: var(--amber); }
+.score-fill.red { background: var(--signal); }
+.score-num { font-size: 13px; font-weight: 700; min-width: 32px; text-align: right; }
+
+/* Log */
+.log-box {
+  background: rgba(0,0,0,.4); border: 1px solid var(--rule); border-radius: var(--radius-sm);
+  padding: 12px; max-height: 260px; overflow-y: auto; font-family: 'Courier New', monospace;
+  font-size: 11px; line-height: 1.6; color: var(--paper-dim);
+}
+.log-box .ok { color: var(--ac); }
+.log-box .err { color: var(--signal); }
+.log-box .info { color: var(--amber); }
+
+/* Analysis cards */
+.analysis-card {
+  border: 1px solid var(--rule); border-radius: var(--radius-sm);
+  background: var(--surface); padding: 16px; margin-bottom: 10px;
+  transition: border-color .15s;
+}
+.analysis-card:hover { border-color: var(--rule-hot); }
+.analysis-card.selected { border-color: var(--ac-line); background: var(--ac-soft); }
+
+/* Decision sheet */
+.decision-sheet {
+  background: rgba(255,255,255,.03); border: 1px solid var(--rule);
+  border-radius: var(--radius-sm); padding: 20px; font-size: 13px; line-height: 1.8;
+}
+.decision-sheet h2 { font-size: 16px; color: var(--paper-strong); margin: 16px 0 8px; }
+.decision-sheet h3 { font-size: 14px; color: var(--ac); margin: 12px 0 6px; }
+.decision-sheet table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+.decision-sheet th, .decision-sheet td {
+  padding: 6px 10px; border: 1px solid var(--rule); font-size: 12px; text-align: left;
+}
+.decision-sheet th { background: var(--surface-2); color: var(--paper-faint); font-weight: 600; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; }
+
+/* Hero */
+.hero { text-align: center; padding: 60px 20px 40px; }
+.hero-title { font-size: 32px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; }
+.hero-title .teal { color: var(--ac); }
+.hero-sub { font-size: 15px; color: var(--paper-dim); margin-top: 10px; max-width: 500px; margin-left: auto; margin-right: auto; }
+
+/* Phase indicator */
+.phases { display: flex; gap: 4px; margin: 20px 0; flex-wrap: wrap; }
+.phase-pill {
+  padding: 4px 10px; border-radius: 999px; font-size: 11px; font-weight: 600;
+  background: var(--surface); color: var(--paper-faint); border: 1px solid transparent;
+  transition: all .2s;
+}
+.phase-pill.active { background: var(--ac-soft); color: var(--ac); border-color: var(--ac-line); }
+.phase-pill.done { background: var(--sage-soft); color: var(--sage); }
+.phase-pill.error { background: var(--signal-soft); color: var(--signal); }
+
+/* Utility */
+.flex { display: flex; } .flex-col { flex-direction: column; }
+.items-center { align-items: center; } .justify-between { justify-content: space-between; }
+.gap-2 { gap: 8px; } .gap-3 { gap: 12px; } .gap-4 { gap: 16px; }
+.mt-2 { margin-top: 8px; } .mt-3 { margin-top: 12px; } .mt-4 { margin-top: 16px; }
+.mb-2 { margin-bottom: 8px; } .mb-3 { margin-bottom: 12px; }
+.text-sm { font-size: 12px; } .text-xs { font-size: 11px; }
+.text-dim { color: var(--paper-dim); } .text-faint { color: var(--paper-faint); }
+.text-teal { color: var(--ac); } .text-amber { color: var(--amber); } .text-red { color: var(--signal); }
+.font-bold { font-weight: 700; } .font-mono { font-family: 'Courier New', monospace; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 640px) { .grid-2 { grid-template-columns: 1fr; } .tabs { overflow-x: auto; } }
+.page { padding: 24px 0 100px; }
+.spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid var(--surface-3); border-top-color: var(--ac); border-radius: 50%; animation: spin .6s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.fade-in { animation: fadeIn .3s var(--ease-out); }
+</style>
+</head>
+<body x-data="app()" x-cloak>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="logo" href="#">
+      <div class="logo-mark">C9</div>
+      <div>
+        <div class="logo-name">COSMOS</div>
+        <div class="logo-sub">Худалдан авалтын AI агент</div>
+      </div>
+    </a>
+    <div class="tabs">
+      <button class="tab-btn" :class="tab==='home' && 'active'" @click="tab='home'">Нүүр</button>
+      <button class="tab-btn" :class="tab==='data' && 'active'" @click="tab='data'" :disabled="!loaded">Өгөгдөл</button>
+      <button class="tab-btn" :class="tab==='analysis' && 'active'" @click="tab='analysis'" :disabled="!analyzed">Шинжилгээ</button>
+      <button class="tab-btn" :class="tab==='decisions' && 'active'" @click="tab='decisions'" :disabled="!analyzed">Шийдвэр</button>
+      <button class="tab-btn" :class="tab==='governance' && 'active'" @click="tab='governance'" :disabled="!analyzed">Governance</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap page">
+
+  <!-- ═══ HOME TAB ═══ -->
+  <div x-show="tab==='home'" class="fade-in">
+
+    <!-- Hero (before start) -->
+    <template x-if="!running && !loaded">
+      <div class="hero">
+        <h1 class="hero-title">Худалдан авалтын <span class="teal">AI агент</span></h1>
+        <p class="hero-sub">MCP серверүүдтэй холбогдож, үнийн саналыг харьцуулж, шийдвэрийн хуудас автоматаар бөглөнө.</p>
+        <div class="mt-4" style="max-width:420px;margin:16px auto;">
+          <label class="text-xs text-faint" style="display:block;text-align:left;margin-bottom:4px;">Agent Key (MH26_AGENT_KEY)</label>
+          <input type="password" x-model="agentKey" placeholder="eyJ... түлхүүрээ оруулна уу"
+            style="width:100%;height:40px;padding:0 14px;border-radius:var(--radius-sm);border:1px solid var(--rule);background:var(--surface);color:var(--paper-strong);font-family:inherit;font-size:13px;outline:none;"
+            @focus="$el.style.borderColor='var(--ac-line)'" @blur="$el.style.borderColor='var(--rule)'" />
+          <div class="text-xs text-faint mt-2">Агент холбох хуудаснаас үүсгэсэн түлхүүр. MCP + Timeline хоёуланд ажиллана.</div>
+        </div>
+        <div class="mt-3">
+          <button class="btn btn-primary btn-lg" @click="startAll()" :disabled="!agentKey">
+            <span>Эхлүүлэх</span>
+          </button>
+        </div>
+        <div class="mt-3 text-xs text-faint">M Hackathon 2026 · Challenge 9 · Баг: COSMOS</div>
+      </div>
+    </template>
+
+    <!-- Running / loaded state -->
+    <template x-if="running || loaded">
+      <div>
+        <!-- Phase indicators -->
+        <div class="phases">
+          <template x-for="(p, i) in phases" :key="i">
+            <div class="phase-pill" :class="p.status">
+              <span x-text="(i+1) + '. ' + p.name"></span>
+              <span x-show="p.status==='active'" class="spinner" style="margin-left:4px;width:12px;height:12px;border-width:1.5px;vertical-align:middle;"></span>
+            </div>
+          </template>
+        </div>
+
+        <!-- Progress -->
+        <div class="card" x-show="running">
+          <div class="card-pad">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-sm font-bold" x-text="currentPhaseLabel"></span>
+              <span class="text-xs text-faint" x-text="Math.round(progress)+'%'"></span>
+            </div>
+            <div class="prog-track"><div class="prog-fill" :style="'width:'+progress+'%'"></div></div>
+          </div>
+        </div>
+
+        <!-- KPIs -->
+        <div class="kpi-grid mt-3" x-show="loaded">
+          <div class="kpi"><div class="kpi-val teal" x-text="data.purchase_requests?.length||0"></div><div class="kpi-label">Хүсэлт</div></div>
+          <div class="kpi"><div class="kpi-val" x-text="data.vendors?.length||0"></div><div class="kpi-label">Нийлүүлэгч</div></div>
+          <div class="kpi"><div class="kpi-val" x-text="data.quotes?.length||0"></div><div class="kpi-label">Үнийн санал</div></div>
+          <div class="kpi"><div class="kpi-val" x-text="data.fx_rates?.length||0"></div><div class="kpi-label">Валютын ханш</div></div>
+          <div class="kpi"><div class="kpi-val amber" x-text="Object.keys(data.quote_docs||{}).length"></div><div class="kpi-label">Баримт уншсан</div></div>
+          <div class="kpi"><div class="kpi-val teal" x-text="results.length"></div><div class="kpi-label">Шинжлэгдсэн</div></div>
+          <div class="kpi"><div class="kpi-val teal" x-text="results.filter(r=>r.analysis.decision==='approve').length"></div><div class="kpi-label">Батлах</div></div>
+          <div class="kpi"><div class="kpi-val amber" x-text="results.filter(r=>r.analysis.decision==='pending').length"></div><div class="kpi-label">Хүлээгдэж буй</div></div>
+        </div>
+
+        <!-- Summary cards -->
+        <div class="mt-3" x-show="analyzed">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Шинжилгээний хураангуй</span></div>
+            <div class="card-pad">
+              <template x-for="r in results" :key="r.request_id">
+                <div class="analysis-card flex items-center justify-between gap-3" @click="tab='analysis'; selectedPR=r.request_id">
+                  <div style="min-width:0;flex:1;">
+                    <div class="font-bold truncate" x-text="r.request_id + ': ' + (r.analysis.request_summary||'').slice(0,60)"></div>
+                    <div class="text-xs text-dim mt-2 flex gap-2" style="flex-wrap:wrap;">
+                      <span x-text="r.analysis.procurement_method"></span>
+                      <span>·</span>
+                      <span x-text="(r.analysis.total_amount||0).toLocaleString()+'₮'"></span>
+                      <span>·</span>
+                      <span class="text-teal" x-text="r.analysis.recommended_vendor"></span>
+                    </div>
+                  </div>
+                  <div class="pill" :class="r.analysis.decision==='approve'?'pill-ok':r.analysis.decision==='pending'?'pill-warn':'pill-err'"
+                    x-text="r.analysis.decision==='approve'?'БАТЛАХ':r.analysis.decision==='pending'?'ХҮЛЭЭГДЭЖ БУЙ':'ТАТГАЛЗАХ'"></div>
+                </div>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Log -->
+        <div class="card mt-3">
+          <div class="card-head">
+            <span class="card-title">MCP лог</span>
+            <span class="text-xs text-faint" x-text="logs.length+' мөр'"></span>
+          </div>
+          <div class="card-pad">
+            <div class="log-box" x-ref="logBox">
+              <template x-for="(l, i) in logs" :key="i">
+                <div :class="l.type" x-text="l.msg"></div>
+              </template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- ═══ DATA TAB ═══ -->
+  <div x-show="tab==='data'" class="fade-in">
+    <h2 class="font-bold mb-3" style="font-size:18px;">MCP өгөгдөл</h2>
+
+    <!-- Data sub-tabs -->
+    <div class="flex gap-2 mb-3" style="flex-wrap:wrap;">
+      <button class="btn btn-sm" :class="dataSub==='requests' && 'btn-primary'" @click="dataSub='requests'">Хүсэлтүүд (<span x-text="data.purchase_requests?.length||0"></span>)</button>
+      <button class="btn btn-sm" :class="dataSub==='vendors' && 'btn-primary'" @click="dataSub='vendors'">Нийлүүлэгчид (<span x-text="data.vendors?.length||0"></span>)</button>
+      <button class="btn btn-sm" :class="dataSub==='quotes' && 'btn-primary'" @click="dataSub='quotes'">Саналууд (<span x-text="data.quotes?.length||0"></span>)</button>
+      <button class="btn btn-sm" :class="dataSub==='fx' && 'btn-primary'" @click="dataSub='fx'">Ханш (<span x-text="data.fx_rates?.length||0"></span>)</button>
+      <button class="btn btn-sm" :class="dataSub==='authority' && 'btn-primary'" @click="dataSub='authority'">Матриц (<span x-text="data.authority_matrix?.length||0"></span>)</button>
+      <button class="btn btn-sm" :class="dataSub==='past' && 'btn-primary'" @click="dataSub='past'">Шийдвэрүүд (<span x-text="data.past_decisions?.length||0"></span>)</button>
+      <button class="btn btn-sm" :class="dataSub==='docs' && 'btn-primary'" @click="dataSub='docs'">Баримтууд</button>
+      <button class="btn btn-sm" :class="dataSub==='knowledge' && 'btn-primary'" @click="dataSub='knowledge'">Мэдлэг</button>
+    </div>
+
+    <!-- Generic table renderer -->
+    <div class="card">
+      <div class="card-pad tbl-wrap">
+        <template x-if="dataSub==='requests' && data.purchase_requests?.length">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Тайлбар</th><th>Нэгж</th><th>Дүн</th><th>Валют</th><th>Огноо</th></tr></thead>
+            <tbody>
+              <template x-for="r in data.purchase_requests" :key="r.request_id||r.id">
+                <tr>
+                  <td class="font-bold text-teal" x-text="r.request_id||r.id"></td>
+                  <td x-text="r.description||r.purpose||'-'"></td>
+                  <td x-text="r.department||r.unit||'-'"></td>
+                  <td class="font-mono" x-text="(r.estimated_amount||r.budget||r.amount||0).toLocaleString()"></td>
+                  <td x-text="r.currency||'MNT'"></td>
+                  <td x-text="r.request_date||r.date||'-'"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+        <template x-if="dataSub==='vendors' && data.vendors?.length">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Нэр</th><th>Төрөл</th><th>Статус</th><th>Жил</th><th>Гэрчилгээ</th></tr></thead>
+            <tbody>
+              <template x-for="v in data.vendors" :key="v.vendor_id||v.id">
+                <tr>
+                  <td x-text="v.vendor_id||v.id"></td>
+                  <td class="font-bold" x-text="v.vendor_name||v.name||'-'"></td>
+                  <td x-text="v.category||v.type||'-'"></td>
+                  <td><span class="pill" :class="v.status==='blacklisted'?'pill-err':v.status==='active'?'pill-ok':'pill-muted'" x-text="v.status||'-'"></span></td>
+                  <td x-text="v.years_active||'-'"></td>
+                  <td x-text="v.certification||'-'"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+        <template x-if="dataSub==='quotes' && data.quotes?.length">
+          <table class="tbl">
+            <thead><tr><th>Хүсэлт</th><th>Нийлүүлэгч</th><th>Үнэ</th><th>Валют</th><th>Хүргэлт</th><th>Баталгаа</th></tr></thead>
+            <tbody>
+              <template x-for="q in data.quotes" :key="q.quote_id||q.id||Math.random()">
+                <tr>
+                  <td class="text-teal" x-text="q.request_id||'-'"></td>
+                  <td class="font-bold" x-text="q.vendor_name||q.vendor_id||'-'"></td>
+                  <td class="font-mono" x-text="(q.total_price||q.amount||q.price||0).toLocaleString()"></td>
+                  <td x-text="q.currency||'MNT'"></td>
+                  <td x-text="q.delivery_days ? q.delivery_days+' хоног' : '-'"></td>
+                  <td x-text="q.warranty_months ? q.warranty_months+' сар' : q.warranty||'-'"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+        <template x-if="dataSub==='fx' && data.fx_rates?.length">
+          <table class="tbl">
+            <thead><tr><th>Валют</th><th>Ханш (MNT)</th><th>Огноо</th></tr></thead>
+            <tbody>
+              <template x-for="f in data.fx_rates" :key="f.currency||f.from_currency||Math.random()">
+                <tr>
+                  <td class="font-bold" x-text="f.currency||f.from_currency||'-'"></td>
+                  <td class="font-mono" x-text="(f.rate||f.buy_rate||0).toLocaleString()"></td>
+                  <td x-text="f.date||f.effective_date||'-'"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+        <template x-if="dataSub==='authority' && data.authority_matrix?.length">
+          <table class="tbl">
+            <thead><tr><th>Түвшин</th><th>Мин дүн</th><th>Макс дүн</th><th>Батлагч</th></tr></thead>
+            <tbody>
+              <template x-for="a in data.authority_matrix" :key="a.level||a.role||Math.random()">
+                <tr>
+                  <td class="font-bold" x-text="a.level||a.role||'-'"></td>
+                  <td class="font-mono" x-text="(a.min_amount||0).toLocaleString()"></td>
+                  <td class="font-mono" x-text="(a.max_amount||a.threshold||0).toLocaleString()"></td>
+                  <td x-text="a.approver||a.approver_name||'-'"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+        <template x-if="dataSub==='past' && data.past_decisions?.length">
+          <table class="tbl">
+            <thead><tr><th>ID</th><th>Тайлбар</th><th>Нийлүүлэгч</th><th>Дүн</th><th>Шийдвэр</th></tr></thead>
+            <tbody>
+              <template x-for="d in data.past_decisions" :key="d.decision_id||d.id||Math.random()">
+                <tr>
+                  <td x-text="d.decision_id||d.id||'-'"></td>
+                  <td x-text="d.description||d.category||'-'"></td>
+                  <td class="font-bold" x-text="d.vendor||d.selected_vendor||'-'"></td>
+                  <td class="font-mono" x-text="(d.amount||0).toLocaleString()"></td>
+                  <td x-text="d.decision||d.outcome||'-'"></td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </template>
+        <template x-if="dataSub==='docs'">
+          <div>
+            <template x-for="col in ['c09-quotes','c09-requests','c09-templates']" :key="col">
+              <div class="mb-3">
+                <div class="font-bold mb-2" x-text="col + ' (' + (data.doc_collections?.[col]?.length||0) + ')'"></div>
+                <div class="text-xs text-dim" x-text="Object.keys(data.quote_docs||{}).length + ' баримтын агуулга уншсан'"></div>
+              </div>
+            </template>
+          </div>
+        </template>
+        <template x-if="dataSub==='knowledge'">
+          <div>
+            <template x-for="src in Object.keys(data.knowledge||{})" :key="src">
+              <div class="analysis-card mb-2">
+                <div class="font-bold" x-text="src"></div>
+                <div class="text-xs text-dim mt-2" x-text="JSON.stringify(data.knowledge[src]).slice(0,200)+'...'"></div>
+              </div>
+            </template>
+          </div>
+        </template>
+        <div x-show="!loaded" class="text-dim text-sm" style="padding:20px;text-align:center;">Эхлээд "Эхлүүлэх" дарна уу</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ ANALYSIS TAB ═══ -->
+  <div x-show="tab==='analysis'" class="fade-in">
+    <h2 class="font-bold mb-3" style="font-size:18px;">Шинжилгээний үр дүн</h2>
+
+    <!-- PR selector -->
+    <div class="flex gap-2 mb-3" style="flex-wrap:wrap;">
+      <template x-for="r in results" :key="r.request_id">
+        <button class="btn btn-sm" :class="selectedPR===r.request_id && 'btn-primary'" @click="selectedPR=r.request_id" x-text="r.request_id"></button>
+      </template>
+    </div>
+
+    <!-- Selected PR analysis -->
+    <template x-if="selectedResult">
+      <div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title" x-text="selectedResult.request_id"></span>
+            <span class="pill" :class="selectedResult.analysis.decision==='approve'?'pill-ok':'pill-warn'"
+              x-text="selectedResult.analysis.decision==='approve'?'БАТЛАХ':'ХҮЛЭЭГДЭЖ БУЙ'"></span>
+          </div>
+          <div class="card-pad">
+            <div class="grid-2">
+              <div>
+                <div class="text-xs text-faint">ТАЙЛБАР</div>
+                <div class="text-sm" x-text="selectedResult.analysis.request_summary||'-'"></div>
+              </div>
+              <div>
+                <div class="text-xs text-faint">АРГА</div>
+                <div class="text-sm"><span class="pill pill-muted" x-text="selectedResult.analysis.procurement_method"></span></div>
+                <div class="text-xs text-dim mt-2" x-text="selectedResult.analysis.procurement_method_reason"></div>
+              </div>
+              <div>
+                <div class="text-xs text-faint">НИЙТ ДҮН</div>
+                <div class="font-bold text-teal" x-text="(selectedResult.analysis.total_amount||0).toLocaleString()+'₮'"></div>
+              </div>
+              <div>
+                <div class="text-xs text-faint">САНАЛ БОЛГОХ</div>
+                <div class="font-bold" x-text="selectedResult.analysis.recommended_vendor||'-'"></div>
+                <div class="text-xs text-dim" x-text="selectedResult.analysis.recommendation_reason"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quote comparison -->
+        <div class="card">
+          <div class="card-head"><span class="card-title">Үнийн саналын харьцуулалт</span>
+            <span class="text-xs text-faint">Үнэ 45% + Техник 45% + Хүргэлт 10%</span>
+          </div>
+          <div class="card-pad">
+            <template x-for="(q, qi) in selectedResult.analysis.quote_comparison||[]" :key="qi">
+              <div class="analysis-card" :class="q.vendor_name===selectedResult.analysis.recommended_vendor && 'selected'">
+                <div class="flex items-center justify-between mb-2">
+                  <div class="font-bold" x-text="q.vendor_name"></div>
+                  <div class="flex gap-2 items-center">
+                    <span x-show="q.blacklisted" class="pill pill-err">BLACKLIST</span>
+                    <span class="pill" :class="q.compliant?'pill-ok':'pill-err'" x-text="q.compliant?'ХАНГАСАН':'ХАСАГДСАН'"></span>
+                  </div>
+                </div>
+                <div class="grid-2 text-xs text-dim">
+                  <div>Үнэ: <span class="font-bold text-sm" style="color:var(--paper-strong)" x-text="(q.total_price||0).toLocaleString()+' '+(q.currency||'MNT')"></span></div>
+                  <div x-show="q.price_mnt && q.currency!=='MNT'">MNT: <span class="font-mono" x-text="(q.price_mnt||0).toLocaleString()+'₮'"></span></div>
+                  <div>Хүргэлт: <span x-text="q.delivery_days?q.delivery_days+' хоног':'-'"></span></div>
+                  <div>Баталгаа: <span x-text="q.warranty||'-'"></span></div>
+                </div>
+                <!-- Score bars -->
+                <div class="mt-3">
+                  <div class="flex items-center gap-2 text-xs mb-2">
+                    <span style="width:60px;" class="text-faint">Нийт</span>
+                    <div class="score-bar" style="flex:1;">
+                      <div class="score-track"><div class="score-fill" :class="q.overall_score>=70?'green':q.overall_score>=50?'amber':'red'" :style="'width:'+q.overall_score+'%'"></div></div>
+                      <span class="score-num" :class="q.overall_score>=70?'text-teal':q.overall_score>=50?'text-amber':'text-red'" x-text="q.overall_score"></span>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs mb-2">
+                    <span style="width:60px;" class="text-faint">Үнэ</span>
+                    <div class="score-bar" style="flex:1;"><div class="score-track"><div class="score-fill green" :style="'width:'+q.price_score+'%'"></div></div><span class="score-num" x-text="q.price_score"></span></div>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs mb-2">
+                    <span style="width:60px;" class="text-faint">Техник</span>
+                    <div class="score-bar" style="flex:1;"><div class="score-track"><div class="score-fill green" :style="'width:'+q.technical_score+'%'"></div></div><span class="score-num" x-text="q.technical_score"></span></div>
+                  </div>
+                  <div class="flex items-center gap-2 text-xs">
+                    <span style="width:60px;" class="text-faint">Хүргэлт</span>
+                    <div class="score-bar" style="flex:1;"><div class="score-track"><div class="score-fill green" :style="'width:'+q.delivery_score+'%'"></div></div><span class="score-num" x-text="q.delivery_score"></span></div>
+                  </div>
+                </div>
+                <div class="flex gap-2 mt-2 text-xs" style="flex-wrap:wrap;">
+                  <template x-for="s in q.strengths||[]" :key="s"><span class="pill pill-ok" x-text="s"></span></template>
+                  <template x-for="w in q.weaknesses||[]" :key="w"><span class="pill pill-err" x-text="w"></span></template>
+                </div>
+              </div>
+            </template>
+          </div>
+        </div>
+
+        <!-- Risk + compliance -->
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head"><span class="card-title">Эрсдэл</span></div>
+            <div class="card-pad">
+              <span class="pill" :class="selectedResult.analysis.risk_assessment?.level==='high'?'pill-err':selectedResult.analysis.risk_assessment?.level==='medium'?'pill-warn':'pill-ok'"
+                x-text="selectedResult.analysis.risk_assessment?.level||'-'"></span>
+              <ul class="mt-2 text-xs text-dim" style="list-style:disc;padding-left:16px;">
+                <template x-for="f in selectedResult.analysis.risk_assessment?.factors||[]" :key="f"><li x-text="f"></li></template>
+              </ul>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><span class="card-title">Журмын нийцэл</span></div>
+            <div class="card-pad">
+              <span class="pill" :class="selectedResult.analysis.policy_compliance?.compliant?'pill-ok':'pill-err'"
+                x-text="selectedResult.analysis.policy_compliance?.compliant?'НИЙЦТЭЙ':'ЗӨРЧИЛТЭЙ'"></span>
+              <ul class="mt-2 text-xs text-dim" style="list-style:disc;padding-left:16px;">
+                <template x-for="v in (selectedResult.analysis.policy_compliance?.violations||[]).concat(selectedResult.analysis.policy_compliance?.warnings||[])" :key="v"><li x-text="v"></li></template>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- ═══ DECISIONS TAB ═══ -->
+  <div x-show="tab==='decisions'" class="fade-in">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-bold" style="font-size:18px;">Шийдвэрийн хуудсууд</h2>
+      <button class="btn btn-primary btn-sm" @click="createAllDocs()" :disabled="creatingDocs">
+        <span x-show="!creatingDocs">MCP-д үүсгэх (DOCX + XLSX)</span>
+        <span x-show="creatingDocs"><span class="spinner"></span> Үүсгэж байна...</span>
+      </button>
+    </div>
+
+    <div class="flex gap-2 mb-3" style="flex-wrap:wrap;">
+      <template x-for="r in results" :key="r.request_id">
+        <button class="btn btn-sm" :class="selectedDecision===r.request_id && 'btn-primary'" @click="selectedDecision=r.request_id" x-text="r.request_id"></button>
+      </template>
+    </div>
+
+    <template x-if="selectedDecisionData">
+      <div class="card">
+        <div class="card-pad">
+          <div class="decision-sheet" x-html="renderDecisionSheet(selectedDecisionData)"></div>
+        </div>
+      </div>
+    </template>
+  </div>
+
+  <!-- ═══ GOVERNANCE TAB ═══ -->
+  <div x-show="tab==='governance'" class="fade-in">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="font-bold" style="font-size:18px;">Governance & Tasks</h2>
+      <button class="btn btn-primary btn-sm" @click="runGovernance()" :disabled="govRunning">
+        <span x-show="!govRunning">Батлалт + Даалгавар илгээх</span>
+        <span x-show="govRunning"><span class="spinner"></span> Илгээж байна...</span>
+      </button>
+    </div>
+
+    <!-- Approvals -->
+    <div class="card">
+      <div class="card-head"><span class="card-title">Батлалтууд (procurement.decision)</span></div>
+      <div class="card-pad">
+        <template x-if="approvals.length===0">
+          <div class="text-sm text-dim" style="padding:12px;text-align:center;">"Батлалт илгээх" дарна уу</div>
+        </template>
+        <template x-for="a in approvals" :key="a.prId">
+          <div class="analysis-card flex items-center justify-between">
+            <div>
+              <div class="font-bold" x-text="a.prId"></div>
+              <div class="text-xs text-dim" x-text="a.vendor+' — '+(a.amount||0).toLocaleString()+'₮'"></div>
+            </div>
+            <span class="pill" :class="a.ok?'pill-ok':'pill-err'" x-text="a.ok?'ИЛГЭЭСЭН':'АЛДАА'"></span>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Tasks -->
+    <div class="card">
+      <div class="card-head"><span class="card-title">Даалгаврууд</span></div>
+      <div class="card-pad">
+        <template x-if="tasks.length===0">
+          <div class="text-sm text-dim" style="padding:12px;text-align:center;">Даалгавар үүсгэгдээгүй</div>
+        </template>
+        <template x-for="t in tasks" :key="t.prId">
+          <div class="analysis-card">
+            <div class="font-bold" x-text="'Хянах: '+t.prId"></div>
+            <div class="text-xs text-dim mt-2" x-text="t.ok?'✅ Үүсгэсэн':'❌ Алдаа'"></div>
+          </div>
+        </template>
+      </div>
+    </div>
+
+    <!-- Audit -->
+    <div class="card">
+      <div class="card-head"><span class="card-title">Аудит лог</span></div>
+      <div class="card-pad">
+        <template x-if="auditLogs.length===0">
+          <div class="text-sm text-dim" style="padding:12px;text-align:center;">Аудит бичлэг байхгүй</div>
+        </template>
+        <template x-for="a in auditLogs" :key="a.prId">
+          <div class="analysis-card flex items-center justify-between">
+            <div class="text-sm" x-text="a.prId+': procurement.analysis_complete'"></div>
+            <span class="pill pill-ok" x-text="a.ok?'OK':'ERR'"></span>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div style="text-align:center;padding:20px;font-size:11px;color:var(--paper-faint);">
+  COSMOS · M Hackathon 2026 · Challenge 9 · Худалдан авалтын AI агент
+</div>
+
+<script>
+let AGENT_KEY = '';  // MH26_AGENT_KEY — hackathon platform + MCP
+const MCP_BASE = 'https://mcp.aizone.mn';
+const AGENT_BASE = 'https://mtech-lab.m-bank.mn/hackathon/2026/api/agent';
+
+// ════════════════════════════════════════
+// Agent Timeline API (mtech-lab.m-bank.mn)
+// ════════════════════════════════════════
+let currentRunId = null;
+
+async function agentApi(method, path, body = null) {
+  if (!AGENT_KEY) return null;
+  const opts = {
+    method, headers: { 'Authorization': `Bearer ${AGENT_KEY}`, 'Content-Type': 'application/json' }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  try {
+    const res = await fetch(`${AGENT_BASE}${path}`, opts);
+    if (!res.ok) { const e = await res.json().catch(() => ({})); console.warn('Agent API:', e.error?.message || res.status); return null; }
+    return await res.json();
+  } catch (e) { console.warn('Agent API unreachable:', e.message); return null; }
+}
+
+async function startRun(title) {
+  const r = await agentApi('POST', '/runs', { title: title.slice(0, 120) });
+  if (r?.run?.id) { currentRunId = r.run.id; return currentRunId; }
+  return null;
+}
+
+async function sendEvent(evt) {
+  if (!currentRunId) return null;
+  return agentApi('POST', `/runs/${currentRunId}/events`, evt);
+}
+
+async function requestApproval(title, summary, toolName, input) {
+  if (!currentRunId) return 'approved';
+  await sendEvent({ type: 'APPROVAL_REQUESTED', title: title.slice(0, 120), summary, toolName, input });
+  // Poll for decision
+  for (let i = 0; i < 120; i++) {
+    await new Promise(r => setTimeout(r, 5000));
+    const r = await agentApi('GET', `/runs/${currentRunId}`);
+    if (!r?.run) continue;
+    if (r.run.status !== 'WAITING_FOR_APPROVAL') {
+      const events = r.run.events || [];
+      const last = [...events].reverse().find(e => e.type === 'APPROVAL_GRANTED' || e.type === 'APPROVAL_REJECTED');
+      return last?.type === 'APPROVAL_GRANTED' ? 'approved' : 'rejected';
+    }
+  }
+  return 'timeout';
+}
+
+// ════════════════════════════════════════
+// MCP Transport
+// ════════════════════════════════════════
+const mcpSessions = {};
+
+async function mcpCall(server, method, params = {}) {
+  const url = `${MCP_BASE}/${server}/mcp`;
+  const headers = { 'Content-Type': 'application/json', 'Authorization': `Bearer ${AGENT_KEY}` };
+  if (mcpSessions[server]) headers['Mcp-Session-Id'] = mcpSessions[server];
+  const res = await fetch(url, {
+    method: 'POST', headers,
+    body: JSON.stringify({ jsonrpc: '2.0', id: crypto.randomUUID(), method, params })
+  });
+  const sid = res.headers.get('mcp-session-id');
+  if (sid) mcpSessions[server] = sid;
+  const json = await res.json();
+  if (json.error) throw new Error(`[${server}] ${json.error.message}`);
+  return json.result;
+}
+
+async function mcpInit(server) {
+  await mcpCall(server, 'initialize', {
+    protocolVersion: '2025-03-26', capabilities: {},
+    clientInfo: { name: 'COSMOS-Agent', version: '2.0' }
+  });
+  await mcpCall(server, 'notifications/initialized');
+}
+
+async function mcpTool(server, name, args = {}) {
+  const t0 = Date.now();
+  // Report TOOL_CALLED to timeline
+  await sendEvent({ type: 'TOOL_CALLED', title: `${server}/${name}`, toolName: name, input: args });
+  const r = await mcpCall(server, 'tools/call', { name, arguments: args });
+  if (!r?.content) return null;
+  const text = r.content.map(c => c.text || '').join('');
+  let result;
+  try { result = JSON.parse(text); } catch { result = text; }
+  // Report TOOL_COMPLETED
+  const outputStr = typeof result === 'string' ? result.slice(0, 2000) : JSON.stringify(result).slice(0, 2000);
+  await sendEvent({ type: 'TOOL_COMPLETED', title: `${server}/${name}`, toolName: name, durationMs: Date.now() - t0, input: args, output: outputStr });
+  return result;
+}
+
+// ════════════════════════════════════════
+// Analysis Engine
+// ════════════════════════════════════════
+function analyzeRequest(pr, allQuotes, allVendors, fxRates, authorityMatrix, pastDecisions, quoteDocs) {
+  const prId = pr.request_id || pr.id;
+  const relatedQuotes = allQuotes.filter(q => q.request_id === prId);
+  const amount = pr.estimated_amount || pr.budget || pr.amount || 0;
+  const vendorMap = {};
+  for (const v of allVendors) vendorMap[v.vendor_id || v.id] = v;
+
+  // Procurement method
+  let method, methodReason;
+  if (amount <= 5_000_000) { method = 'direct'; methodReason = 'Шууд: 5 сая ₮-аас бага (журам 3.1)'; }
+  else if (amount <= 300_000_000) { method = 'comparison'; methodReason = `Харьцуулалт: ${(amount/1e6).toFixed(1)} сая ₮ (журам 3.1)`; }
+  else { method = 'open_tender'; methodReason = `Нээлттэй: ${(amount/1e6).toFixed(1)} сая ₮ (журам 3.1)`; }
+
+  // FX
+  const fxMap = {};
+  for (const fx of fxRates) fxMap[fx.currency || fx.from_currency] = fx.rate || fx.buy_rate || 1;
+
+  // Blacklist
+  const blacklisted = new Set();
+  for (const v of allVendors) {
+    if (v.status === 'blacklisted' || v.status === 'suspended') {
+      blacklisted.add(v.vendor_id || v.id);
+      blacklisted.add(v.vendor_name || v.name);
+    }
+  }
+
+  // Score quotes
+  const scoredQuotes = [];
+  for (const q of relatedQuotes) {
+    const vendor = vendorMap[q.vendor_id] || {};
+    const isBL = blacklisted.has(q.vendor_id) || blacklisted.has(q.vendor_name);
+    let priceMNT = q.total_price || q.amount || q.price || 0;
+    const cur = q.currency || 'MNT';
+    if (cur !== 'MNT' && fxMap[cur]) priceMNT = priceMNT * fxMap[cur];
+
+    const docIds = [q.document_id, q.email_id, q.attachment_id].filter(Boolean);
+    const hasDoc = docIds.some(id => quoteDocs[id]);
+
+    let techScore = 50;
+    if (hasDoc) techScore += 15;
+    if (q.delivery_days && q.delivery_days <= 30) techScore += 10;
+    else if (q.delivery_days && q.delivery_days <= 60) techScore += 5;
+    if (q.warranty_months && q.warranty_months >= 12) techScore += 10;
+    else if (q.warranty_months && q.warranty_months >= 6) techScore += 5;
+    if (vendor.years_active && vendor.years_active >= 3) techScore += 5;
+    if (vendor.certification) techScore += 5;
+    techScore = Math.min(100, techScore);
+
+    let deliveryScore = 50;
+    if (q.delivery_days) {
+      if (q.delivery_days <= 14) deliveryScore = 100;
+      else if (q.delivery_days <= 30) deliveryScore = 80;
+      else if (q.delivery_days <= 60) deliveryScore = 60;
+      else deliveryScore = 40;
+    }
+
+    const strengths = [], weaknesses = [];
+    if (priceMNT === Math.min(...relatedQuotes.map(rq => rq.total_price || rq.amount || rq.price || Infinity))) strengths.push('Хамгийн бага үнэ');
+    if (q.delivery_days && q.delivery_days <= 14) strengths.push('Хурдан хүргэлт');
+    if (q.warranty_months && q.warranty_months >= 24) strengths.push('Урт баталгаа');
+    if (vendor.years_active >= 5) strengths.push('Туршлагатай');
+    if (isBL) weaknesses.push('BLACKLIST');
+    if (!hasDoc) weaknesses.push('Баримт дутуу');
+    if (q.delivery_days > 60) weaknesses.push('Удаан хүргэлт');
+
+    scoredQuotes.push({
+      vendor_name: q.vendor_name || vendor.vendor_name || vendor.name || q.vendor_id,
+      vendor_id: q.vendor_id, total_price: q.total_price || q.amount || q.price || 0,
+      price_mnt: Math.round(priceMNT), currency: cur,
+      delivery_days: q.delivery_days || null,
+      warranty: q.warranty_months ? `${q.warranty_months} сар` : (q.warranty || '-'),
+      technical_score: techScore, delivery_score: deliveryScore,
+      price_score: 0, overall_score: 0,
+      compliant: !isBL, blacklisted: isBL,
+      disqualification_reason: isBL ? 'Blacklist' : null,
+      strengths, weaknesses, has_document: hasDoc
+    });
+  }
+
+  // Normalize price scores
+  const validQ = scoredQuotes.filter(q => q.compliant);
+  if (validQ.length > 0) {
+    const minP = Math.min(...validQ.map(q => q.price_mnt));
+    for (const q of scoredQuotes) {
+      q.price_score = q.price_mnt > 0 ? Math.round((minP / q.price_mnt) * 100) : 0;
+      q.overall_score = Math.round(q.price_score * 0.45 + q.technical_score * 0.45 + q.delivery_score * 0.10);
+    }
+  }
+
+  const eligible = scoredQuotes.filter(q => q.compliant).sort((a, b) => b.overall_score - a.overall_score);
+  const best = eligible[0];
+
+  // Authority
+  let authorityLevel = '-', approverName = '-';
+  const sortedAuth = [...(authorityMatrix || [])].sort((a, b) => (a.min_amount || 0) - (b.min_amount || 0));
+  for (const auth of sortedAuth) {
+    const max = auth.max_amount || auth.threshold || Infinity;
+    const min = auth.min_amount || 0;
+    if (amount >= min && amount <= max) {
+      authorityLevel = auth.level || auth.role || auth.approver || '-';
+      approverName = auth.approver || auth.approver_name || authorityLevel;
+    }
+  }
+
+  // Past decisions
+  const similar = (pastDecisions || []).filter(d => {
+    const cat = (d.category || d.description || '').toLowerCase();
+    const prCat = (pr.description || pr.purpose || '').toLowerCase();
+    return prCat.split(' ').some(w => w.length > 3 && cat.includes(w));
+  });
+
+  // Warnings
+  const missing = [], warnings = [], violations = [];
+  if (relatedQuotes.length < 3 && method === 'comparison') warnings.push(`3+ санал шаардлагатай, ${relatedQuotes.length} ирсэн`);
+  if (relatedQuotes.length === 0) missing.push('Санал ирээгүй');
+  for (const q of scoredQuotes) { if (!q.has_document) missing.push(`${q.vendor_name}: баримт дутуу`); }
+  if (method === 'comparison' && validQ.length < 3) violations.push('3+ нийлүүлэгч шаардлагатай (журам 3.4)');
+
+  let riskLevel = 'low'; const riskFactors = [];
+  if (scoredQuotes.some(q => q.blacklisted)) riskFactors.push('Blacklist нийлүүлэгч');
+  if (validQ.length < 2) { riskLevel = 'high'; riskFactors.push('Хангалттай санал ирээгүй'); }
+  else if (validQ.length < 3 && method === 'comparison') { riskLevel = 'medium'; riskFactors.push('3-аас цөөн санал'); }
+  if (amount > 100_000_000) { riskLevel = riskLevel === 'low' ? 'medium' : riskLevel; riskFactors.push('Өндөр дүн'); }
+
+  let decision = 'approve', decisionReason = '';
+  if (validQ.length === 0) { decision = 'pending'; decisionReason = 'Шаардлага хангасан санал байхгүй'; }
+  else if (violations.length > 0) { decision = 'pending'; decisionReason = `Журмын зөрчил: ${violations.join('; ')}`; }
+  else { decisionReason = `${best.vendor_name} (${best.overall_score}/100) — журмын шаардлагыг хангасан`; }
+
+  return {
+    request_id: prId, request_summary: pr.description || pr.purpose || '',
+    procurement_method: method, procurement_method_reason: methodReason,
+    total_amount: amount, currency: pr.currency || 'MNT',
+    recommended_vendor: best?.vendor_name || '-',
+    recommendation_reason: best ? `Оноо: ${best.overall_score}/100` : '-',
+    quote_comparison: scoredQuotes,
+    authority_check: { required_level: authorityLevel, approver: approverName, within_limit: true },
+    risk_assessment: { level: riskLevel, factors: riskFactors },
+    policy_compliance: { compliant: violations.length === 0, violations, warnings },
+    past_decision_reference: { similar_found: similar.length > 0, references: similar.map(d => `${d.decision_id||d.id}: ${d.description||d.category}`) },
+    decision, decision_reason: decisionReason,
+    missing_fields: missing,
+    action_items: [...(missing.length ? ['Дутуу мэдээлэл бүрдүүлэх'] : []), ...(violations.length ? ['Журмын зөрчил шийдвэрлэх'] : []), decision === 'approve' ? `${approverName}-р батлуулах` : 'Нэмэлт санал авах']
+  };
+}
+
+// ════════════════════════════════════════
+// Alpine App
+// ════════════════════════════════════════
+function app() {
+  return {
+    tab: 'home',
+    dataSub: 'requests',
+    agentKey: '',
+    running: false,
+    loaded: false,
+    analyzed: false,
+    progress: 0,
+    currentPhaseLabel: '',
+    logs: [],
+    data: {},
+    results: [],
+    selectedPR: null,
+    selectedDecision: null,
+    creatingDocs: false,
+    createdDocs: [],
+    govRunning: false,
+    approvals: [],
+    tasks: [],
+    auditLogs: [],
+    phases: [
+      { name: 'Холбогдох', status: '' },
+      { name: 'Өгөгдөл', status: '' },
+      { name: 'Баримт', status: '' },
+      { name: 'Шинжилгээ', status: '' },
+      { name: 'Шийдвэр', status: '' },
+      { name: 'Governance', status: '' },
+    ],
+
+    get selectedResult() {
+      return this.results.find(r => r.request_id === this.selectedPR) || null;
+    },
+    get selectedDecisionData() {
+      return this.results.find(r => r.request_id === this.selectedDecision) || null;
+    },
+
+    log(msg, type = '') {
+      this.logs.push({ msg: `[${new Date().toLocaleTimeString()}] ${msg}`, type });
+      this.$nextTick(() => {
+        const box = this.$refs.logBox;
+        if (box) box.scrollTop = box.scrollHeight;
+      });
+    },
+
+    setPhase(idx, status) {
+      this.phases[idx].status = status;
+    },
+
+    async startAll() {
+      this.running = true;
+      this.progress = 0;
+      const t0 = Date.now();
+
+      // Set agent key globally
+      AGENT_KEY = this.agentKey;
+
+      // Create run on hackathon platform
+      const runId = await startRun('COSMOS Challenge 9: Худалдан авалтын AI агент');
+      if (runId) this.log(`📡 Timeline: run ${runId}`, 'ok');
+      else this.log('⚠️ Timeline холбогдсонгүй (MCP шууд ажиллана)', 'info');
+
+      await sendEvent({ type: 'RUN_STARTED', summary: 'COSMOS агент ажиллаж эхэллээ. 5 MCP серверт холбогдож, 12 хүсэлт шинжилнэ.' });
+
+      try {
+        // Phase 1: Connect
+        this.setPhase(0, 'active');
+        this.currentPhaseLabel = 'MCP серверүүдтэй холбогдож байна...';
+        this.log('5 MCP серверт холбогдож байна...', 'info');
+        await sendEvent({ type: 'STEP_STARTED', title: 'MCP серверүүдтэй холбогдох' });
+        for (const s of ['bank-core', 'documents', 'knowledge', 'governance', 'tasks']) {
+          await mcpInit(s);
+          this.log(`✅ ${s} холбогдлоо`, 'ok');
+        }
+        await sendEvent({ type: 'STEP_COMPLETED', title: '5 MCP серверт холбогдсон', summary: 'bank-core, documents, knowledge, governance, tasks' });
+        this.setPhase(0, 'done');
+        this.progress = 10;
+
+        // Phase 2: Fetch data
+        this.setPhase(1, 'active');
+        this.currentPhaseLabel = 'Өгөгдөл татаж байна...';
+        await sendEvent({ type: 'STEP_STARTED', title: 'Өгөгдөл татах', summary: 'bank-core 6 хүснэгт, documents 3 collection, knowledge 3 эх сурвалж' });
+        const tables = [
+          ['purchase_requests', 'c09_purchase_requests'], ['vendors', 'c09_vendor_master'],
+          ['quotes', 'c09_quote_index'], ['fx_rates', 'c09_fx_rates'],
+          ['authority_matrix', 'c09_authority_matrix'], ['past_decisions', 'c09_past_decisions']
+        ];
+        for (const [key, dataset] of tables) {
+          try {
+            const r = await mcpTool('bank-core', 'query_dataset', { dataset, limit: 1000 });
+            this.data[key] = Array.isArray(r) ? r : (r?.rows || r?.data || [r]);
+            this.log(`✅ ${dataset}: ${this.data[key].length} мөр`, 'ok');
+          } catch (e) {
+            this.log(`❌ ${dataset}: ${e.message}`, 'err');
+            this.data[key] = [];
+          }
+          this.progress += 3;
+        }
+
+        // Documents
+        this.data.doc_collections = {};
+        for (const col of ['c09-quotes', 'c09-requests', 'c09-templates']) {
+          try {
+            const r = await mcpTool('documents', 'list_documents', { collection: col });
+            this.data.doc_collections[col] = Array.isArray(r) ? r : (r?.documents || r?.files || []);
+            this.log(`✅ ${col}: ${this.data.doc_collections[col].length} файл`, 'ok');
+          } catch (e) {
+            this.log(`❌ ${col}: ${e.message}`, 'err');
+            this.data.doc_collections[col] = [];
+          }
+          this.progress += 2;
+        }
+
+        // Knowledge
+        this.data.knowledge = {};
+        for (const src of ['c09-procurement-policy', 'c09-authority-matrix', 'synthetic-data-conventions']) {
+          try {
+            const r = await mcpTool('knowledge', 'get_source', { source: src });
+            this.data.knowledge[src] = r;
+            this.log(`✅ ${src}`, 'ok');
+          } catch (e) { this.log(`❌ ${src}: ${e.message}`, 'err'); }
+          this.progress += 1;
+        }
+        await sendEvent({ type: 'STEP_COMPLETED', title: 'Өгөгдөл татсан', summary: `${(this.data.purchase_requests||[]).length} хүсэлт, ${(this.data.vendors||[]).length} нийлүүлэгч, ${(this.data.quotes||[]).length} санал` });
+        this.setPhase(1, 'done');
+        this.loaded = true;
+        this.progress = 40;
+
+        // Phase 3: Read documents
+        this.setPhase(2, 'active');
+        this.currentPhaseLabel = 'Баримт бичгийн агуулга унших...';
+        await sendEvent({ type: 'STEP_STARTED', title: 'Баримт бичиг унших', summary: 'Загвар, хүсэлт, үнийн саналын баримтууд' });
+        this.data.template = '';
+        const templates = this.data.doc_collections['c09-templates'] || [];
+        if (templates.length > 0) {
+          const docId = templates[0].document_id || templates[0].id || templates[0].name;
+          try {
+            const c = await mcpTool('documents', 'get_document', { document_id: docId, max_chars: 50000 });
+            this.data.template = typeof c === 'string' ? c : (c?.text || c?.content || JSON.stringify(c));
+            this.log(`✅ Загвар: ${this.data.template.length} тэмдэгт`, 'ok');
+          } catch (e) { this.log(`❌ Загвар: ${e.message}`, 'err'); }
+        }
+
+        this.data.request_docs = {};
+        for (const doc of (this.data.doc_collections['c09-requests'] || []).slice(0, 12)) {
+          const docId = doc.document_id || doc.id || doc.name;
+          try {
+            const c = await mcpTool('documents', 'get_document', { document_id: docId, max_chars: 30000 });
+            this.data.request_docs[docId] = typeof c === 'string' ? c : (c?.text || c?.content || JSON.stringify(c));
+          } catch (e) { /* skip */ }
+          this.progress += 0.5;
+        }
+        this.log(`✅ ${Object.keys(this.data.request_docs).length} хүсэлтийн баримт`, 'ok');
+
+        this.data.quote_docs = {};
+        const quoteDocs = this.data.doc_collections['c09-quotes'] || [];
+        let qCount = 0;
+        for (const doc of quoteDocs) {
+          const docId = doc.document_id || doc.id || doc.name;
+          try {
+            const c = await mcpTool('documents', 'get_document', { document_id: docId, max_chars: 20000 });
+            this.data.quote_docs[docId] = typeof c === 'string' ? c : (c?.text || c?.content || JSON.stringify(c));
+            qCount++;
+          } catch (e) { /* skip */ }
+          this.progress = Math.min(65, 40 + (qCount / Math.max(quoteDocs.length, 1)) * 25);
+        }
+        this.log(`✅ ${qCount}/${quoteDocs.length} саналын баримт`, 'ok');
+        await sendEvent({ type: 'STEP_COMPLETED', title: 'Баримт уншсан', summary: `${Object.keys(this.data.request_docs).length} хүсэлт, ${qCount} санал` });
+        this.setPhase(2, 'done');
+        this.progress = 65;
+
+        // Phase 4: Analyze
+        this.setPhase(3, 'active');
+        this.currentPhaseLabel = 'AI шинжилгээ хийж байна...';
+        await sendEvent({ type: 'STEP_STARTED', title: 'Шинжилгээ', summary: 'Үнийн санал харьцуулах, оноожуулах, журмын нийцэл шалгах' });
+        this.results = [];
+        const prs = this.data.purchase_requests || [];
+        for (let i = 0; i < prs.length; i++) {
+          const pr = prs[i];
+          const analysis = analyzeRequest(pr, this.data.quotes || [], this.data.vendors || [], this.data.fx_rates || [], this.data.authority_matrix || [], this.data.past_decisions || [], this.data.quote_docs || {});
+          this.results.push({ request_id: analysis.request_id, request: pr, analysis });
+          this.log(`✅ ${analysis.request_id}: ${analysis.decision} — ${analysis.recommended_vendor}`, 'ok');
+          this.progress = 65 + ((i + 1) / prs.length) * 20;
+        }
+        this.analyzed = true;
+        if (this.results.length > 0) {
+          this.selectedPR = this.results[0].request_id;
+          this.selectedDecision = this.results[0].request_id;
+        }
+        // Report each decision to timeline
+        const approved = this.results.filter(r => r.analysis.decision === 'approve');
+        const pending = this.results.filter(r => r.analysis.decision !== 'approve');
+        await sendEvent({ type: 'STEP_COMPLETED', title: 'Шинжилгээ дууссан', summary: `${this.results.length} хүсэлт: ${approved.length} батлах, ${pending.length} хүлээгдэж буй` });
+        for (const r of this.results) {
+          await sendEvent({ type: 'DECISION_RECORDED', title: `${r.request_id}: ${r.analysis.decision}`,
+            summary: `${r.analysis.procurement_method} | ${(r.analysis.total_amount||0).toLocaleString()}₮ | ${r.analysis.recommended_vendor} (${r.analysis.quote_comparison?.find(q=>q.vendor_name===r.analysis.recommended_vendor)?.overall_score||'-'} оноо)` });
+        }
+        this.setPhase(3, 'done');
+        this.progress = 85;
+
+        // Phase 5: Create docs
+        this.setPhase(4, 'active');
+        this.currentPhaseLabel = 'Шийдвэрийн хуудас үүсгэж байна...';
+        await sendEvent({ type: 'STEP_STARTED', title: 'Шийдвэрийн хуудас', summary: 'DOCX + XLSX үүсгэх (create_docx, create_xlsx)' });
+        await this.createAllDocs();
+        await sendEvent({ type: 'STEP_COMPLETED', title: 'Шийдвэрийн хуудас', summary: `${this.createdDocs.length} баримт үүсгэсэн` });
+        this.setPhase(4, 'done');
+        this.progress = 92;
+
+        // Phase 6: Governance
+        this.setPhase(5, 'active');
+        this.currentPhaseLabel = 'Governance батлалт илгээж байна...';
+        await sendEvent({ type: 'STEP_STARTED', title: 'Governance', summary: 'procurement.decision батлалт, аудит лог, даалгавар' });
+        await this.runGovernance();
+        await sendEvent({ type: 'STEP_COMPLETED', title: 'Governance', summary: `${this.approvals.length} батлалт, ${this.tasks.length} даалгавар, ${this.auditLogs.length} аудит` });
+        this.setPhase(5, 'done');
+        this.progress = 100;
+
+        const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+        this.log(`🎉 Бүгд дууслаа! ${elapsed} секунд`, 'ok');
+        this.currentPhaseLabel = `Дууссан (${elapsed}s)`;
+        await sendEvent({ type: 'RUN_COMPLETED', summary: `${this.results.length} хүсэлт шинжилсэн, ${this.createdDocs.length} баримт, ${this.approvals.length} батлалт. ${elapsed} секунд.` });
+
+      } catch (e) {
+        this.log(`💥 Алдаа: ${e.message}`, 'err');
+        const activeIdx = this.phases.findIndex(p => p.status === 'active');
+        if (activeIdx >= 0) this.setPhase(activeIdx, 'error');
+        await sendEvent({ type: 'ERROR', title: 'Алдаа', summary: e.message });
+        await sendEvent({ type: 'RUN_FAILED', summary: `Алдаа: ${e.message}` });
+      }
+      this.running = false;
+    },
+
+    async createAllDocs() {
+      this.creatingDocs = true;
+      this.createdDocs = [];
+      for (const r of this.results) {
+        const a = r.analysis;
+        const prId = r.request_id;
+        try {
+          const content = this.buildDocContent(r);
+          await mcpTool('documents', 'create_docx', { title: `Шийдвэрийн хуудас — ${prId}`, content, filename: `COSMOS_Decision_${prId}.docx` });
+          this.log(`✅ DOCX: ${prId}`, 'ok');
+          this.createdDocs.push({ type: 'docx', prId });
+        } catch (e) { this.log(`❌ DOCX ${prId}: ${e.message}`, 'err'); }
+        try {
+          const comp = a.quote_comparison || [];
+          await mcpTool('documents', 'create_xlsx', {
+            title: `Харьцуулалт — ${prId}`,
+            sheets: [{
+              name: 'Харьцуулалт',
+              columns: ['Нийлүүлэгч','Үнэ','Валют','MNT','Техник','Үнэ оноо','Хүргэлт','Нийт','Нөхцөл'],
+              rows: comp.map(q => [q.vendor_name, q.total_price||0, q.currency||'MNT', q.price_mnt||0, q.technical_score, q.price_score, q.delivery_score, q.overall_score, q.compliant?'Тийм':'Үгүй'])
+            },{
+              name: 'Шийдвэр',
+              columns: ['Талбар','Утга'],
+              rows: [['Дугаар',prId],['Арга',a.procurement_method],['Дүн',(a.total_amount||0).toString()],['Санал',a.recommended_vendor],['Шийдвэр',a.decision],['Огноо',new Date().toISOString().split('T')[0]]]
+            }],
+            filename: `COSMOS_Comparison_${prId}.xlsx`
+          });
+          this.log(`✅ XLSX: ${prId}`, 'ok');
+          this.createdDocs.push({ type: 'xlsx', prId });
+        } catch (e) { this.log(`❌ XLSX ${prId}: ${e.message}`, 'err'); }
+      }
+      this.creatingDocs = false;
+    },
+
+    async runGovernance() {
+      this.govRunning = true;
+      this.approvals = [];
+      this.tasks = [];
+      this.auditLogs = [];
+      for (const r of this.results) {
+        const a = r.analysis;
+        const prId = r.request_id;
+        // MCP Governance approval
+        try {
+          await mcpTool('governance', 'request_approval', {
+            action: 'procurement.decision', resource: prId,
+            justification: `${prId}: ${a.procurement_method}, ${(a.total_amount||0).toLocaleString()}₮, ${a.recommended_vendor}. ${a.decision_reason}`,
+            metadata: { request_id: prId, vendor: a.recommended_vendor, amount: a.total_amount, method: a.procurement_method, decision: a.decision, agent: 'COSMOS-AI-v2.0' }
+          });
+          this.approvals.push({ prId, vendor: a.recommended_vendor, amount: a.total_amount, ok: true });
+          this.log(`✅ Approval: ${prId}`, 'ok');
+        } catch (e) {
+          this.approvals.push({ prId, vendor: a.recommended_vendor, amount: a.total_amount, ok: false });
+          this.log(`❌ Approval ${prId}: ${e.message}`, 'err');
+        }
+        // Timeline: APPROVAL_REQUESTED for human review
+        await sendEvent({
+          type: 'APPROVAL_REQUESTED',
+          title: `Шийдвэр батлах: ${prId}`,
+          summary: `${a.procurement_method} | ${(a.total_amount||0).toLocaleString()}₮ | ${a.recommended_vendor} → ${a.decision}`,
+          toolName: 'procurement.decision',
+          input: { request_id: prId, vendor: a.recommended_vendor, amount: a.total_amount, method: a.procurement_method, decision: a.decision }
+        });
+        // Audit
+        try {
+          await mcpTool('governance', 'log_action', {
+            action: 'procurement.analysis_complete', resource: prId,
+            details: { request_id: prId, method: a.procurement_method, vendor: a.recommended_vendor, amount: a.total_amount, decision: a.decision, agent: 'COSMOS-AI-v2.0', timestamp: new Date().toISOString() }
+          });
+          this.auditLogs.push({ prId, ok: true });
+        } catch (e) { this.auditLogs.push({ prId, ok: false }); }
+        // Task
+        try {
+          await mcpTool('tasks', 'create_task', {
+            title: `Хянах: ${prId}`,
+            description: `${prId}: ${a.procurement_method}, ${a.recommended_vendor}, ${(a.total_amount||0).toLocaleString()}₮. Шийдвэр: ${a.decision}`,
+            priority: 'high', status: 'open'
+          });
+          this.tasks.push({ prId, ok: true });
+          this.log(`✅ Task: ${prId}`, 'ok');
+        } catch (e) { this.tasks.push({ prId, ok: false }); }
+      }
+      // Audit trail
+      try {
+        const trail = await mcpTool('governance', 'get_audit_trail', {});
+        this.log(`✅ Audit trail: ${Array.isArray(trail) ? trail.length + ' бичлэг' : 'ok'}`, 'ok');
+      } catch (e) { this.log(`❌ Audit trail: ${e.message}`, 'err'); }
+      // Notification
+      try {
+        await mcpTool('tasks', 'send_notification', {
+          recipient: 'procurement_team',
+          subject: `COSMOS: ${this.results.length} хүсэлт шинжлэгдсэн`,
+          message: this.results.map(r => `${r.request_id}: ${r.analysis.decision} — ${r.analysis.recommended_vendor}`).join('\n')
+        });
+        this.log('✅ Мэдэгдэл илгээлээ', 'ok');
+      } catch (e) { this.log(`❌ Notification: ${e.message}`, 'err'); }
+      this.govRunning = false;
+    },
+
+    buildDocContent(r) {
+      const a = r.analysis;
+      const prId = r.request_id;
+      return `# ХУДАЛДАН АВАЛТЫН ШИЙДВЭРИЙН ХУУДАС\n\nБаг: COSMOS | Огноо: ${new Date().toISOString().split('T')[0]} | Дугаар: ${prId}\n\n## ХҮСЭЛТ\nТайлбар: ${a.request_summary}\nДүн: ${(a.total_amount||0).toLocaleString()}₮\n\n## АРГА\n${a.procurement_method} — ${a.procurement_method_reason}\n\n## ХАРЬЦУУЛАЛТ\n${(a.quote_comparison||[]).map((q,i)=>`${i+1}. ${q.vendor_name}: ${(q.total_price||0).toLocaleString()} ${q.currency} | Оноо: ${q.overall_score}/100 | ${q.compliant?'Хангасан':'Хасагдсан'}${q.blacklisted?' [BLACKLIST]':''}`).join('\n')}\n\n## БАТЛАХ ЭРХ\nТүвшин: ${a.authority_check?.required_level}\nБатлагч: ${a.authority_check?.approver}\n\n## ЭРСДЭЛ: ${a.risk_assessment?.level}\n${(a.risk_assessment?.factors||[]).join(', ')}\n\n## ШИЙДВЭР\n${a.decision==='approve'?'БАТЛАХ':'ХҮЛЭЭГДЭЖ БУЙ'}: ${a.recommended_vendor}\n${a.decision_reason}\n\n---\nCOSMOS AI агент v2.0 | M Hackathon 2026 | ${new Date().toISOString()}`;
+    },
+
+    renderDecisionSheet(r) {
+      const a = r.analysis;
+      let html = `<h2>ХУДАЛДАН АВАЛТЫН ШИЙДВЭРИЙН ХУУДАС</h2>`;
+      html += `<table><tr><th>Баг</th><td>COSMOS</td><th>Огноо</th><td>${new Date().toISOString().split('T')[0]}</td><th>Дугаар</th><td style="color:var(--ac);font-weight:700;">${r.request_id}</td></tr></table>`;
+      html += `<h3>1. Хүсэлт</h3><table><tr><th>Тайлбар</th><td>${a.request_summary||'-'}</td></tr><tr><th>Дүн</th><td style="font-weight:700;">${(a.total_amount||0).toLocaleString()}₮</td></tr></table>`;
+      html += `<h3>2. Арга</h3><p><strong>${a.procurement_method}</strong> — ${a.procurement_method_reason}</p>`;
+      html += `<h3>3. Үнийн саналын харьцуулалт</h3><table><tr><th>Нийлүүлэгч</th><th>Үнэ</th><th>Валют</th><th>Техник</th><th>Үнэ оноо</th><th>Хүргэлт</th><th>Нийт</th><th>Нөхцөл</th></tr>`;
+      for (const q of a.quote_comparison || []) {
+        const isBest = q.vendor_name === a.recommended_vendor;
+        html += `<tr style="${isBest?'background:rgba(46,224,168,.08);':''}"><td style="${isBest?'color:var(--ac);font-weight:700;':''}">${q.vendor_name}${q.blacklisted?' ⛔':''}</td><td>${(q.total_price||0).toLocaleString()}</td><td>${q.currency||'MNT'}</td><td>${q.technical_score}</td><td>${q.price_score}</td><td>${q.delivery_score}</td><td style="font-weight:700;">${q.overall_score}</td><td>${q.compliant?'✓':'✗'}</td></tr>`;
+      }
+      html += `</table>`;
+      html += `<h3>4. Батлах эрх</h3><p>Түвшин: ${a.authority_check?.required_level} | Батлагч: ${a.authority_check?.approver}</p>`;
+      html += `<h3>5. Эрсдэл</h3><p>${a.risk_assessment?.level} ${(a.risk_assessment?.factors||[]).length?'— '+a.risk_assessment.factors.join(', '):''}</p>`;
+      html += `<h3>6. Журмын нийцэл</h3><p>${a.policy_compliance?.compliant?'✅ Нийцтэй':'⚠️ Зөрчилтэй'}</p>`;
+      if (a.policy_compliance?.violations?.length) html += `<ul>${a.policy_compliance.violations.map(v=>`<li style="color:var(--signal);">${v}</li>`).join('')}</ul>`;
+      if (a.policy_compliance?.warnings?.length) html += `<ul>${a.policy_compliance.warnings.map(w=>`<li style="color:var(--amber);">${w}</li>`).join('')}</ul>`;
+      html += `<h3>7. Шийдвэр</h3><table><tr><th>Шийдвэр</th><td style="font-weight:700;color:${a.decision==='approve'?'var(--ac)':'var(--amber)'};">${a.decision==='approve'?'✅ БАТЛАХ':'⏳ ХҮЛЭЭГДЭЖ БУЙ'}</td></tr><tr><th>Нийлүүлэгч</th><td>${a.recommended_vendor}</td></tr><tr><th>Үндэслэл</th><td>${a.decision_reason}</td></tr></table>`;
+      if (a.missing_fields?.length) html += `<h3>Дутуу мэдээлэл</h3><ul>${a.missing_fields.map(m=>`<li>${m}</li>`).join('')}</ul>`;
+      html += `<p style="margin-top:16px;font-size:10px;color:var(--paper-faint);">COSMOS AI агент v2.0 · M Hackathon 2026 · ${new Date().toISOString()}</p>`;
+      return html;
+    }
+  };
+}
+</script>
+</body>
+</html>

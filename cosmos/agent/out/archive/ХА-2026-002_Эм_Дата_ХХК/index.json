@@ -1,0 +1,193 @@
+{
+  "number": "ХА-2026-002",
+  "case_key": "f1814bdc397c96f0",
+  "date": "2026-12-14",
+  "supplier": "Эм Дата ХХК",
+  "supplier_aliases": [
+    "Эм Дата",
+    "ЭМ ДАТА ХХК",
+    "MDATA LLC",
+    "MDATA"
+  ],
+  "amount_incl_vat": 155040000.0,
+  "method": "Тусгай нөхцөл",
+  "condition": {
+    "no": 2,
+    "name": "Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+    "confidence": "high"
+  },
+  "unit": "Мэдээллийн технологи",
+  "purpose": "Vantor server 2 серверийг авах",
+  "lines": [
+    {
+      "name": "Vantor PowerNode R750 server /2x Xeon Gold, 512GB RAM/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 76500000.0,
+      "total": 153000000.0
+    },
+    {
+      "name": "Rack суурилуулалт, тохиргоо",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 1850000.0,
+      "total": 3700000.0
+    },
+    {
+      "name": "Vantor OpenManage Enterprise license",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 2400000.0,
+      "total": 4800000.0
+    }
+  ],
+  "discount_pct": 4.0,
+  "approvers": [
+    {
+      "order": 1,
+      "role": "Гүйцэтгэх захирал",
+      "action": "Батлах",
+      "sheet_row": "Баталсан",
+      "name": ""
+    },
+    {
+      "order": 1,
+      "role": "Дэд захирал (Гүйцэтгэх захирлыг орлох үед)",
+      "action": "Батлах",
+      "sheet_row": "Баталсан",
+      "name": ""
+    },
+    {
+      "order": 2,
+      "role": "Хариуцсан захирал",
+      "action": "Хянах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": 2,
+      "role": "Газрын удирдлага",
+      "action": "Хянах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": 3,
+      "role": "Хэлтсийн удирдлага",
+      "action": "Санал оруулах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": null,
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "action": "Хянах",
+      "sheet_row": "Төсөв хянасан",
+      "name": "Ч. Дагвасүмбэрэл"
+    },
+    {
+      "order": null,
+      "role": "ХА-ын хэлтсийн захирал",
+      "action": "Хянах",
+      "sheet_row": "ХА хянасан",
+      "name": "Н. Цолмонгэрэл"
+    },
+    {
+      "order": null,
+      "role": "Захиалагч нэгжийн ажилтан",
+      "action": "Бэлтгэх",
+      "sheet_row": "Бэлтгэсэн",
+      "name": "Т. Билгүүн, Системийн инженер"
+    }
+  ],
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Т. Билгүүн, Системийн инженер",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хариуцсан захирал",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Гүйцэтгэх захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Дэд захирал (Гүйцэтгэх захирлыг орлох үед)",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    }
+  ],
+  "judgement": "",
+  "status": "Батлагдсан",
+  "evidence": [
+    {
+      "kind": "exclusivity",
+      "issuer": "Vantor Systems Singapore Pte. Ltd.",
+      "beneficiary": "MDATA LLC",
+      "valid_until": "2027-02-09",
+      "file": "Vantor_certification_MDATA.pdf"
+    }
+  ],
+  "evidence_valid_until": "2027-02-09",
+  "files": [
+    "Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "Uniin sanal Эм Дата.pdf",
+    "Vantor_certification_MDATA.pdf",
+    "agent_run.json"
+  ],
+  "sha256": {
+    "Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx": "0e62b91fc3f4122ac9b7dc9d1b5d14c3b0ac004b0b31ba6c3e3ecb4a0ab74484",
+    "Uniin sanal Эм Дата.pdf": "2657fe1147641e660a4a166aa19f20848a83bcd341570deb6f8d27824a637458",
+    "Vantor_certification_MDATA.pdf": "dfa1e972090e0af00dedde3b78001e8317ae20f69a4336f15fac97d28f51062d",
+    "agent_run.json": "8a6dbb807dc88a00f04ce35d43e65cf0ec086b40c3551cbe3e3c41184b01b5c9"
+  }
+}

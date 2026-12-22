@@ -1,0 +1,75 @@
+{
+  "key": "fcb345c469d9a8b6",
+  "date": "2026-12-01",
+  "status": "returned",
+  "outcome": "Буцаасан: тусгай нөхцөл тогтоогдоогүй, баримт нэмж дахин шалгуулна",
+  "unit": "Оффис менежмент",
+  "purpose": "Салбарт Canon принтер авах",
+  "requested_items": [
+    "Салбарт Canon принтер авах"
+  ],
+  "supplier": "Оффис Тек ХХК",
+  "supplier_aliases": [
+    "Оффис Тек",
+    "ОФФИС ТЕК ХХК",
+    "OFFICETEK LLC",
+    "OFFICETEK"
+  ],
+  "manufacturer": "Rikon Asia Pacific Pte. Ltd.",
+  "items": [
+    {
+      "name": "Rikon MP C3004 toner хар (black)",
+      "qty": 20.0,
+      "unit": "ш",
+      "unit_price": 245000.0,
+      "total": 4900000.0
+    },
+    {
+      "name": "Rikon MP C3004 toner өнгөт (cyan/magenta/yellow)",
+      "qty": 10.0,
+      "unit": "ш",
+      "unit_price": 385000.0,
+      "total": 3850000.0
+    }
+  ],
+  "amount": 8750000.0,
+  "discount_pct": 0.0,
+  "condition_no": 2,
+  "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+  "confidence": "low",
+  "method": "Харьцуулалт",
+  "fallback": "Харьцуулалт",
+  "blockers": [
+    "Албан бичигт өөр компанийн нэр бичигдсэн",
+    "Захиалсан зүйл үнийн саналд алга"
+  ],
+  "checks": [],
+  "judgement": "",
+  "returned_by": {
+    "role": "Бэлтгэсэн ажилтан",
+    "comment": "Буцаасан: тусгай нөхцөл тогтоогдоогүй, баримт нэмж дахин шалгуулна"
+  },
+  "approvals": [],
+  "archive_number": "",
+  "evidence": [
+    {
+      "kind": "exclusivity",
+      "issuer": "Rikon Asia Pacific Pte. Ltd.",
+      "beneficiary": "DIGITAL OFFICE LLC",
+      "valid_until": "2027-03-14",
+      "exclusive": true,
+      "file": "evidence_Rikon_certification_DigitalOffice.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161103-65eb",
+  "first_at": "2026-12-16T16:11:42",
+  "last_at": "2026-12-16T16:11:42",
+  "attempts": [
+    {
+      "at": "2026-12-16T16:11:42",
+      "outcome": "Буцаасан: тусгай нөхцөл тогтоогдоогүй, баримт нэмж дахин шалгуулна",
+      "status": "returned"
+    }
+  ]
+}

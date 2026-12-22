@@ -1,0 +1,128 @@
+{
+  "key": "3be9ef96c2f5afe4",
+  "date": "2026-12-14",
+  "status": "approved",
+  "outcome": "Батлагдсан",
+  "unit": "Төслийн удирдлагын нэгж",
+  "purpose": "Ногоон зээлийн төслийн ESG monitoring software 1 лиценз авах",
+  "requested_items": [
+    "лиценз Ногоон зээлийн төслийн ESG monitoring software"
+  ],
+  "supplier": "Гринтек Мониторинг ХХК",
+  "supplier_aliases": [
+    "Гринтек Мониторинг",
+    "ГРИНТЕК МОНИТОРИНГ ХХК",
+    "GREENTECH LLC",
+    "GREENTECH"
+  ],
+  "manufacturer": "Green Finance Fund",
+  "items": [
+    {
+      "name": "GreenLens ESG monitoring software license",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 19800000.0,
+      "total": 19800000.0
+    },
+    {
+      "name": "Нэвтрүүлэлт, сургалт (5 өдөр)",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 4200000.0,
+      "total": 4200000.0
+    },
+    {
+      "name": "Өгөгдөл шилжүүлэлт",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 3500000.0,
+      "total": 3500000.0
+    }
+  ],
+  "amount": 25575000.0,
+  "discount_pct": 7.0,
+  "condition_no": 5,
+  "condition": "5. Төслийн захиалагчийн шаардлага",
+  "confidence": "high",
+  "method": "Тусгай нөхцөл",
+  "fallback": null,
+  "blockers": [],
+  "checks": [
+    "Захиалгад ороогүй 2 мөр саналд байна",
+    "Батлах эрх: журам, эрх шилжүүлэх матриц өөр"
+  ],
+  "judgement": "",
+  "returned_by": null,
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Ш. Уянга, Төслийн зохицуулагч",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Хариуцсан захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    }
+  ],
+  "archive_number": "ХА-2026-004",
+  "evidence": [
+    {
+      "kind": "project_owner_letter",
+      "issuer": "Green Finance Fund",
+      "beneficiary": "GreenTech Monitoring LLC",
+      "valid_until": "2029-12-31",
+      "exclusive": true,
+      "file": "Project_owner_letter_GFF.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner",
+  "first_at": "2026-12-16T10:41:23",
+  "last_at": "2026-12-16T10:41:23",
+  "attempts": [
+    {
+      "at": "2026-12-16T10:41:23",
+      "outcome": "Батлагдсан",
+      "status": "approved"
+    }
+  ]
+}

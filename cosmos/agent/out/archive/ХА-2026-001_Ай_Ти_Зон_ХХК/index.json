@@ -1,0 +1,184 @@
+{
+  "number": "ХА-2026-001",
+  "case_key": "397b121fdfca56cd",
+  "date": "2026-12-01",
+  "supplier": "Ай Ти Зон ХХК",
+  "supplier_aliases": [
+    "Ай Ти Зон",
+    "АЙ ТИ ЗОН ХХК",
+    "ITZONE LLC",
+    "ITZONE"
+  ],
+  "amount_incl_vat": 47252236.0,
+  "method": "Тусгай нөхцөл",
+  "condition": {
+    "no": 2,
+    "name": "Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+    "confidence": "medium"
+  },
+  "unit": "Оффис менежмент",
+  "purpose": "Canon printer 1 өнгөт 1 харыг авах",
+  "lines": [
+    {
+      "name": "Canon imageFORCE C3130",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 23044900.0,
+      "total": 23044900.0
+    },
+    {
+      "name": "Canon imageRUNNER ADVANCE DX 4935i",
+      "qty": 1.0,
+      "unit": "ш",
+      "unit_price": 21839900.0,
+      "total": 21839900.0
+    },
+    {
+      "name": "Canon Pedestal 59x69x25 /Хувилагчын модон суурь/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 145000.0,
+      "total": 290000.0
+    },
+    {
+      "name": "Software: Canon uniFLOW Cloud",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 2014800.0,
+      "total": 4029600.0
+    },
+    {
+      "name": "Micard reader /Ажлын үнэмлэх уншигч/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 1394000.0,
+      "total": 2788000.0
+    },
+    {
+      "name": "uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 550000.0,
+      "total": 1100000.0
+    }
+  ],
+  "discount_pct": 11.0,
+  "approvers": [
+    {
+      "order": 2,
+      "role": "Газрын удирдлага",
+      "action": "Хянах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": 3,
+      "role": "Хэлтсийн удирдлага",
+      "action": "Санал оруулах",
+      "sheet_row": "Зөвшөөрсөн",
+      "name": ""
+    },
+    {
+      "order": 1,
+      "role": "ХН хариуцсан захирал",
+      "action": "Батлах",
+      "sheet_row": "Баталсан",
+      "name": ""
+    },
+    {
+      "order": null,
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "action": "Хянах",
+      "sheet_row": "Төсөв хянасан",
+      "name": "Ч. Дагвасүмбэрэл"
+    },
+    {
+      "order": null,
+      "role": "ХА-ын хэлтсийн захирал",
+      "action": "Хянах",
+      "sheet_row": "ХА хянасан",
+      "name": "Н. Цолмонгэрэл"
+    },
+    {
+      "order": null,
+      "role": "Захиалагч нэгжийн ажилтан",
+      "action": "Бэлтгэх",
+      "sheet_row": "Бэлтгэсэн",
+      "name": "Б. Номин, Захиргааны ажилтан"
+    }
+  ],
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Б. Номин, Захиргааны ажилтан",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "DEMO: Canon-ий Монгол дахь албан ёсны борлуулагч цөөн гэж үзэв (бодит үнэлгээг ХА мэргэжилтэн энд бичнэ).",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХН хариуцсан захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    }
+  ],
+  "judgement": "DEMO: Canon-ий Монгол дахь албан ёсны борлуулагч цөөн гэж үзэв (бодит үнэлгээг ХА мэргэжилтэн энд бичнэ).",
+  "status": "Батлагдсан",
+  "evidence": [
+    {
+      "kind": "distributor_letter",
+      "issuer": "Canon Singapore Pte. Ltd.",
+      "beneficiary": "ITZONE LLC",
+      "valid_until": "2027-03-31",
+      "file": "Letter of Certification_ITZone  (Canon).pdf"
+    }
+  ],
+  "evidence_valid_until": "2027-03-31",
+  "files": [
+    "Тусгай_нөхцөл_шийдвэр_2026-12-01.xlsx",
+    "Uniin sanal Canon.pdf",
+    "Letter of Certification_ITZone  (Canon).pdf",
+    "agent_run.json"
+  ],
+  "sha256": {
+    "Тусгай_нөхцөл_шийдвэр_2026-12-01.xlsx": "803c4cd89142a1f505814b105f5ec633622f4f23c29acf199c7ed9e02ad0ec2b",
+    "Uniin sanal Canon.pdf": "8d9930efd9054ee7720c7fa8ac58db0a9ce2cedaf04403f235be041c7fcb2ecd",
+    "Letter of Certification_ITZone  (Canon).pdf": "4ccd17dabf27cae3d26a0ad092ec9bb7447c5d7cd4618a2d03060ba0820a0c8a",
+    "agent_run.json": "2ddf4a2968aa4a786f3c94a0e00e08b98b8deddb49ec81b1efd079bdf226acb0"
+  }
+}

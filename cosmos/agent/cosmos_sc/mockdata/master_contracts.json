@@ -1,0 +1,29 @@
+{
+  "_note": "MOCK: банкны хүчин төгөлдөр мастер гэрээнүүд (журам 9.4.3). Зохиомол жишээ.",
+  "contracts": [
+    {
+      "id": "MC-2026-01",
+      "supplier": "Номин Оффис Сэпплай ХХК",
+      "aliases": ["Nomin Office Supply LLC", "Номин Оффис"],
+      "category": "Бичиг хэргийн хэрэгсэл",
+      "keywords": ["бичиг хэрэг", "цаас", "stationery", "paper"],
+      "valid_until": "2027-06-30"
+    },
+    {
+      "id": "MC-2026-02",
+      "supplier": "Цэвэр Орчин ХХК",
+      "aliases": ["Tsever Orchin LLC"],
+      "category": "Цэвэрлэгээний бодис, хэрэгсэл",
+      "keywords": ["цэвэрлэгээ", "ариутгал", "cleaning"],
+      "valid_until": "2027-01-31"
+    },
+    {
+      "id": "MC-2026-03",
+      "supplier": "Принт Солюшн ХХК",
+      "aliases": ["Print Solution LLC", "Принт Солюшн"],
+      "category": "Принтерийн хор, картриж",
+      "keywords": ["хор", "тонер", "toner", "картриж", "cartridge"],
+      "valid_until": "2027-03-31"
+    }
+  ]
+}

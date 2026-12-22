@@ -1,0 +1,771 @@
+{
+  "review": {
+    "verdict": "Одоогийн баримтаар тусгай нөхцөл батлагдахгүй: нотлох баримт нэмэх эсвэл Харьцуулалт аргаар явуулна.",
+    "fix": 1,
+    "check": 2,
+    "cards": [
+      {
+        "level": "fix",
+        "title": "Нийлүүлэгч ганцаараа гэдэг нотлогдоогүй",
+        "answer": "Албан бичигт NETSOL LLC-г эрх бүхий борлуулагчдын нэг гэж бичсэн; бусад борлуулагч ч нийлүүлж болно.",
+        "evidence": [
+          {
+            "file": "Sentrix_partner_letter_NETSOL.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261215-142956-55de\\evidence_Sentrix_partner_letter_NETSOL.pdf",
+            "page": 1,
+            "where": "1-р хуудас",
+            "text": "Products may also be supplied in the Territory by other authorised resellers.",
+            "mark": "other authorised",
+            "role": "Нотлох баримт"
+          }
+        ],
+        "compare": [
+          {
+            "label": "3.6, 2-р нөхцөл",
+            "need": "Цорын ганц эсвэл цөөн тооны эрх бүхий нийлүүлэгч",
+            "have": "Бусад эрх бүхий борлуулагч ч нийлүүлж болно"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Sentrix Networks Pte. Ltd.-ээс Монгол дахь эрх бүхий борлуулагчдын жагсаалттай албан бичиг авах. NETSOL LLC ганц эсвэл цөөн бол хавсаргаад дахин шалгуулна.",
+          "Эсвэл Харьцуулалт аргаар явуулах: 3 ба түүнээс дээш нийлүүлэгчээс санал авна (3.4)."
+        ],
+        "rule": {
+          "clause": "3.6",
+          "text": "Тусгай нөхцөл — доорх нөхцөлд нэг нийлүүлэгчээс; тендер, харьцуулалтыг аль болох илүүд үзнэ. Нотлох баримтыг шийдвэрийн хуудасны хавсралтаар хадгална."
+        },
+        "check": "classify_condition",
+        "code": "not_exclusive",
+        "id": "i1"
+      },
+      {
+        "level": "check",
+        "title": "Захиалгад ороогүй 1 мөр саналд байна",
+        "answer": "Sentrix FortiAnalyzer cloud subscription — 4,950,000₮. Хасвал нийт дүн 33,600,000₮ болно.",
+        "evidence": [
+          {
+            "file": "Tусгай ХА даалгавар.xlsx",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261215-142956-55de\\task_Tусгай ХА даалгавар.xlsx",
+            "page": null,
+            "where": "6-р мөр",
+            "sheet": "Тусгай нөхцөл",
+            "text": "Захиалгын зориулалт /Order purpose/ · Sentrix firewall 2 төхөөрөмжийн лицензийг сунгах",
+            "mark": "зориулалт",
+            "role": "Даалгавар"
+          },
+          {
+            "file": "Uniin sanal Нетсол.xlsx",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261215-142956-55de\\sanal_Uniin sanal Нетсол.xlsx",
+            "page": null,
+            "where": "11-р мөр",
+            "sheet": "Үнийн санал",
+            "text": "2 · Sentrix FortiAnalyzer cloud subscription · Log retention 1 year · лиценз · 1 · 4950000 · 4950000 · 12 сар · 5 хоног",
+            "mark": "Sentrix FortiAnalyzer cloud subscription",
+            "role": "Үнийн санал"
+          }
+        ],
+        "compare": [
+          {
+            "label": "Захиалга",
+            "need": "Sentrix firewall 2 төхөөрөмжийн лицензийг сунгах",
+            "have": "2. Sentrix FortiAnalyzer cloud subscription (4,950,000₮)"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Захиалагч нэгжээс (Г. Мөнхзул, Сүлжээний инженер) энэ мөр хэрэгтэй эсэхийг асуух.",
+          "Хэрэггүй бол нийлүүлэгчээр хасуулж шинэ санал авах."
+        ],
+        "rule": {
+          "clause": "5.3",
+          "text": "Батлагдсан төсвийн хүрээнд зүйлийн загвар, төрөл, хугацааг ГЗ эсвэл Санхүү хариуцсан захирлын зөвшөөрлөөр өөрчилж болно."
+        },
+        "check": "check_scope",
+        "code": "",
+        "id": "i2"
+      },
+      {
+        "level": "check",
+        "title": "Батлах эрх: журам, эрх шилжүүлэх матриц өөр",
+        "answer": "Агент матрицын дагуу Хариуцсан захирал-оор батлуулахаар бэлтгэсэн.",
+        "evidence": [],
+        "compare": [
+          {
+            "label": "Батлах",
+            "need": "Журам 4.2: Санхүү хариуцсан захирал",
+            "have": "Матриц: Хариуцсан захирал"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "ХА хянагч матриц (ГЗ-ын 4.1-ийн тушаал) хүчинтэй эсэхийг баталгаажуулах."
+        ],
+        "rule": {
+          "clause": "4.2",
+          "text": "Төсөвт тусгагдсан, батлагдсан худалдан авалтын шийдвэр гаргах эрх: Тусгай нөхцөл — Нэгжийн хариуцсан газрын захирал: ≤5,000,000₮; Санхүү хариуцсан захирал: 5,000,001–50,000,000₮; Гүйцэтгэх захирал: 4.5-аас бусад (>50 сая); ТУЗ: 4.5-д заасан"
+        },
+        "check": "check_approver_conflict",
+        "code": "",
+        "id": "i3"
+      }
+    ],
+    "notes": [
+      "AI шалгалт ажиллаагүй (API түлхүүр алга эсвэл буруу (ant auth login, эсвэл ANTHROPIC_API_KEY).) Дүгнэлтийг зөвхөн дүрмээр гаргасан."
+    ]
+  },
+  "agent": "cosmos-special-conditions",
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261215-142956-55de",
+  "started_at": "2026-12-15T14:30:08",
+  "finished_at": "2026-12-15T14:30:25",
+  "today": "2026-12-15",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_request",
+      "input_summary": "task_Tусгай ХА даалгавар.xlsx",
+      "output_summary": "Нэгж: Мэдээллийн технологи; зориулалт: Sentrix firewall 2 төхөөрөмжийн лицензийг сунгах; төсөв: 45000000.0",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "unit": "Мэдээллийн технологи",
+        "purpose": "Sentrix firewall 2 төхөөрөмжийн лицензийг сунгах",
+        "requested_items": [
+          "Sentrix төхөөрөмжийн firewall (2 ш)"
+        ],
+        "budget_amount": 45000000.0,
+        "budgeted": null,
+        "preparer": "Г. Мөнхзул, Сүлжээний инженер",
+        "budget_reviewer": "Ч. Дагвасүмбэрэл",
+        "procurement_reviewer": "Н. Цолмонгэрэл",
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261215-142956-55de\\task_Tусгай ХА даалгавар.xlsx",
+        "confirmed_matches": {}
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_quote",
+      "input_summary": "sanal_Uniin sanal Нетсол.xlsx",
+      "output_summary": "Нетсол ХХК, №, 2 мөр, нийт 38,550,000₮ (НӨАТ-тэй)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "supplier": "Нетсол ХХК",
+        "supplier_aliases": [
+          "Нетсол",
+          "NETSOL LLC",
+          "NETSOL"
+        ],
+        "number": "",
+        "quote_date": "2026-12-02",
+        "validity_days": 21,
+        "lines": [
+          {
+            "no": 1,
+            "name": "Sentrix FG-600F UTP bundle subscription 1 жил",
+            "spec": "IPS, AV, Web filtering, Sandbox\n24x7 support",
+            "qty": 2.0,
+            "unit_price": 16800000.0,
+            "total": 33600000.0,
+            "warranty": "12 сар",
+            "delivery": "5 хоног",
+            "unit": "лиценз"
+          },
+          {
+            "no": 2,
+            "name": "Sentrix FortiAnalyzer cloud subscription",
+            "spec": "Log retention 1 year",
+            "qty": 1.0,
+            "unit_price": 4950000.0,
+            "total": 4950000.0,
+            "warranty": "12 сар",
+            "delivery": "5 хоног",
+            "unit": "лиценз"
+          }
+        ],
+        "subtotal": 38550000.0,
+        "discount_pct": 0.0,
+        "discount_amount": 0.0,
+        "total": 38550000.0,
+        "vat_included": true,
+        "payment_terms": "50% урьдчилгаа, үлдэгдлийг лиценз идэвхжсэний дараа",
+        "signer": "",
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261215-142956-55de\\sanal_Uniin sanal Нетсол.xlsx"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_evidence",
+      "input_summary": "evidence_Sentrix_partner_letter_NETSOL.pdf",
+      "output_summary": "distributor_letter: Sentrix Networks Pte. Ltd. → NETSOL LLC, хүчинтэй 2027-05-03",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "kind": "distributor_letter",
+        "issuer": "Sentrix Networks Pte. Ltd.",
+        "issuer_is_manufacturer": true,
+        "beneficiary": "NETSOL LLC",
+        "territory": "Mongolia",
+        "product_categories": [
+          "Next-Generation Firewall",
+          "Security Subscription Services",
+          "Network Security Software",
+          "Secure SD-WAN"
+        ],
+        "issued": "2026-05-04",
+        "valid_until": "2027-05-03",
+        "exclusive": false,
+        "key_quotes": [
+          "NETSOL LLC (“Reseller”) is currently one of our authorised resellers for the Sentrix",
+          "wholly owned subsidiary of Sentrix Networks Inc.",
+          "valid until 3 May 2027 or the termination of the agreement,"
+        ],
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261215-142956-55de\\evidence_Sentrix_partner_letter_NETSOL.pdf",
+        "price_cap_pct": null,
+        "previous_amount": null,
+        "confirmed_products": {}
+      }
+    },
+    {
+      "step": 4,
+      "tool": "check_math",
+      "input_summary": "санал №",
+      "output_summary": "Үнийн саналын тооцоо зөв: 2 мөр, дүн 38,550,000₮, хөнгөлөлт 0%, нийт 38,550,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "findings": [
+          {
+            "check": "check_math",
+            "severity": "ok",
+            "message": "Үнийн саналын тооцоо зөв: 2 мөр, дүн 38,550,000₮, хөнгөлөлт 0%, нийт 38,550,000₮.",
+            "clause": "8.4",
+            "data": {
+              "subtotal": 38550000.0,
+              "total": 38550000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "check_validity",
+      "input_summary": "2026-12-02, 21 хоног",
+      "output_summary": "Үнийн санал 2026.12.23 хүртэл хүчинтэй (8 хоног үлдсэн).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "findings": [
+          {
+            "check": "check_validity",
+            "severity": "ok",
+            "message": "Үнийн санал 2026.12.23 хүртэл хүчинтэй (8 хоног үлдсэн).",
+            "clause": "8.4",
+            "data": {
+              "quote_date": "2026-12-02",
+              "expires": "2026-12-23"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "tool": "check_scope",
+      "input_summary": "Sentrix төхөөрөмжийн firewall (2 ш)",
+      "output_summary": "Захиалгад байхгүй нэмэлт 1 мөр (Sentrix FortiAnalyzer cloud subscription) нийт 4,950,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "5.3",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "findings": [
+          {
+            "check": "check_scope",
+            "severity": "ask",
+            "message": "Захиалгад байхгүй нэмэлт 1 мөр (Sentrix FortiAnalyzer cloud subscription) нийт 4,950,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+            "clause": "5.3",
+            "data": {
+              "matches": {
+                "Sentrix төхөөрөмжийн firewall (2 ш)": 1
+              },
+              "missing": [],
+              "extra_lines": [
+                2
+              ],
+              "extra_subtotal": 4950000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "tool": "check_budget",
+      "input_summary": "38,550,000₮",
+      "output_summary": "Төсөвт багтсан: 38,550,000₮ ≤ 45,000,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "4.3",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "findings": [
+          {
+            "check": "check_budget",
+            "severity": "ok",
+            "message": "Төсөвт багтсан: 38,550,000₮ ≤ 45,000,000₮.",
+            "clause": "4.3",
+            "data": {
+              "budget": 45000000.0,
+              "amount": 38550000.0,
+              "budget_line": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "tool": "method_by_amount",
+      "input_summary": "38,550,000₮",
+      "output_summary": "38,550,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+      "severity": "ok",
+      "decision": "Дүнгээр: Харьцуулалт",
+      "clause": "3.1",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "findings": [
+          {
+            "check": "method_by_amount",
+            "severity": "ok",
+            "message": "38,550,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+            "clause": "3.1",
+            "data": {
+              "method": "Харьцуулалт"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "tool": "check_master_contract",
+      "input_summary": "Нетсол ХХК / Sentrix төхөөрөмжийн firewall (2 ш)",
+      "output_summary": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.3",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "findings": [
+          {
+            "check": "check_master_contract",
+            "severity": "ok",
+            "message": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+            "clause": "9.4.3",
+            "data": {
+              "category": "Sentrix төхөөрөмжийн firewall (2 ш)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "tool": "classify_condition",
+      "input_summary": "1 нотлох баримт",
+      "output_summary": "Нөхцөл 2: Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол) (итгэл дунд)",
+      "severity": "ok",
+      "decision": "Тусгай нөхцөл",
+      "clause": "3.6",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "condition_no": 2,
+        "condition_name": "Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+        "confidence": "medium",
+        "reasons": [
+          "Албан бичгийг үйлдвэрлэгч Sentrix Networks Pte. Ltd. гаргасан.",
+          "Хамрах нутаг дэвсгэр: Mongolia.",
+          "Эрх авсан NETSOL LLC нь үнийн санал өгсөн Нетсол ХХК мөн.",
+          "Албан бичиг 2027.05.03 хүртэл хүчинтэй.",
+          "Sentrix FG-600F UTP bundle subscription 1 жил → \"Next-Generation Firewall\" ангилалд багтана.",
+          "Sentrix FortiAnalyzer cloud subscription → \"Network Security Software\" ангилалд багтах магадлалтай (тодруулах)."
+        ],
+        "gaps": [
+          "Албан бичиг онцгой эрх биш: үйлдвэрлэгч шууд эсвэл бусад эрх бүхий борлуулагчаар дамжуулан борлуулж болзошгүй. Монголд өөр эрх бүхий борлуулагч байхгүйг нотлох баримт авах, эсвэл 3.6-ийн дагуу Харьцуулалт аргаар явуулна уу."
+        ],
+        "fallback_method": null,
+        "details": [
+          {
+            "code": "not_exclusive",
+            "text": "Албан бичиг онцгой эрх биш: үйлдвэрлэгч шууд эсвэл бусад эрх бүхий борлуулагчаар дамжуулан борлуулж болзошгүй. Монголд өөр эрх бүхий борлуулагч байхгүйг нотлох баримт авах, эсвэл 3.6-ийн дагуу Харьцуулалт аргаар явуулна уу.",
+            "ev": 0,
+            "beneficiary": "NETSOL LLC",
+            "issuer": "Sentrix Networks Pte. Ltd."
+          }
+        ],
+        "rerun": false
+      }
+    },
+    {
+      "step": 11,
+      "tool": "ai_review",
+      "input_summary": "2 асуулт",
+      "output_summary": "AI шалгалт алгассан: API түлхүүр алга эсвэл буруу (ant auth login, эсвэл ANTHROPIC_API_KEY). Дүрмийн дүгнэлт хэвээр.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:08",
+      "data": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "schedule",
+            "text": "Is quote line 2 \"Sentrix FortiAnalyzer cloud subscription\" covered by the product schedule of E1? If yes, quote the schedule category.",
+            "docs": [
+              "E1",
+              "Q"
+            ],
+            "target": {
+              "ev": 0,
+              "line": "Sentrix FortiAnalyzer cloud subscription"
+            }
+          },
+          {
+            "id": "q2",
+            "kind": "exclusivity",
+            "text": "Does E1 say that NETSOL LLC is the only (exclusive or sole) authorised supplier in the territory, or that only a limited, named set of suppliers is authorised? Answer yes if so, no if it says other suppliers may also sell the products.",
+            "docs": [
+              "E1"
+            ],
+            "target": {
+              "ev": 0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 12,
+      "tool": "proof_gate",
+      "input_summary": "итгэл дунд",
+      "output_summary": "Итгэл дунд: 2-р нөхцөлийг нотлох баримт дутуу. Нотлох баримт нэмж хавсаргах, эсвэл Харьцуулалт аргаар явуулна уу.",
+      "severity": "flag",
+      "decision": "Зөвлөмж: Харьцуулалт",
+      "clause": "3.6, 3.7",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {}
+    },
+    {
+      "step": 13,
+      "tool": "draft_justification",
+      "input_summary": "нөхцөл 2",
+      "output_summary": "Мэдээллийн технологи нэгж Sentrix firewall 2 төхөөрөмжийн лицензийг сунгах зорилгоор Sentrix FG-600F UTP bundle subscription 1 жил болон дагалдах 1 зүйлийг Нетсол ХХК-аас худалдан авна. Үйлдвэрлэгч Sentrix Networks Pte. Ltd. 2026.05.04-ны албан бичгээр NETSOL LLC (Нетсол ХХК)-ийг Mongolia дахь алба…",
+      "severity": "ok",
+      "decision": "",
+      "clause": "3.6",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {}
+    },
+    {
+      "step": 14,
+      "tool": "build_sheet_lines",
+      "input_summary": "2 мөр",
+      "output_summary": "2 мөр; Дүн 35,045,454.55, НӨАТ 3,504,545.45, Нийт 38,550,000.00",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {}
+    },
+    {
+      "step": 15,
+      "tool": "check_contract_required",
+      "input_summary": "",
+      "output_summary": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж; 9.3.6 урьдчилгаа төлбөртэй).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.3",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "findings": [
+          {
+            "check": "check_contract_required",
+            "severity": "ok",
+            "message": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж; 9.3.6 урьдчилгаа төлбөртэй).",
+            "clause": "9.3",
+            "data": {
+              "required": true,
+              "subclauses": [
+                "9.3.3",
+                "9.3.5",
+                "9.3.6"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "tool": "lookup_approvers",
+      "input_summary": "38,550,000₮, Мэдээллийн технологи",
+      "output_summary": "1. Хариуцсан захирал (Батлах); 2. Газрын удирдлага (Хянах); 3. Хэлтсийн удирдлага (Санал оруулах); -. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Хянах); -. ХА-ын хэлтсийн захирал (Хянах); -. Захиалагч нэгжийн ажилтан (Бэлтгэх)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "approvers": [
+          {
+            "order": 1,
+            "role": "Хариуцсан захирал",
+            "action": "Батлах",
+            "sheet_row": "Баталсан",
+            "name": ""
+          },
+          {
+            "order": 2,
+            "role": "Газрын удирдлага",
+            "action": "Хянах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": 3,
+            "role": "Хэлтсийн удирдлага",
+            "action": "Санал оруулах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": null,
+            "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+            "action": "Хянах",
+            "sheet_row": "Төсөв хянасан",
+            "name": "Ч. Дагвасүмбэрэл"
+          },
+          {
+            "order": null,
+            "role": "ХА-ын хэлтсийн захирал",
+            "action": "Хянах",
+            "sheet_row": "ХА хянасан",
+            "name": "Н. Цолмонгэрэл"
+          },
+          {
+            "order": null,
+            "role": "Захиалагч нэгжийн ажилтан",
+            "action": "Бэлтгэх",
+            "sheet_row": "Бэлтгэсэн",
+            "name": "Г. Мөнхзул, Сүлжээний инженер"
+          }
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "tool": "check_approver_conflict",
+      "input_summary": "6 батлагч",
+      "output_summary": "Журмын 4.2-аар 38,550,000₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Хариуцсан захирал. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "4.2",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "findings": [
+          {
+            "check": "check_approver_conflict",
+            "severity": "ask",
+            "message": "Журмын 4.2-аар 38,550,000₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Хариуцсан захирал. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+            "clause": "4.2",
+            "data": {
+              "journal_role": "Санхүү хариуцсан захирал",
+              "matrix_roles": [
+                "Хариуцсан захирал"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "tool": "fill_sheet",
+      "input_summary": "task_Tусгай ХА даалгавар.xlsx",
+      "output_summary": "Хуудас бөглөгдлөө: C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\Тусгай_нөхцөл_шийдвэр_2026-12-15.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {}
+    },
+    {
+      "step": 19,
+      "tool": "checkpoint_1",
+      "input_summary": "Бэлтгэсэн ажилтан",
+      "output_summary": "Зөвшөөрсөн (auto-approved, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {}
+    },
+    {
+      "step": 20,
+      "tool": "checkpoint_2",
+      "input_summary": "ХА мэргэжилтэн",
+      "output_summary": "Зөвшөөрсөн (auto-approved, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {}
+    },
+    {
+      "step": 21,
+      "tool": "route_approval",
+      "input_summary": "1. Хариуцсан захирал",
+      "output_summary": "Батлах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "order": 1,
+        "role": "Хариуцсан захирал",
+        "action": "Батлах",
+        "sheet_row": "Баталсан",
+        "name": ""
+      }
+    },
+    {
+      "step": 22,
+      "tool": "route_approval",
+      "input_summary": "2. Газрын удирдлага",
+      "output_summary": "Хянах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "order": 2,
+        "role": "Газрын удирдлага",
+        "action": "Хянах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": ""
+      }
+    },
+    {
+      "step": 23,
+      "tool": "route_approval",
+      "input_summary": "3. Хэлтсийн удирдлага",
+      "output_summary": "Санал оруулах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "order": 3,
+        "role": "Хэлтсийн удирдлага",
+        "action": "Санал оруулах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": ""
+      }
+    },
+    {
+      "step": 24,
+      "tool": "route_approval",
+      "input_summary": "-. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Ч. Дагвасүмбэрэл)",
+      "output_summary": "Хянах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "order": null,
+        "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+        "action": "Хянах",
+        "sheet_row": "Төсөв хянасан",
+        "name": "Ч. Дагвасүмбэрэл"
+      }
+    },
+    {
+      "step": 25,
+      "tool": "route_approval",
+      "input_summary": "-. ХА-ын хэлтсийн захирал (Н. Цолмонгэрэл)",
+      "output_summary": "Хянах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "order": null,
+        "role": "ХА-ын хэлтсийн захирал",
+        "action": "Хянах",
+        "sheet_row": "ХА хянасан",
+        "name": "Н. Цолмонгэрэл"
+      }
+    },
+    {
+      "step": 26,
+      "tool": "route_approval",
+      "input_summary": "-. Захиалагч нэгжийн ажилтан (Г. Мөнхзул, Сүлжээний инженер)",
+      "output_summary": "Бэлтгэх: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {
+        "order": null,
+        "role": "Захиалагч нэгжийн ажилтан",
+        "action": "Бэлтгэх",
+        "sheet_row": "Бэлтгэсэн",
+        "name": "Г. Мөнхзул, Сүлжээний инженер"
+      }
+    },
+    {
+      "step": 27,
+      "tool": "archive",
+      "input_summary": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\archive",
+      "output_summary": "Архивлав: C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\archive\\ХА-2026-007_Нетсол_ХХК",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-15T14:30:25",
+      "data": {}
+    }
+  ],
+  "summary": {
+    "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+    "confidence": "medium",
+    "amount": 38550000.0,
+    "method": "Тусгай нөхцөл",
+    "flags": 1,
+    "asks": 3,
+    "outcome": "Батлагдсан (demo)"
+  },
+  "outputs": {
+    "sheet": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\Тусгай_нөхцөл_шийдвэр_2026-12-15.xlsx",
+    "archive": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\archive\\ХА-2026-007_Нетсол_ХХК"
+  }
+}

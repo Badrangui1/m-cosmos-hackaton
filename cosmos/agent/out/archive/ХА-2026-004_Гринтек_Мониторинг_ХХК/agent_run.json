@@ -1,0 +1,780 @@
+{
+  "review": {
+    "verdict": "Тусгай нөхцөл тогтсон. 2 зүйлийг доорх ишлэлээр нүдээр шалгахад хангалттай.",
+    "fix": 0,
+    "check": 2,
+    "cards": [
+      {
+        "level": "check",
+        "title": "Захиалгад ороогүй 2 мөр саналд байна",
+        "answer": "Нэвтрүүлэлт, сургалт (5 өдөр), Өгөгдөл шилжүүлэлт — 7,700,000₮. Хасвал нийт дүн 17,875,000₮ болно.",
+        "evidence": [
+          {
+            "file": "Tусгай ХА даалгавар.xlsx",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner\\Tусгай ХА даалгавар.xlsx",
+            "page": null,
+            "where": "6-р мөр",
+            "sheet": "Тусгай нөхцөл",
+            "text": "Захиалгын зориулалт /Order purpose/ · Ногоон зээлийн төслийн ESG monitoring software 1 лиценз авах",
+            "mark": "зориулалт",
+            "role": "Даалгавар"
+          },
+          {
+            "file": "Uniin sanal Гринтек Мониторинг.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner\\Uniin sanal Гринтек Мониторинг.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 2-р мөр",
+            "text": "2 Нэвтрүүлэлт, сургалт (5 өдөр) 3 сар Бэлэн 1 4,200,000.00 ₮ 4,200,000.00 ₮",
+            "mark": "Нэвтрүүлэлт, сургалт (5 өдөр)",
+            "role": "Үнийн санал"
+          },
+          {
+            "file": "Uniin sanal Гринтек Мониторинг.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner\\Uniin sanal Гринтек Мониторинг.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 3-р мөр",
+            "text": "3 Өгөгдөл шилжүүлэлт 3 сар Бэлэн 1 3,500,000.00 ₮ 3,500,000.00 ₮",
+            "mark": "Өгөгдөл шилжүүлэлт",
+            "role": "Үнийн санал"
+          }
+        ],
+        "compare": [
+          {
+            "label": "Захиалга",
+            "need": "Ногоон зээлийн төслийн ESG monitoring software 1 лиценз авах",
+            "have": "2. Нэвтрүүлэлт, сургалт (5 өдөр) (4,200,000₮); 3. Өгөгдөл шилжүүлэлт (3,500,000₮)"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Захиалагч нэгжээс (Ш. Уянга, Төслийн зохицуулагч) энэ мөр хэрэгтэй эсэхийг асуух.",
+          "Хэрэггүй бол нийлүүлэгчээр хасуулж шинэ санал авах."
+        ],
+        "rule": {
+          "clause": "5.3",
+          "text": "Батлагдсан төсвийн хүрээнд зүйлийн загвар, төрөл, хугацааг ГЗ эсвэл Санхүү хариуцсан захирлын зөвшөөрлөөр өөрчилж болно."
+        },
+        "check": "check_scope",
+        "code": "",
+        "id": "i1"
+      },
+      {
+        "level": "check",
+        "title": "Батлах эрх: журам, эрх шилжүүлэх матриц өөр",
+        "answer": "Агент матрицын дагуу Хариуцсан захирал-оор батлуулахаар бэлтгэсэн.",
+        "evidence": [],
+        "compare": [
+          {
+            "label": "Батлах",
+            "need": "Журам 4.2: Санхүү хариуцсан захирал",
+            "have": "Матриц: Хариуцсан захирал"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "ХА хянагч матриц (ГЗ-ын 4.1-ийн тушаал) хүчинтэй эсэхийг баталгаажуулах."
+        ],
+        "rule": {
+          "clause": "4.2",
+          "text": "Төсөвт тусгагдсан, батлагдсан худалдан авалтын шийдвэр гаргах эрх: Тусгай нөхцөл — Нэгжийн хариуцсан газрын захирал: ≤5,000,000₮; Санхүү хариуцсан захирал: 5,000,001–50,000,000₮; Гүйцэтгэх захирал: 4.5-аас бусад (>50 сая); ТУЗ: 4.5-д заасан"
+        },
+        "check": "check_approver_conflict",
+        "code": "",
+        "id": "i2"
+      }
+    ],
+    "notes": [],
+    "evidence": [
+      {
+        "file": "Project_owner_letter_GFF.pdf",
+        "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner\\Project_owner_letter_GFF.pdf",
+        "kind": "Төслийн захиалагчийн албан бичиг",
+        "used": true,
+        "detail": "Green Finance Fund → GreenTech Monitoring LLC, 2029.12.31 хүртэл",
+        "level": "ok",
+        "text": "Нөхцөл 5-ийг энэ баримтаар тогтоосон (итгэл өндөр)."
+      }
+    ]
+  },
+  "agent": "cosmos-special-conditions",
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner",
+  "started_at": "2026-12-16T10:10:57",
+  "finished_at": "2026-12-16T10:10:57",
+  "today": "2026-12-14",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_request",
+      "input_summary": "Tусгай ХА даалгавар.xlsx",
+      "output_summary": "Нэгж: Төслийн удирдлагын нэгж; зориулалт: Ногоон зээлийн төслийн ESG monitoring software 1 лиценз авах; төсөв: 30,000,000₮",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "unit": "Төслийн удирдлагын нэгж",
+        "purpose": "Ногоон зээлийн төслийн ESG monitoring software 1 лиценз авах",
+        "requested_items": [
+          "лиценз Ногоон зээлийн төслийн ESG monitoring software"
+        ],
+        "budget_amount": 30000000.0,
+        "budgeted": null,
+        "preparer": "Ш. Уянга, Төслийн зохицуулагч",
+        "budget_reviewer": "Ч. Дагвасүмбэрэл",
+        "procurement_reviewer": "Н. Цолмонгэрэл",
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner\\Tусгай ХА даалгавар.xlsx",
+        "confirmed_matches": {}
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_quote",
+      "input_summary": "Uniin sanal Гринтек Мониторинг.pdf",
+      "output_summary": "Гринтек Мониторинг ХХК, №GT-2026/58, 3 мөр, нийт 25,575,000₮ (НӨАТ-тэй)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "supplier": "Гринтек Мониторинг ХХК",
+        "supplier_aliases": [
+          "Гринтек Мониторинг",
+          "ГРИНТЕК МОНИТОРИНГ ХХК",
+          "GREENTECH LLC",
+          "GREENTECH"
+        ],
+        "number": "GT-2026/58",
+        "quote_date": "2026-12-07",
+        "validity_days": 60,
+        "lines": [
+          {
+            "no": 1,
+            "name": "GreenLens ESG monitoring software license",
+            "spec": "- Portfolio carbon accounting\n- IFC PS 1-8 checklist\n- Unlimited users",
+            "qty": 1.0,
+            "unit_price": 19800000.0,
+            "total": 19800000.0,
+            "warranty": "12 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 2,
+            "name": "Нэвтрүүлэлт, сургалт (5 өдөр)",
+            "spec": "",
+            "qty": 1.0,
+            "unit_price": 4200000.0,
+            "total": 4200000.0,
+            "warranty": "3 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 3,
+            "name": "Өгөгдөл шилжүүлэлт",
+            "spec": "",
+            "qty": 1.0,
+            "unit_price": 3500000.0,
+            "total": 3500000.0,
+            "warranty": "3 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          }
+        ],
+        "subtotal": 27500000.0,
+        "discount_pct": 7.0,
+        "discount_amount": 1925000.0,
+        "total": 25575000.0,
+        "vat_included": true,
+        "payment_terms": "Лиценз идэвхжсэний дараа 100%",
+        "signer": "Ё. Эрдэнэбилэг",
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner\\Uniin sanal Гринтек Мониторинг.pdf"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_evidence",
+      "input_summary": "Project_owner_letter_GFF.pdf",
+      "output_summary": "project_owner_letter: Green Finance Fund → GreenTech Monitoring LLC, хүчинтэй 2029-12-31",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "kind": "project_owner_letter",
+        "issuer": "Green Finance Fund",
+        "issuer_is_manufacturer": false,
+        "beneficiary": "GreenTech Monitoring LLC",
+        "territory": "Mongolia",
+        "product_categories": [],
+        "issued": "2026-11-03",
+        "valid_until": "2029-12-31",
+        "exclusive": true,
+        "key_quotes": [
+          "Letter of Requirement Date: 3 November 2026 Ref: GFF/MN/2026-114 To: M Bank JSC, Project Management Unit Re: Green",
+          "This requirement is valid for the duration of the Facility (until 31 December 2029)."
+        ],
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\10_esg_software_project_owner\\Project_owner_letter_GFF.pdf",
+        "price_cap_pct": null,
+        "previous_amount": null,
+        "confirmed_products": {},
+        "text_chars": 781
+      }
+    },
+    {
+      "step": 4,
+      "tool": "check_math",
+      "input_summary": "санал №GT-2026/58",
+      "output_summary": "Үнийн саналын тооцоо зөв: 3 мөр, дүн 27,500,000₮, хөнгөлөлт 7%, нийт 25,575,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "check_math",
+            "severity": "ok",
+            "message": "Үнийн саналын тооцоо зөв: 3 мөр, дүн 27,500,000₮, хөнгөлөлт 7%, нийт 25,575,000₮.",
+            "clause": "8.4",
+            "data": {
+              "subtotal": 27500000.0,
+              "total": 25575000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "check_validity",
+      "input_summary": "2026-12-07, 60 хоног",
+      "output_summary": "Үнийн санал 2027.02.05 хүртэл хүчинтэй (53 хоног үлдсэн).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "check_validity",
+            "severity": "ok",
+            "message": "Үнийн санал 2027.02.05 хүртэл хүчинтэй (53 хоног үлдсэн).",
+            "clause": "8.4",
+            "data": {
+              "quote_date": "2026-12-07",
+              "expires": "2027-02-05"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "tool": "check_scope",
+      "input_summary": "лиценз Ногоон зээлийн төслийн ESG monitoring software",
+      "output_summary": "Захиалгад байхгүй нэмэлт 2 мөр (Нэвтрүүлэлт, сургалт (5 өдөр), Өгөгдөл шилжүүлэлт) нийт 7,700,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "5.3",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "check_scope",
+            "severity": "ask",
+            "message": "Захиалгад байхгүй нэмэлт 2 мөр (Нэвтрүүлэлт, сургалт (5 өдөр), Өгөгдөл шилжүүлэлт) нийт 7,700,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+            "clause": "5.3",
+            "data": {
+              "matches": {
+                "лиценз Ногоон зээлийн төслийн ESG monitoring software": 1
+              },
+              "missing": [],
+              "extra_lines": [
+                2,
+                3
+              ],
+              "extra_subtotal": 7700000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "tool": "check_budget",
+      "input_summary": "25,575,000₮",
+      "output_summary": "Төсөвт багтсан: 25,575,000₮ ≤ 30,000,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "4.3",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "check_budget",
+            "severity": "ok",
+            "message": "Төсөвт багтсан: 25,575,000₮ ≤ 30,000,000₮.",
+            "clause": "4.3",
+            "data": {
+              "budget": 30000000.0,
+              "amount": 25575000.0,
+              "budget_line": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "tool": "method_by_amount",
+      "input_summary": "25,575,000₮",
+      "output_summary": "25,575,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+      "severity": "ok",
+      "decision": "Дүнгээр: Харьцуулалт",
+      "clause": "3.1",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "method_by_amount",
+            "severity": "ok",
+            "message": "25,575,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+            "clause": "3.1",
+            "data": {
+              "method": "Харьцуулалт"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "tool": "check_master_contract",
+      "input_summary": "Гринтек Мониторинг ХХК / лиценз Ногоон зээлийн төслийн ESG monitoring software",
+      "output_summary": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.3",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "check_master_contract",
+            "severity": "ok",
+            "message": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+            "clause": "9.4.3",
+            "data": {
+              "category": "лиценз Ногоон зээлийн төслийн ESG monitoring software"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "tool": "classify_condition",
+      "input_summary": "1 нотлох баримт",
+      "output_summary": "Нөхцөл 5: Төслийн захиалагчийн шаардлага (итгэл өндөр)",
+      "severity": "ok",
+      "decision": "Тусгай нөхцөл",
+      "clause": "3.6",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "condition_no": 5,
+        "condition_name": "Төслийн захиалагчийн шаардлага",
+        "confidence": "high",
+        "reasons": [
+          "Төслийн захиалагч Green Finance Fund нийлүүлэгчийг GreenTech Monitoring LLC гэж заасан."
+        ],
+        "gaps": [],
+        "fallback_method": null,
+        "details": [],
+        "evidence_index": 0,
+        "candidates": [
+          {
+            "ev": 0,
+            "condition_no": 5,
+            "confidence": "high",
+            "gaps": []
+          }
+        ],
+        "rerun": false
+      }
+    },
+    {
+      "step": 11,
+      "tool": "ai_review",
+      "input_summary": "0 асуулт",
+      "output_summary": "Дүрмээр бүгд шийдэгдсэн, AI дуудаагүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {}
+    },
+    {
+      "step": 12,
+      "tool": "draft_justification",
+      "input_summary": "нөхцөл 5",
+      "output_summary": "Төслийн удирдлагын нэгж нэгж Ногоон зээлийн төслийн ESG monitoring software 1 лиценз авах зорилгоор GreenLens ESG monitoring software license болон дагалдах 2 зүйлийг Гринтек Мониторинг ХХК-аас худалдан авна. Нотолгоо: Green Finance Fund 2026.11.03-ны албан бичиг. Иймд журмын 3.6-д заасан 5-р нөхцө…",
+      "severity": "ok",
+      "decision": "",
+      "clause": "3.6",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {}
+    },
+    {
+      "step": 13,
+      "tool": "build_sheet_lines",
+      "input_summary": "3 мөр",
+      "output_summary": "3 мөр; Дүн 23,250,000.00, НӨАТ 2,325,000.00, Нийт 25,575,000.00",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {}
+    },
+    {
+      "step": 14,
+      "tool": "price_history",
+      "input_summary": "3 мөр",
+      "output_summary": "Архивт ижил барааны өмнөх үнэ олдсонгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.4",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "price_history",
+            "severity": "ok",
+            "message": "Архивт ижил барааны өмнөх үнэ олдсонгүй.",
+            "clause": "9.4.4",
+            "data": {
+              "hits": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "tool": "check_contract_required",
+      "input_summary": "GT-2026/58",
+      "output_summary": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.3",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "check_contract_required",
+            "severity": "ok",
+            "message": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж).",
+            "clause": "9.3",
+            "data": {
+              "required": true,
+              "subclauses": [
+                "9.3.3",
+                "9.3.5"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "tool": "lookup_approvers",
+      "input_summary": "25,575,000₮, Төслийн удирдлагын нэгж",
+      "output_summary": "1. Хариуцсан захирал (Батлах); 2. Газрын удирдлага (Хянах); 3. Хэлтсийн удирдлага (Санал оруулах); -. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Хянах); -. ХА-ын хэлтсийн захирал (Хянах); -. Захиалагч нэгжийн ажилтан (Бэлтгэх)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "approvers": [
+          {
+            "order": 1,
+            "role": "Хариуцсан захирал",
+            "action": "Батлах",
+            "sheet_row": "Баталсан",
+            "name": ""
+          },
+          {
+            "order": 2,
+            "role": "Газрын удирдлага",
+            "action": "Хянах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": 3,
+            "role": "Хэлтсийн удирдлага",
+            "action": "Санал оруулах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": null,
+            "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+            "action": "Хянах",
+            "sheet_row": "Төсөв хянасан",
+            "name": "Ч. Дагвасүмбэрэл"
+          },
+          {
+            "order": null,
+            "role": "ХА-ын хэлтсийн захирал",
+            "action": "Хянах",
+            "sheet_row": "ХА хянасан",
+            "name": "Н. Цолмонгэрэл"
+          },
+          {
+            "order": null,
+            "role": "Захиалагч нэгжийн ажилтан",
+            "action": "Бэлтгэх",
+            "sheet_row": "Бэлтгэсэн",
+            "name": "Ш. Уянга, Төслийн зохицуулагч"
+          }
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "tool": "check_approver_conflict",
+      "input_summary": "6 батлагч",
+      "output_summary": "Журмын 4.2-аар 25,575,000₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Хариуцсан захирал. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "4.2",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "findings": [
+          {
+            "check": "check_approver_conflict",
+            "severity": "ask",
+            "message": "Журмын 4.2-аар 25,575,000₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Хариуцсан захирал. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+            "clause": "4.2",
+            "data": {
+              "journal_role": "Санхүү хариуцсан захирал",
+              "matrix_roles": [
+                "Хариуцсан захирал"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "tool": "gate",
+      "input_summary": "0 шийдэх зүйл",
+      "output_summary": "Шийдэх зүйл алга — батлалт руу илгээж болно.",
+      "severity": "ok",
+      "decision": "Батлалт руу илгээнэ",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "blockers": []
+      }
+    },
+    {
+      "step": 19,
+      "tool": "fill_sheet",
+      "input_summary": "загвар",
+      "output_summary": "Хуудас бөглөгдлөө: out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {}
+    },
+    {
+      "step": 20,
+      "tool": "checkpoint_1",
+      "input_summary": "Бэлтгэсэн ажилтан",
+      "output_summary": "Зөвшөөрсөн (auto, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {}
+    },
+    {
+      "step": 21,
+      "tool": "checkpoint_2",
+      "input_summary": "ХА мэргэжилтэн",
+      "output_summary": "Зөвшөөрсөн (auto, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {}
+    },
+    {
+      "step": 22,
+      "tool": "route_approval",
+      "input_summary": "1/4. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Ч. Дагвасүмбэрэл) — Хянах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "order": null,
+        "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+        "action": "Хянах",
+        "sheet_row": "Төсөв хянасан",
+        "name": "Ч. Дагвасүмбэрэл",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 23,
+      "tool": "route_approval",
+      "input_summary": "2/4. Хэлтсийн удирдлага — Санал оруулах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "order": 3,
+        "role": "Хэлтсийн удирдлага",
+        "action": "Санал оруулах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 24,
+      "tool": "route_approval",
+      "input_summary": "3/4. Газрын удирдлага — Хянах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "order": 2,
+        "role": "Газрын удирдлага",
+        "action": "Хянах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 25,
+      "tool": "route_approval",
+      "input_summary": "4/4. Хариуцсан захирал — Батлах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {
+        "order": 1,
+        "role": "Хариуцсан захирал",
+        "action": "Батлах",
+        "sheet_row": "Баталсан",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 26,
+      "tool": "fill_sheet",
+      "input_summary": "загвар",
+      "output_summary": "Хуудас бөглөгдлөө: out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:57",
+      "data": {}
+    }
+  ],
+  "summary": {
+    "condition": "5. Төслийн захиалагчийн шаардлага",
+    "confidence": "high",
+    "amount": 25575000.0,
+    "method": "Тусгай нөхцөл",
+    "flags": 0,
+    "asks": 2,
+    "blockers": [],
+    "approved": true,
+    "outcome": "Батлагдсан",
+    "judgement": ""
+  },
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Ш. Уянга, Төслийн зохицуулагч",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хариуцсан захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    }
+  ],
+  "outputs": {
+    "sheet": "out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "archive": null
+  }
+}

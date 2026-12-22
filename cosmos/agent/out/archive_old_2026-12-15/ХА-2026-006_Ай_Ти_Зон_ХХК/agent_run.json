@@ -1,0 +1,692 @@
+{
+  "agent": "cosmos-special-conditions",
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261214-191035-7f48",
+  "started_at": "2026-12-14T19:10:46",
+  "finished_at": "2026-12-14T19:10:47",
+  "today": "2026-12-14",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_request",
+      "input_summary": "task_261207 Tусгай ХА даалгавар.xlsx",
+      "output_summary": "Нэгж: Оффис менежмент; зориулалт: Canon printer 1 өнгөт 1 харыг авах; төсөв: None",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:46",
+      "data": {
+        "unit": "Оффис менежмент",
+        "purpose": "Canon printer 1 өнгөт 1 харыг авах",
+        "requested_items": [
+          "Canon өнгөт принтер",
+          "Canon хар принтер"
+        ],
+        "budget_amount": null,
+        "budgeted": null,
+        "preparer": "Б. Номин, Захиргааны ажилтан",
+        "budget_reviewer": "Ч. Дагвасүмбэрэл",
+        "procurement_reviewer": "Н. Цолмонгэрэл",
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261214-191035-7f48\\task_261207 Tусгай ХА даалгавар.xlsx"
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_quote",
+      "input_summary": "sanal_Uniin sanal Canon.pdf",
+      "output_summary": "Ай Ти Зон ХХК, №044660, 6 мөр, нийт 47,252,236₮ (НӨАТ-тэй)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:46",
+      "data": {
+        "supplier": "Ай Ти Зон ХХК",
+        "supplier_aliases": [
+          "Ай Ти Зон",
+          "АЙ ТИ ЗОН ХХК",
+          "ITZONE LLC",
+          "ITZONE"
+        ],
+        "number": "044660",
+        "quote_date": "2026-11-18",
+        "validity_days": 14,
+        "lines": [
+          {
+            "no": 1,
+            "name": "Canon imageFORCE C3130",
+            "spec": "- Functions: Print, Copy, Scan\n- Type: A3 Color Multifunction Copier\n- Print Resolution: Up to 4800 × 2400 dpi (OLED)\n- Duplex: Automatic 2-Sided Printing\n- Memory: 5GB RAM, 256GB SSD\n- Speed: 30 page pre minute\n- Paper Capacity: 1,200 Sheets\n- Display: 10.1\" Color LCD Touchscreen\n- Connectivity: USB, Ethernet (LAN)\n- Compatible DADF: SP-DADF F1\n- Consumables: NPG-1007L Toner & Drum\n- 2 years standart service\n- Delivery, installation included",
+            "qty": 1.0,
+            "unit_price": 23044900.0,
+            "total": 23044900.0,
+            "warranty": "12 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 2,
+            "name": "Canon imageRUNNER ADVANCE DX 4935i",
+            "spec": "- Functions: Print, Copy, Scan\n- Type: A3 Monochrome Multifunction Copier\n- Print Resolution: Up to 1,200 × 1,200 dpi\n- Print Speed: 35 pages per minute\n- Duplex: Automatic 2-sided printing\n- Memory & Storage: 3.5 GB RAM, 256 GB SSD\n- Paper Capacity: 1,200 sheets\n- Display: 10.1-inch LCD Touchscreen\n- Connectivity: USB, Ethernet (LAN)\n- Print Languages: UFR II, PCL\n- Document Feeder: DADF-BA1\n- Consumables: NPG-89 Toner, NPG-86 Drum\n- 2 years standart service\n- Delivery, installation included",
+            "qty": 1.0,
+            "unit_price": 21839900.0,
+            "total": 21839900.0,
+            "warranty": "12 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 3,
+            "name": "Canon Pedestal 59x69x25 /Хувилагчын модон суурь/",
+            "spec": "",
+            "qty": 2.0,
+            "unit_price": 145000.0,
+            "total": 290000.0,
+            "warranty": "1 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 4,
+            "name": "Software: Canon uniFLOW Cloud",
+            "spec": "License Type: Cloud-based Print Management\nSubscription Period: 12 Months\nLicensing: 1 License per Device\nQuantity: 1 Device\nPrice: 12-Month Subscription",
+            "qty": 2.0,
+            "unit_price": 2014800.0,
+            "total": 4029600.0,
+            "warranty": "12 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 5,
+            "name": "Micard reader /Ажлын үнэмлэх уншигч/",
+            "spec": "",
+            "qty": 2.0,
+            "unit_price": 1394000.0,
+            "total": 2788000.0,
+            "warranty": "1 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 6,
+            "name": "uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/",
+            "spec": "",
+            "qty": 2.0,
+            "unit_price": 550000.0,
+            "total": 1100000.0,
+            "warranty": "1 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          }
+        ],
+        "subtotal": 53092400.0,
+        "discount_pct": 11.0,
+        "discount_amount": 5840164.0,
+        "total": 47252236.0,
+        "vat_included": true,
+        "payment_terms": null,
+        "signer": "Г. Алтаншагай",
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261214-191035-7f48\\sanal_Uniin sanal Canon.pdf"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_evidence",
+      "input_summary": "evidence_Letter of Certification_ITZone (Canon).pdf",
+      "output_summary": "distributor_letter: Canon Singapore Pte. Ltd. → ITZONE LLC, хүчинтэй 2027-03-31",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:46",
+      "data": {
+        "kind": "distributor_letter",
+        "issuer": "Canon Singapore Pte. Ltd.",
+        "issuer_is_manufacturer": true,
+        "beneficiary": "ITZONE LLC",
+        "territory": "Mongolia",
+        "product_categories": [
+          "Single Function Inkjet Printer",
+          "Multifunction Inkjet Printer",
+          "Inkjet Printer Consumables",
+          "Mini Photo Printer Consumables",
+          "Scanner",
+          "Card/Label/Cable ID/Plate & Sheet Printer",
+          "Mini Projector",
+          "Presenter",
+          "Laser Beam Printer",
+          "Multifunction Laser Printer",
+          "Laser Fax Machine",
+          "SS Toner Cartridge Consumables",
+          "Digital Compact Camera",
+          "Compact Photo Printer",
+          "Compact Photo Printer Consumables",
+          "Mirrorless Camera",
+          "Digital SLR Camera",
+          "EF / RF Lenses",
+          "Binoculars",
+          "Digital Video Camcorder / Cinema Lenses",
+          "Multi-purpose Camera",
+          "Remote Camera",
+          "Business Multifunction Device/Copier",
+          "Document Reader/Scanner",
+          "Cheque Scanner",
+          "Surveillance Camera",
+          "Smart Workspace Solutions",
+          "Production Toner Cut Sheet System (imagePRESS series, iRA 8000 series, varioPrint DP Line & VarioPrint 6000 series)",
+          "Large Format Printer",
+          "Production Continuous Feed System",
+          "Production Inkjet Cut Sheet System",
+          "Paper"
+        ],
+        "issued": "2026-04-01",
+        "valid_until": "2027-03-31",
+        "exclusive": false,
+        "key_quotes": [
+          "ITZONE LLC (“Distributor”) is currently our appointed distributor of the Canon brand products",
+          "wholly owned subsidiary of Canon Inc.",
+          "valid until 31 March 2027 or the termination of the Distributorship,"
+        ],
+        "source_file": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261214-191035-7f48\\evidence_Letter of Certification_ITZone  (Canon).pdf"
+      }
+    },
+    {
+      "step": 4,
+      "tool": "check_math",
+      "input_summary": "санал №044660",
+      "output_summary": "Үнийн саналын тооцоо зөв: 6 мөр, дүн 53,092,400₮, хөнгөлөлт 11%, нийт 47,252,236₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "check_math",
+            "severity": "ok",
+            "message": "Үнийн саналын тооцоо зөв: 6 мөр, дүн 53,092,400₮, хөнгөлөлт 11%, нийт 47,252,236₮.",
+            "clause": "8.4",
+            "data": {
+              "subtotal": 53092400.0,
+              "total": 47252236.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "check_validity",
+      "input_summary": "2026-11-18, 14 хоног",
+      "output_summary": "Үнийн саналын хугацаа 2026.12.02-нд дууссан (12 хоногийн өмнө). Нийлүүлэгчээс шинэчилсэн үнийн санал авна уу.",
+      "severity": "flag",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "check_validity",
+            "severity": "flag",
+            "message": "Үнийн саналын хугацаа 2026.12.02-нд дууссан (12 хоногийн өмнө). Нийлүүлэгчээс шинэчилсэн үнийн санал авна уу.",
+            "clause": "8.4",
+            "data": {
+              "quote_date": "2026-11-18",
+              "expires": "2026-12-02",
+              "days_expired": 12
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "tool": "check_scope",
+      "input_summary": "Canon өнгөт принтер, Canon хар принтер",
+      "output_summary": "Захиалгад байхгүй нэмэлт 4 мөр (Canon Pedestal 59x69x25 /Хувилагчын модон суурь/, Software: Canon uniFLOW Cloud, Micard reader /Ажлын үнэмлэх уншигч/, uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/) нийт 8,207,600₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "5.3",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "check_scope",
+            "severity": "ask",
+            "message": "Захиалгад байхгүй нэмэлт 4 мөр (Canon Pedestal 59x69x25 /Хувилагчын модон суурь/, Software: Canon uniFLOW Cloud, Micard reader /Ажлын үнэмлэх уншигч/, uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/) нийт 8,207,600₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+            "clause": "5.3",
+            "data": {
+              "matches": {
+                "Canon өнгөт принтер": 1,
+                "Canon хар принтер": 2
+              },
+              "missing": [],
+              "extra_lines": [
+                3,
+                4,
+                5,
+                6
+              ],
+              "extra_subtotal": 8207600.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "tool": "check_budget",
+      "input_summary": "47,252,236₮",
+      "output_summary": "НИЙТ ТӨСӨВТ ДҮН хоосон, төсвийн мөр олдсонгүй. Төсөвгүй бол ТУЗ шийдвэрлэнэ (4.3), яаралтай бол ГЗ-ын урьдчилсан зөвшөөрөл шаардлагатай (7.2).",
+      "severity": "ask",
+      "decision": "",
+      "clause": "4.3",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "check_budget",
+            "severity": "ask",
+            "message": "НИЙТ ТӨСӨВТ ДҮН хоосон, төсвийн мөр олдсонгүй. Төсөвгүй бол ТУЗ шийдвэрлэнэ (4.3), яаралтай бол ГЗ-ын урьдчилсан зөвшөөрөл шаардлагатай (7.2).",
+            "clause": "4.3",
+            "data": {
+              "budget": null,
+              "amount": 47252236.0,
+              "budget_line": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "tool": "method_by_amount",
+      "input_summary": "47,252,236₮",
+      "output_summary": "47,252,236₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+      "severity": "ok",
+      "decision": "Дүнгээр: Харьцуулалт",
+      "clause": "3.1",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "method_by_amount",
+            "severity": "ok",
+            "message": "47,252,236₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+            "clause": "3.1",
+            "data": {
+              "method": "Харьцуулалт"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "tool": "check_master_contract",
+      "input_summary": "Ай Ти Зон ХХК / Canon өнгөт принтер",
+      "output_summary": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.3",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "check_master_contract",
+            "severity": "ok",
+            "message": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+            "clause": "9.4.3",
+            "data": {
+              "category": "Canon өнгөт принтер"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "tool": "classify_condition",
+      "input_summary": "1 нотлох баримт",
+      "output_summary": "Нөхцөл 2: Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол) (итгэл дунд)",
+      "severity": "ok",
+      "decision": "Тусгай нөхцөл",
+      "clause": "3.6",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "condition_no": 2,
+        "condition_name": "Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+        "confidence": "medium",
+        "reasons": [
+          "Албан бичгийг үйлдвэрлэгч Canon Singapore Pte. Ltd. гаргасан.",
+          "Хамрах нутаг дэвсгэр: Mongolia.",
+          "Эрх авсан ITZONE LLC нь үнийн санал өгсөн Ай Ти Зон ХХК мөн.",
+          "Албан бичиг 2027.03.31 хүртэл хүчинтэй.",
+          "Canon imageFORCE C3130 → \"Business Multifunction Device/Copier\" ангилалд багтана.",
+          "Canon imageRUNNER ADVANCE DX 4935i → \"Business Multifunction Device/Copier\" ангилалд багтана.",
+          "Canon Pedestal 59x69x25 /Хувилагчын модон суурь/ → \"Business Multifunction Device/Copier\" ангилалд багтана.",
+          "Software: Canon uniFLOW Cloud → \"Smart Workspace Solutions\" ангилалд багтах магадлалтай (тодруулах).",
+          "uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/ → \"Smart Workspace Solutions\" ангилалд багтах магадлалтай (тодруулах)."
+        ],
+        "gaps": [
+          "Албан бичиг онцгой эрх биш: үйлдвэрлэгч шууд эсвэл бусад эрх бүхий борлуулагчаар дамжуулан борлуулж болзошгүй. Монголд өөр эрх бүхий борлуулагч байхгүйг нотлох баримт авах, эсвэл 3.6-ийн дагуу Харьцуулалт аргаар явуулна уу.",
+          "Micard reader /Ажлын үнэмлэх уншигч/ албан бичгийн жагсаалтад шууд нэрлэгдээгүй (дагалдах)."
+        ],
+        "fallback_method": null
+      }
+    },
+    {
+      "step": 11,
+      "tool": "draft_justification",
+      "input_summary": "нөхцөл 2",
+      "output_summary": "Оффис менежмент нэгж Canon printer 1 өнгөт 1 харыг авах зорилгоор Canon imageFORCE C3130, Canon imageRUNNER ADVANCE DX 4935i болон дагалдах 4 зүйлийг Ай Ти Зон ХХК-аас худалдан авна. Үйлдвэрлэгч Canon Singapore Pte. Ltd. 2026.04.01-ны албан бичгээр ITZONE LLC (Ай Ти Зон ХХК)-ийг Mongolia дахь албан…",
+      "severity": "ok",
+      "decision": "",
+      "clause": "3.6",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {}
+    },
+    {
+      "step": 12,
+      "tool": "build_sheet_lines",
+      "input_summary": "6 мөр",
+      "output_summary": "6 мөр; Дүн 42,956,578.18, НӨАТ 4,295,657.82, Нийт 47,252,236.00",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {}
+    },
+    {
+      "step": 13,
+      "tool": "check_contract_required",
+      "input_summary": "044660",
+      "output_summary": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.1 машин, тоног төхөөрөмж; 9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж). Үнийн саналд төлбөрийн нөхцөл байхгүй тул нийлүүлэгчээс тодруулна уу (урьдчилгаа бол 9.3.6).",
+      "severity": "ask",
+      "decision": "",
+      "clause": "9.3",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "check_contract_required",
+            "severity": "ask",
+            "message": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.1 машин, тоног төхөөрөмж; 9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж). Үнийн саналд төлбөрийн нөхцөл байхгүй тул нийлүүлэгчээс тодруулна уу (урьдчилгаа бол 9.3.6).",
+            "clause": "9.3",
+            "data": {
+              "required": true,
+              "subclauses": [
+                "9.3.1",
+                "9.3.3",
+                "9.3.5"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 14,
+      "tool": "lookup_approvers",
+      "input_summary": "47,252,236₮, Оффис менежмент",
+      "output_summary": "1. Хариуцсан захирал (Батлах); 2. Газрын удирдлага (Хянах); 3. Хэлтсийн удирдлага (Санал оруулах); 1. ХН хариуцсан захирал (Батлах); -. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Хянах); -. ХА-ын хэлтсийн захирал (Хянах); -. Захиалагч нэгжийн ажилтан (Бэлтгэх)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "approvers": [
+          {
+            "order": 1,
+            "role": "Хариуцсан захирал",
+            "action": "Батлах",
+            "sheet_row": "Баталсан",
+            "name": ""
+          },
+          {
+            "order": 2,
+            "role": "Газрын удирдлага",
+            "action": "Хянах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": 3,
+            "role": "Хэлтсийн удирдлага",
+            "action": "Санал оруулах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": 1,
+            "role": "ХН хариуцсан захирал",
+            "action": "Батлах",
+            "sheet_row": "Баталсан",
+            "name": ""
+          },
+          {
+            "order": null,
+            "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+            "action": "Хянах",
+            "sheet_row": "Төсөв хянасан",
+            "name": "Ч. Дагвасүмбэрэл"
+          },
+          {
+            "order": null,
+            "role": "ХА-ын хэлтсийн захирал",
+            "action": "Хянах",
+            "sheet_row": "ХА хянасан",
+            "name": "Н. Цолмонгэрэл"
+          },
+          {
+            "order": null,
+            "role": "Захиалагч нэгжийн ажилтан",
+            "action": "Бэлтгэх",
+            "sheet_row": "Бэлтгэсэн",
+            "name": "Б. Номин, Захиргааны ажилтан"
+          }
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "tool": "check_approver_conflict",
+      "input_summary": "7 батлагч",
+      "output_summary": "Журмын 4.2-аар 47,252,236₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Хариуцсан захирал, ХН хариуцсан захирал. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+      "severity": "flag",
+      "decision": "",
+      "clause": "4.2",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "findings": [
+          {
+            "check": "check_approver_conflict",
+            "severity": "flag",
+            "message": "Журмын 4.2-аар 47,252,236₮ тусгай нөхцөлийг Санхүү хариуцсан захирал батална; эрх шилжүүлэх матрицад батлах нь: Хариуцсан захирал, ХН хариуцсан захирал. Матриц нь Гүйцэтгэх захирлын 4.1-ийн дагуу шилжүүлсэн эрх тул матрицыг баримталж байна — ХА хянагчаар баталгаажуулна уу.",
+            "clause": "4.2",
+            "data": {
+              "journal_role": "Санхүү хариуцсан захирал",
+              "matrix_roles": [
+                "Хариуцсан захирал",
+                "ХН хариуцсан захирал"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "tool": "fill_sheet",
+      "input_summary": "task_261207 Tусгай ХА даалгавар.xlsx",
+      "output_summary": "Хуудас бөглөгдлөө: C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {}
+    },
+    {
+      "step": 17,
+      "tool": "checkpoint_1",
+      "input_summary": "Бэлтгэсэн ажилтан",
+      "output_summary": "Зөвшөөрсөн (auto-approved, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {}
+    },
+    {
+      "step": 18,
+      "tool": "checkpoint_2",
+      "input_summary": "ХА мэргэжилтэн",
+      "output_summary": "Зөвшөөрсөн (auto-approved, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {}
+    },
+    {
+      "step": 19,
+      "tool": "route_approval",
+      "input_summary": "1. Хариуцсан захирал",
+      "output_summary": "Батлах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "order": 1,
+        "role": "Хариуцсан захирал",
+        "action": "Батлах",
+        "sheet_row": "Баталсан",
+        "name": ""
+      }
+    },
+    {
+      "step": 20,
+      "tool": "route_approval",
+      "input_summary": "1. ХН хариуцсан захирал",
+      "output_summary": "Батлах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "order": 1,
+        "role": "ХН хариуцсан захирал",
+        "action": "Батлах",
+        "sheet_row": "Баталсан",
+        "name": ""
+      }
+    },
+    {
+      "step": 21,
+      "tool": "route_approval",
+      "input_summary": "2. Газрын удирдлага",
+      "output_summary": "Хянах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "order": 2,
+        "role": "Газрын удирдлага",
+        "action": "Хянах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": ""
+      }
+    },
+    {
+      "step": 22,
+      "tool": "route_approval",
+      "input_summary": "3. Хэлтсийн удирдлага",
+      "output_summary": "Санал оруулах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "order": 3,
+        "role": "Хэлтсийн удирдлага",
+        "action": "Санал оруулах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": ""
+      }
+    },
+    {
+      "step": 23,
+      "tool": "route_approval",
+      "input_summary": "-. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Ч. Дагвасүмбэрэл)",
+      "output_summary": "Хянах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "order": null,
+        "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+        "action": "Хянах",
+        "sheet_row": "Төсөв хянасан",
+        "name": "Ч. Дагвасүмбэрэл"
+      }
+    },
+    {
+      "step": 24,
+      "tool": "route_approval",
+      "input_summary": "-. ХА-ын хэлтсийн захирал (Н. Цолмонгэрэл)",
+      "output_summary": "Хянах: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "order": null,
+        "role": "ХА-ын хэлтсийн захирал",
+        "action": "Хянах",
+        "sheet_row": "ХА хянасан",
+        "name": "Н. Цолмонгэрэл"
+      }
+    },
+    {
+      "step": 25,
+      "tool": "route_approval",
+      "input_summary": "-. Захиалагч нэгжийн ажилтан (Б. Номин, Захиргааны ажилтан)",
+      "output_summary": "Бэлтгэх: Батласан (simulated)",
+      "severity": "ok",
+      "decision": "Батласан (simulated)",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {
+        "order": null,
+        "role": "Захиалагч нэгжийн ажилтан",
+        "action": "Бэлтгэх",
+        "sheet_row": "Бэлтгэсэн",
+        "name": "Б. Номин, Захиргааны ажилтан"
+      }
+    },
+    {
+      "step": 26,
+      "tool": "archive",
+      "input_summary": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\archive",
+      "output_summary": "Архивлав: C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\archive\\ХА-2026-006_Ай_Ти_Зон_ХХК",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-14T19:10:47",
+      "data": {}
+    }
+  ],
+  "summary": {
+    "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+    "confidence": "medium",
+    "amount": 47252236.0,
+    "method": "Тусгай нөхцөл",
+    "flags": 2,
+    "asks": 3,
+    "outcome": "Батлагдсан (demo)"
+  },
+  "outputs": {
+    "sheet": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "archive": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\archive\\ХА-2026-006_Ай_Ти_Зон_ХХК"
+  }
+}

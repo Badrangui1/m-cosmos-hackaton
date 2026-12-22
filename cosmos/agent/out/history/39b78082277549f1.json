@@ -1,0 +1,76 @@
+{
+  "key": "39b78082277549f1",
+  "date": "2026-12-01",
+  "status": "switched",
+  "outcome": "Шилжүүлсэн: Харьцуулалт",
+  "unit": "Оффис менежмент",
+  "purpose": "Салбарт Canon принтер авах",
+  "requested_items": [
+    "Canon"
+  ],
+  "supplier": "Принтек ХХК",
+  "supplier_aliases": [
+    "Принтек",
+    "ПРИНТЕК ХХК",
+    "PRINTEK LLC",
+    "PRINTEK"
+  ],
+  "manufacturer": "Kyoden Document Solutions Pte. Ltd.",
+  "items": [
+    {
+      "name": "Kyoden TASKalfa 3554ci color multifunction copier",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 10450000.0,
+      "total": 20900000.0
+    },
+    {
+      "name": "Хувилагчийн суурь тавиур",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 180000.0,
+      "total": 360000.0
+    }
+  ],
+  "amount": 21260000.0,
+  "discount_pct": 0.0,
+  "condition_no": 2,
+  "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+  "confidence": "low",
+  "method": "Харьцуулалт",
+  "fallback": "Харьцуулалт",
+  "blockers": [
+    "Албан бичиг Монголыг хамраагүй",
+    "Үнийн саналын хугацаа 28 хоногийн өмнө дууссан",
+    "Захиалсан зүйл үнийн саналд алга"
+  ],
+  "checks": [],
+  "judgement": "",
+  "returned_by": {
+    "role": "Бэлтгэсэн ажилтан",
+    "comment": "Шилжүүлсэн: Харьцуулалт"
+  },
+  "approvals": [],
+  "archive_number": "",
+  "evidence": [
+    {
+      "kind": "exclusivity",
+      "issuer": "Kyoden Document Solutions Pte. Ltd.",
+      "beneficiary": "PRINTEK LLC",
+      "valid_until": "2027-01-19",
+      "exclusive": true,
+      "file": "evidence_Kyoden_letter_PRINTEK.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\agent\\out\\cases\\20261216-161156-1dfc",
+  "first_at": "2026-12-16T16:12:20",
+  "last_at": "2026-12-16T16:12:20",
+  "attempts": [
+    {
+      "at": "2026-12-16T16:12:20",
+      "outcome": "Шилжүүлсэн: Харьцуулалт",
+      "status": "switched"
+    }
+  ]
+}

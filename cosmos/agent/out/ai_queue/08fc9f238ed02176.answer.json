@@ -1,0 +1,20 @@
+﻿{
+    "answered":  "2026-12-15T18:56:59",
+    "by":  "Claude (Claude Code session)",
+    "answers":  [
+                    {
+                        "verdict":  "unclear",
+                        "quote":  "",
+                        "id":  "q1",
+                        "note":  "Жагсаалтад лог хадгалах/шинжилгээний үйлчилгээ шууд нэрлэгдээгүй; \u0027Security Subscription Services\u0027-д хамаарах эсэх тодорхойгүй.",
+                        "line":  0
+                    },
+                    {
+                        "verdict":  "no",
+                        "quote":  "Products may also be supplied in the Territory by other authorised resellers.",
+                        "id":  "q2",
+                        "note":  "Албан бичигт бусад эрх бүхий борлуулагч ч нийлүүлж болно гэж шууд заасан.",
+                        "line":  0
+                    }
+                ]
+}

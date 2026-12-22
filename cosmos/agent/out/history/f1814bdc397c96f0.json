@@ -1,0 +1,144 @@
+{
+  "key": "f1814bdc397c96f0",
+  "date": "2026-12-14",
+  "status": "approved",
+  "outcome": "Батлагдсан",
+  "unit": "Мэдээллийн технологи",
+  "purpose": "Vantor server 2 серверийг авах",
+  "requested_items": [
+    "Vantor сервер server (2 ш)"
+  ],
+  "supplier": "Эм Дата ХХК",
+  "supplier_aliases": [
+    "Эм Дата",
+    "ЭМ ДАТА ХХК",
+    "MDATA LLC",
+    "MDATA"
+  ],
+  "manufacturer": "Vantor Systems Singapore Pte. Ltd.",
+  "items": [
+    {
+      "name": "Vantor PowerNode R750 server /2x Xeon Gold, 512GB RAM/",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 76500000.0,
+      "total": 153000000.0
+    },
+    {
+      "name": "Rack суурилуулалт, тохиргоо",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 1850000.0,
+      "total": 3700000.0
+    },
+    {
+      "name": "Vantor OpenManage Enterprise license",
+      "qty": 2.0,
+      "unit": "ш",
+      "unit_price": 2400000.0,
+      "total": 4800000.0
+    }
+  ],
+  "amount": 155040000.0,
+  "discount_pct": 4.0,
+  "condition_no": 2,
+  "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+  "confidence": "high",
+  "method": "Тусгай нөхцөл",
+  "fallback": null,
+  "blockers": [],
+  "checks": [
+    "Дагалдах бараа албан бичгийн жагсаалтад шууд нэрлэгдээгүй",
+    "Захиалгад ороогүй 2 мөр саналд байна"
+  ],
+  "judgement": "",
+  "returned_by": null,
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Т. Билгүүн, Системийн инженер",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Хариуцсан захирал",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Гүйцэтгэх захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    },
+    {
+      "role": "Дэд захирал (Гүйцэтгэх захирлыг орлох үед)",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:41"
+    }
+  ],
+  "archive_number": "ХА-2026-002",
+  "evidence": [
+    {
+      "kind": "exclusivity",
+      "issuer": "Vantor Systems Singapore Pte. Ltd.",
+      "beneficiary": "MDATA LLC",
+      "valid_until": "2027-02-09",
+      "exclusive": true,
+      "file": "Vantor_certification_MDATA.pdf",
+      "used": true
+    }
+  ],
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor",
+  "first_at": "2026-12-16T10:41:20",
+  "last_at": "2026-12-16T10:41:20",
+  "attempts": [
+    {
+      "at": "2026-12-16T10:41:20",
+      "outcome": "Батлагдсан",
+      "status": "approved"
+    }
+  ]
+}

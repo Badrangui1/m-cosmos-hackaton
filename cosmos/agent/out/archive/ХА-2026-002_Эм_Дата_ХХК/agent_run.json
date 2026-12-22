@@ -1,0 +1,921 @@
+{
+  "review": {
+    "verdict": "Тусгай нөхцөл тогтсон. 2 зүйлийг доорх ишлэлээр нүдээр шалгахад хангалттай.",
+    "fix": 0,
+    "check": 2,
+    "cards": [
+      {
+        "level": "check",
+        "title": "Дагалдах бараа албан бичгийн жагсаалтад шууд нэрлэгдээгүй",
+        "answer": "Rack суурилуулалт, тохиргоо албан бичгийн жагсаалтад шууд нэрлэгдээгүй (дагалдах).",
+        "evidence": [
+          {
+            "file": "Uniin sanal Эм Дата.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Uniin sanal Эм Дата.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 2-р мөр",
+            "text": "2 Rack суурилуулалт, тохиргоо 3 сар Бэлэн 2 1,850,000.00 ₮ 3,700,000.00 ₮",
+            "mark": "Rack суурилуулалт, тохиргоо",
+            "role": "Үнийн санал"
+          },
+          {
+            "file": "Vantor_certification_MDATA.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Vantor_certification_MDATA.pdf",
+            "page": 1,
+            "where": "1-р хуудас",
+            "text": "We certify that MDATA LLC (“Distributor”) is currently our sole and exclusive distributor of the Vantor brand products listed in the Schedule to this letter (“Products”) in the Territory pursuant to a distributorship agreement between Vantor and Distributor.",
+            "mark": "Schedule",
+            "role": "Нотлох баримт"
+          }
+        ],
+        "compare": [
+          {
+            "label": "2-р мөр",
+            "need": "Rack суурилуулалт, тохиргоо",
+            "have": "Жагсаалт: Rack Server; Tower Server; Storage Array; Server Management Software; Networking Switch"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Дагалдах бараа гэж үзэж болох эсэхийг ХА мэргэжилтэн шийдэх."
+        ],
+        "rule": {
+          "clause": "3.6",
+          "text": "Тусгай нөхцөл — доорх нөхцөлд нэг нийлүүлэгчээс; тендер, харьцуулалтыг аль болох илүүд үзнэ. Нотлох баримтыг шийдвэрийн хуудасны хавсралтаар хадгална."
+        },
+        "check": "classify_condition",
+        "code": "product_unlisted",
+        "id": "i1"
+      },
+      {
+        "level": "check",
+        "title": "Захиалгад ороогүй 2 мөр саналд байна",
+        "answer": "Rack суурилуулалт, тохиргоо, Vantor OpenManage Enterprise license — 8,500,000₮. Хасвал нийт дүн 146,540,000₮ болно.",
+        "evidence": [
+          {
+            "file": "Tусгай ХА даалгавар.xlsx",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Tусгай ХА даалгавар.xlsx",
+            "page": null,
+            "where": "6-р мөр",
+            "sheet": "Тусгай нөхцөл",
+            "text": "Захиалгын зориулалт /Order purpose/ · Vantor server 2 серверийг авах",
+            "mark": "зориулалт",
+            "role": "Даалгавар"
+          },
+          {
+            "file": "Uniin sanal Эм Дата.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Uniin sanal Эм Дата.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 2-р мөр",
+            "text": "2 Rack суурилуулалт, тохиргоо 3 сар Бэлэн 2 1,850,000.00 ₮ 3,700,000.00 ₮",
+            "mark": "Rack суурилуулалт, тохиргоо",
+            "role": "Үнийн санал"
+          },
+          {
+            "file": "Uniin sanal Эм Дата.pdf",
+            "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Uniin sanal Эм Дата.pdf",
+            "page": 1,
+            "where": "1-р хуудас, 3-р мөр",
+            "text": "3 Vantor OpenManage Enterprise license 12 сар Бэлэн 2 2,400,000.00 ₮ 4,800,000.00 ₮",
+            "mark": "Vantor OpenManage Enterprise license",
+            "role": "Үнийн санал"
+          }
+        ],
+        "compare": [
+          {
+            "label": "Захиалга",
+            "need": "Vantor server 2 серверийг авах",
+            "have": "2. Rack суурилуулалт, тохиргоо (3,700,000₮); 3. Vantor OpenManage Enterprise license (4,800,000₮)"
+          }
+        ],
+        "columns": [
+          "Шаардлага",
+          "Баримтад"
+        ],
+        "actions": [
+          "Захиалагч нэгжээс (Т. Билгүүн, Системийн инженер) энэ мөр хэрэгтэй эсэхийг асуух.",
+          "Хэрэггүй бол нийлүүлэгчээр хасуулж шинэ санал авах."
+        ],
+        "rule": {
+          "clause": "5.3",
+          "text": "Батлагдсан төсвийн хүрээнд зүйлийн загвар, төрөл, хугацааг ГЗ эсвэл Санхүү хариуцсан захирлын зөвшөөрлөөр өөрчилж болно."
+        },
+        "check": "check_scope",
+        "code": "",
+        "id": "i2"
+      }
+    ],
+    "notes": [
+      "AI шалгалт ажиллаагүй (COSMOS_AI=0: AI шалгалт унтраалттай.) Дүгнэлтийг зөвхөн дүрмээр гаргасан."
+    ],
+    "evidence": [
+      {
+        "file": "Vantor_certification_MDATA.pdf",
+        "path": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Vantor_certification_MDATA.pdf",
+        "kind": "Онцгой эрхийн албан бичиг",
+        "used": true,
+        "detail": "Vantor Systems Singapore Pte. Ltd. → MDATA LLC, 2027.02.09 хүртэл",
+        "level": "ok",
+        "text": "Нөхцөл 2-ийг энэ баримтаар тогтоосон (итгэл өндөр)."
+      }
+    ]
+  },
+  "agent": "cosmos-special-conditions",
+  "case": "C:\\Users\\sansar.ch\\Downloads\\COSMOS\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor",
+  "started_at": "2026-12-16T10:10:52",
+  "finished_at": "2026-12-16T10:10:52",
+  "today": "2026-12-14",
+  "steps": [
+    {
+      "step": 1,
+      "tool": "get_request",
+      "input_summary": "Tусгай ХА даалгавар.xlsx",
+      "output_summary": "Нэгж: Мэдээллийн технологи; зориулалт: Vantor server 2 серверийг авах; төсөв: 180,000,000₮",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "unit": "Мэдээллийн технологи",
+        "purpose": "Vantor server 2 серверийг авах",
+        "requested_items": [
+          "Vantor сервер server (2 ш)"
+        ],
+        "budget_amount": 180000000.0,
+        "budgeted": null,
+        "preparer": "Т. Билгүүн, Системийн инженер",
+        "budget_reviewer": "Ч. Дагвасүмбэрэл",
+        "procurement_reviewer": "Н. Цолмонгэрэл",
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Tусгай ХА даалгавар.xlsx",
+        "confirmed_matches": {}
+      }
+    },
+    {
+      "step": 2,
+      "tool": "read_quote",
+      "input_summary": "Uniin sanal Эм Дата.pdf",
+      "output_summary": "Эм Дата ХХК, №MD-2026-1187, 3 мөр, нийт 155,040,000₮ (НӨАТ-тэй)",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "supplier": "Эм Дата ХХК",
+        "supplier_aliases": [
+          "Эм Дата",
+          "ЭМ ДАТА ХХК",
+          "MDATA LLC",
+          "MDATA"
+        ],
+        "number": "MD-2026-1187",
+        "quote_date": "2026-12-08",
+        "validity_days": 30,
+        "lines": [
+          {
+            "no": 1,
+            "name": "Vantor PowerNode R750 server /2x Xeon Gold, 512GB RAM/",
+            "spec": "",
+            "qty": 2.0,
+            "unit_price": 76500000.0,
+            "total": 153000000.0,
+            "warranty": "36 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 2,
+            "name": "Rack суурилуулалт, тохиргоо",
+            "spec": "",
+            "qty": 2.0,
+            "unit_price": 1850000.0,
+            "total": 3700000.0,
+            "warranty": "3 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          },
+          {
+            "no": 3,
+            "name": "Vantor OpenManage Enterprise license",
+            "spec": "",
+            "qty": 2.0,
+            "unit_price": 2400000.0,
+            "total": 4800000.0,
+            "warranty": "12 сар",
+            "delivery": "Бэлэн",
+            "unit": "ш"
+          }
+        ],
+        "subtotal": 161500000.0,
+        "discount_pct": 4.0,
+        "discount_amount": 6460000.0,
+        "total": 155040000.0,
+        "vat_included": true,
+        "payment_terms": "Нийлүүлж, суурилуулсны дараа 100%",
+        "signer": "Д. Энхжин",
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Uniin sanal Эм Дата.pdf"
+      }
+    },
+    {
+      "step": 3,
+      "tool": "read_evidence",
+      "input_summary": "Vantor_certification_MDATA.pdf",
+      "output_summary": "exclusivity: Vantor Systems Singapore Pte. Ltd. → MDATA LLC, хүчинтэй 2027-02-09",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "kind": "exclusivity",
+        "issuer": "Vantor Systems Singapore Pte. Ltd.",
+        "issuer_is_manufacturer": true,
+        "beneficiary": "MDATA LLC",
+        "territory": "Mongolia",
+        "product_categories": [
+          "Rack Server",
+          "Tower Server",
+          "Storage Array",
+          "Server Management Software",
+          "Networking Switch"
+        ],
+        "issued": "2026-02-10",
+        "valid_until": "2027-02-09",
+        "exclusive": true,
+        "key_quotes": [
+          "MDATA LLC (“Distributor”) is currently our sole and exclusive distributor of the Vantor",
+          "wholly owned subsidiary of Vantor Systems Inc.",
+          "valid until 9 February 2027 or the termination of the agreement,"
+        ],
+        "source_file": "..\\mock_cases\\Тусгай нөхцөл\\01_server_exclusive_distributor\\Vantor_certification_MDATA.pdf",
+        "price_cap_pct": null,
+        "previous_amount": null,
+        "confirmed_products": {},
+        "text_chars": 1074
+      }
+    },
+    {
+      "step": 4,
+      "tool": "check_math",
+      "input_summary": "санал №MD-2026-1187",
+      "output_summary": "Үнийн саналын тооцоо зөв: 3 мөр, дүн 161,500,000₮, хөнгөлөлт 4%, нийт 155,040,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "check_math",
+            "severity": "ok",
+            "message": "Үнийн саналын тооцоо зөв: 3 мөр, дүн 161,500,000₮, хөнгөлөлт 4%, нийт 155,040,000₮.",
+            "clause": "8.4",
+            "data": {
+              "subtotal": 161500000.0,
+              "total": 155040000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 5,
+      "tool": "check_validity",
+      "input_summary": "2026-12-08, 30 хоног",
+      "output_summary": "Үнийн санал 2027.01.07 хүртэл хүчинтэй (24 хоног үлдсэн).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "8.4",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "check_validity",
+            "severity": "ok",
+            "message": "Үнийн санал 2027.01.07 хүртэл хүчинтэй (24 хоног үлдсэн).",
+            "clause": "8.4",
+            "data": {
+              "quote_date": "2026-12-08",
+              "expires": "2027-01-07"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 6,
+      "tool": "check_scope",
+      "input_summary": "Vantor сервер server (2 ш)",
+      "output_summary": "Захиалгад байхгүй нэмэлт 2 мөр (Rack суурилуулалт, тохиргоо, Vantor OpenManage Enterprise license) нийт 8,500,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "5.3",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "check_scope",
+            "severity": "ask",
+            "message": "Захиалгад байхгүй нэмэлт 2 мөр (Rack суурилуулалт, тохиргоо, Vantor OpenManage Enterprise license) нийт 8,500,000₮ (хөнгөлөлтөөс өмнө). Захиалагч нэгжээр баталгаажуулна уу.",
+            "clause": "5.3",
+            "data": {
+              "matches": {
+                "Vantor сервер server (2 ш)": 1
+              },
+              "missing": [],
+              "extra_lines": [
+                2,
+                3
+              ],
+              "extra_subtotal": 8500000.0
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 7,
+      "tool": "check_budget",
+      "input_summary": "155,040,000₮",
+      "output_summary": "Төсөвт багтсан: 155,040,000₮ ≤ 180,000,000₮.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "4.3",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "check_budget",
+            "severity": "ok",
+            "message": "Төсөвт багтсан: 155,040,000₮ ≤ 180,000,000₮.",
+            "clause": "4.3",
+            "data": {
+              "budget": 180000000.0,
+              "amount": 155040000.0,
+              "budget_line": null
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 8,
+      "tool": "method_by_amount",
+      "input_summary": "155,040,000₮",
+      "output_summary": "155,040,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+      "severity": "ok",
+      "decision": "Дүнгээр: Харьцуулалт",
+      "clause": "3.1",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "method_by_amount",
+            "severity": "ok",
+            "message": "155,040,000₮ дүнгээр үндсэн арга нь Харьцуулалт. Тусгай нөхцөлөөр авахын тулд 3.6-д заасан нөхцөлийг нотолж, баримтыг хавсаргана (3.7).",
+            "clause": "3.1",
+            "data": {
+              "method": "Харьцуулалт"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 9,
+      "tool": "check_master_contract",
+      "input_summary": "Эм Дата ХХК / Vantor сервер server (2 ш)",
+      "output_summary": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.3",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "check_master_contract",
+            "severity": "ok",
+            "message": "Энэ ангилалд мастер гэрээ байхгүй, 9.4.3 саад болохгүй.",
+            "clause": "9.4.3",
+            "data": {
+              "category": "Vantor сервер server (2 ш)"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 10,
+      "tool": "classify_condition",
+      "input_summary": "1 нотлох баримт",
+      "output_summary": "Нөхцөл 2: Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол) (итгэл өндөр)",
+      "severity": "ok",
+      "decision": "Тусгай нөхцөл",
+      "clause": "3.6",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "condition_no": 2,
+        "condition_name": "Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+        "confidence": "high",
+        "reasons": [
+          "Албан бичгийг үйлдвэрлэгч Vantor Systems Singapore Pte. Ltd. гаргасан.",
+          "Хамрах нутаг дэвсгэр: Mongolia.",
+          "Эрх авсан MDATA LLC нь үнийн санал өгсөн Эм Дата ХХК мөн.",
+          "Албан бичиг 2027.02.09 хүртэл хүчинтэй.",
+          "Vantor PowerNode R750 server /2x Xeon Gold, 512GB RAM/ → \"Rack Server\" ангилалд багтана.",
+          "Vantor OpenManage Enterprise license → \"Server Management Software\" ангилалд багтах магадлалтай (тодруулах).",
+          "Албан бичигт онцгой (цор ганц) эрх гэж заасан."
+        ],
+        "gaps": [
+          "Rack суурилуулалт, тохиргоо албан бичгийн жагсаалтад шууд нэрлэгдээгүй (дагалдах)."
+        ],
+        "fallback_method": null,
+        "details": [
+          {
+            "code": "product_unlisted",
+            "text": "Rack суурилуулалт, тохиргоо албан бичгийн жагсаалтад шууд нэрлэгдээгүй (дагалдах).",
+            "ev": 0,
+            "line": 2,
+            "product": "Rack суурилуулалт, тохиргоо",
+            "schedule": [
+              "Rack Server",
+              "Tower Server",
+              "Storage Array",
+              "Server Management Software",
+              "Networking Switch"
+            ]
+          }
+        ],
+        "evidence_index": 0,
+        "candidates": [
+          {
+            "ev": 0,
+            "condition_no": 2,
+            "confidence": "high",
+            "gaps": [
+              "product_unlisted"
+            ]
+          }
+        ],
+        "rerun": false
+      }
+    },
+    {
+      "step": 11,
+      "tool": "ai_review",
+      "input_summary": "1 асуулт",
+      "output_summary": "AI шалгалт алгассан: COSMOS_AI=0: AI шалгалт унтраалттай. Дүрмийн дүгнэлт хэвээр.",
+      "severity": "ask",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "questions": [
+          {
+            "id": "q1",
+            "kind": "schedule",
+            "text": "Is quote line 3 \"Vantor OpenManage Enterprise license\" covered by the product schedule of E1? If yes, quote the schedule category.",
+            "docs": [
+              "E1",
+              "Q"
+            ],
+            "target": {
+              "ev": 0,
+              "line": "Vantor OpenManage Enterprise license"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 12,
+      "tool": "draft_justification",
+      "input_summary": "нөхцөл 2",
+      "output_summary": "Мэдээллийн технологи нэгж Vantor server 2 серверийг авах зорилгоор Vantor PowerNode R750 server /2x Xeon Gold, 512GB RAM/ болон дагалдах 2 зүйлийг Эм Дата ХХК-аас худалдан авна. Үйлдвэрлэгч Vantor Systems Singapore Pte. Ltd. 2026.02.10-ны албан бичгээр MDATA LLC (Эм Дата ХХК)-ийг Mongolia дахь цоры…",
+      "severity": "ok",
+      "decision": "",
+      "clause": "3.6",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {}
+    },
+    {
+      "step": 13,
+      "tool": "build_sheet_lines",
+      "input_summary": "3 мөр",
+      "output_summary": "3 мөр; Дүн 140,945,454.55, НӨАТ 14,094,545.45, Нийт 155,040,000.00",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {}
+    },
+    {
+      "step": 14,
+      "tool": "price_history",
+      "input_summary": "3 мөр",
+      "output_summary": "Архивт ижил барааны өмнөх үнэ олдсонгүй.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.4.4",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "price_history",
+            "severity": "ok",
+            "message": "Архивт ижил барааны өмнөх үнэ олдсонгүй.",
+            "clause": "9.4.4",
+            "data": {
+              "hits": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 15,
+      "tool": "check_contract_required",
+      "input_summary": "MD-2026-1187",
+      "output_summary": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.1 машин, тоног төхөөрөмж; 9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж).",
+      "severity": "ok",
+      "decision": "",
+      "clause": "9.3",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "check_contract_required",
+            "severity": "ok",
+            "message": "Бичгээр гэрээ байгуулах шаардлагатай (9.3.1 машин, тоног төхөөрөмж; 9.3.3 баталгаат хугацаатай бараа; 9.3.5 программ хангамж).",
+            "clause": "9.3",
+            "data": {
+              "required": true,
+              "subclauses": [
+                "9.3.1",
+                "9.3.3",
+                "9.3.5"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 16,
+      "tool": "lookup_approvers",
+      "input_summary": "155,040,000₮, Мэдээллийн технологи",
+      "output_summary": "1. Гүйцэтгэх захирал (Батлах); 1. Дэд захирал (Гүйцэтгэх захирлыг орлох үед) (Батлах); 2. Хариуцсан захирал (Хянах); 2. Газрын удирдлага (Хянах); 3. Хэлтсийн удирдлага (Санал оруулах); -. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Хянах); -. ХА-ын хэлтсийн захирал (Хянах); -. Захи…",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "approvers": [
+          {
+            "order": 1,
+            "role": "Гүйцэтгэх захирал",
+            "action": "Батлах",
+            "sheet_row": "Баталсан",
+            "name": ""
+          },
+          {
+            "order": 1,
+            "role": "Дэд захирал (Гүйцэтгэх захирлыг орлох үед)",
+            "action": "Батлах",
+            "sheet_row": "Баталсан",
+            "name": ""
+          },
+          {
+            "order": 2,
+            "role": "Хариуцсан захирал",
+            "action": "Хянах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": 2,
+            "role": "Газрын удирдлага",
+            "action": "Хянах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": 3,
+            "role": "Хэлтсийн удирдлага",
+            "action": "Санал оруулах",
+            "sheet_row": "Зөвшөөрсөн",
+            "name": ""
+          },
+          {
+            "order": null,
+            "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+            "action": "Хянах",
+            "sheet_row": "Төсөв хянасан",
+            "name": "Ч. Дагвасүмбэрэл"
+          },
+          {
+            "order": null,
+            "role": "ХА-ын хэлтсийн захирал",
+            "action": "Хянах",
+            "sheet_row": "ХА хянасан",
+            "name": "Н. Цолмонгэрэл"
+          },
+          {
+            "order": null,
+            "role": "Захиалагч нэгжийн ажилтан",
+            "action": "Бэлтгэх",
+            "sheet_row": "Бэлтгэсэн",
+            "name": "Т. Билгүүн, Системийн инженер"
+          }
+        ]
+      }
+    },
+    {
+      "step": 17,
+      "tool": "check_approver_conflict",
+      "input_summary": "8 батлагч",
+      "output_summary": "Батлах эрх журмын 4.2-тай нийцэж байна: Гүйцэтгэх захирал.",
+      "severity": "ok",
+      "decision": "",
+      "clause": "4.2",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "findings": [
+          {
+            "check": "check_approver_conflict",
+            "severity": "ok",
+            "message": "Батлах эрх журмын 4.2-тай нийцэж байна: Гүйцэтгэх захирал.",
+            "clause": "4.2",
+            "data": {
+              "journal_role": "Гүйцэтгэх захирал",
+              "matrix_roles": [
+                "Гүйцэтгэх захирал",
+                "Дэд захирал (Гүйцэтгэх захирлыг орлох үед)"
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "step": 18,
+      "tool": "gate",
+      "input_summary": "0 шийдэх зүйл",
+      "output_summary": "Шийдэх зүйл алга — батлалт руу илгээж болно.",
+      "severity": "ok",
+      "decision": "Батлалт руу илгээнэ",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "blockers": []
+      }
+    },
+    {
+      "step": 19,
+      "tool": "fill_sheet",
+      "input_summary": "загвар",
+      "output_summary": "Хуудас бөглөгдлөө: out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {}
+    },
+    {
+      "step": 20,
+      "tool": "checkpoint_1",
+      "input_summary": "Бэлтгэсэн ажилтан",
+      "output_summary": "Зөвшөөрсөн (auto, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {}
+    },
+    {
+      "step": 21,
+      "tool": "checkpoint_2",
+      "input_summary": "ХА мэргэжилтэн",
+      "output_summary": "Зөвшөөрсөн (auto, demo)",
+      "severity": "human",
+      "decision": "сонголт 1",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {}
+    },
+    {
+      "step": 22,
+      "tool": "route_approval",
+      "input_summary": "1/6. Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч (Ч. Дагвасүмбэрэл) — Хянах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "order": null,
+        "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+        "action": "Хянах",
+        "sheet_row": "Төсөв хянасан",
+        "name": "Ч. Дагвасүмбэрэл",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 23,
+      "tool": "route_approval",
+      "input_summary": "2/6. Хэлтсийн удирдлага — Санал оруулах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "order": 3,
+        "role": "Хэлтсийн удирдлага",
+        "action": "Санал оруулах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 24,
+      "tool": "route_approval",
+      "input_summary": "3/6. Хариуцсан захирал — Хянах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "order": 2,
+        "role": "Хариуцсан захирал",
+        "action": "Хянах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 25,
+      "tool": "route_approval",
+      "input_summary": "4/6. Газрын удирдлага — Хянах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "order": 2,
+        "role": "Газрын удирдлага",
+        "action": "Хянах",
+        "sheet_row": "Зөвшөөрсөн",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 26,
+      "tool": "route_approval",
+      "input_summary": "5/6. Гүйцэтгэх захирал — Батлах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "order": 1,
+        "role": "Гүйцэтгэх захирал",
+        "action": "Батлах",
+        "sheet_row": "Баталсан",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 27,
+      "tool": "route_approval",
+      "input_summary": "6/6. Дэд захирал (Гүйцэтгэх захирлыг орлох үед) — Батлах",
+      "output_summary": "Батласан 2026-12-16 10:10 (auto, demo)",
+      "severity": "human",
+      "decision": "Батласан",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {
+        "order": 1,
+        "role": "Дэд захирал (Гүйцэтгэх захирлыг орлох үед)",
+        "action": "Батлах",
+        "sheet_row": "Баталсан",
+        "name": "",
+        "decision": "Батласан",
+        "comment": "",
+        "at": "2026-12-16 10:10"
+      }
+    },
+    {
+      "step": 28,
+      "tool": "fill_sheet",
+      "input_summary": "загвар",
+      "output_summary": "Хуудас бөглөгдлөө: out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+      "severity": "ok",
+      "decision": "",
+      "clause": "",
+      "started_at": "2026-12-16T10:10:52",
+      "data": {}
+    }
+  ],
+  "summary": {
+    "condition": "2. Нийлүүлэгч хязгаарлагдмал (1 нийлүүлэгчтэй бол)",
+    "confidence": "high",
+    "amount": 155040000.0,
+    "method": "Тусгай нөхцөл",
+    "flags": 0,
+    "asks": 2,
+    "blockers": [],
+    "approved": true,
+    "outcome": "Батлагдсан",
+    "judgement": ""
+  },
+  "approvals": [
+    {
+      "role": "Захиалагч нэгжийн ажилтан",
+      "name": "Т. Билгүүн, Системийн инженер",
+      "action": "Бэлтгэх",
+      "decision": "Бэлтгэсэн",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "ХА-ын хэлтсийн захирал",
+      "name": "Н. Цолмонгэрэл",
+      "action": "Хянах",
+      "decision": "Хянасан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Санхүүгийн удирдлагын хэлтсийн захирал / санхүүгийн шинжээч",
+      "name": "Ч. Дагвасүмбэрэл",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хэлтсийн удирдлага",
+      "name": "",
+      "action": "Санал оруулах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Хариуцсан захирал",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Газрын удирдлага",
+      "name": "",
+      "action": "Хянах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Гүйцэтгэх захирал",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    },
+    {
+      "role": "Дэд захирал (Гүйцэтгэх захирлыг орлох үед)",
+      "name": "",
+      "action": "Батлах",
+      "decision": "Батласан",
+      "comment": "",
+      "at": "2026-12-16 10:10"
+    }
+  ],
+  "outputs": {
+    "sheet": "out\\Тусгай_нөхцөл_шийдвэр_2026-12-14.xlsx",
+    "archive": null
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "key": "cd82e56098ecce32",
+  "created": "2026-12-15T18:56:00",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "unclear"
+              ]
+            },
+            "line": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "verdict",
+            "line",
+            "quote",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "answers"
+    ],
+    "additionalProperties": false
+  },
+  "system": "You review flagged parts of a bank procurement case (special-conditions purchase, M Bank, Mongolia). Answer every question only from the documents in the message. For each question return: id; verdict yes / no / unclear; line (the quote line number when the question asks for one, else 0); quote (text copied exactly, character for character, from one of the documents that supports the verdict; empty if there is none); note (one short sentence in Mongolian). If the documents do not say it, answer unclear. Do not guess and do not use outside knowledge.",
+  "prompt": "<document id=\"Q\">\nЗахиалгын зориулалт: Rikon тонер 20 хар 10 өнгөт хорыг авах\nЗахиалсан зүйлс: Rikon хар тонер (20 ш); Rikon өнгөт тонер (10 ш)\nНийлүүлэгч: Оффис Тек ХХК (Оффис Тек, ОФФИС ТЕК ХХК, OFFICETEK LLC, OFFICETEK)\nҮнийн саналын мөрүүд:\n  1. Rikon MP C3004 toner хар (black) |  | 20 ш\n  2. Rikon MP C3004 toner өнгөт (cyan/magenta/yellow) |  | 10 ш\n</document>\n\n<document id=\"E1\">\n15 March 2026\nLetter of Certification\n1. Rikon Asia Pacific Pte. Ltd. (“Rikon”) is a wholly owned subsidiary of Rikon Company Ltd. and is\nresponsible for the sale of Rikon brand products in Mongolia (“Territory”) directly or through its authorised\npartners.\n2. We certify that DIGITAL OFFICE LLC (“Distributor”) is currently our sole and exclusive distributor of the\nRikon brand products listed in the Schedule to this letter (“Products”) in the Territory pursuant to a\ndistributorship agreement between Rikon and Distributor. No other party is authorised to import or resell the\nProducts in the Territory.\n3. Products purchased other than from our authorised channels are not covered by the Rikon warranty.\n4. This Letter of Certification is issued to facilitate the submission of sales proposals and is valid until 14\nMarch 2027 or the termination of the agreement, whichever is the earlier.\nYours sincerely\nHiroshi Tanaka\nGeneral Manager\nRikon Asia Pacific Pte. Ltd.\nSCHEDULE\nMultifunction Printer\nToner Cartridge Consumables\nProduction Printer\n</document>\n\nQuestions:\nq1: Is \"DIGITAL OFFICE LLC\" named in E1 the same company as the supplier \"Оффис Тек ХХК\" that sent the quote?",
+  "answer_file": "cd82e56098ecce32.answer.json"
+}

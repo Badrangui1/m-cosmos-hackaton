@@ -1,0 +1,52 @@
+{
+  "key": "2d3bd000882bd7a8",
+  "created": "2026-12-15T18:56:22",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "answers": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "verdict": {
+              "type": "string",
+              "enum": [
+                "yes",
+                "no",
+                "unclear"
+              ]
+            },
+            "line": {
+              "type": "integer"
+            },
+            "quote": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "verdict",
+            "line",
+            "quote",
+            "note"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "required": [
+      "answers"
+    ],
+    "additionalProperties": false
+  },
+  "system": "You review flagged parts of a bank procurement case (special-conditions purchase, M Bank, Mongolia). Answer every question only from the documents in the message. For each question return: id; verdict yes / no / unclear; line (the quote line number when the question asks for one, else 0); quote (text copied exactly, character for character, from one of the documents that supports the verdict; empty if there is none); note (one short sentence in Mongolian). If the documents do not say it, answer unclear. Do not guess and do not use outside knowledge.",
+  "prompt": "<document id=\"Q\">\nЗахиалгын зориулалт: Canon printer 1 өнгөт 1 харыг авах\nЗахиалсан зүйлс: Canon өнгөт принтер; Canon хар принтер\nНийлүүлэгч: Ай Ти Зон ХХК (Ай Ти Зон, АЙ ТИ ЗОН ХХК, ITZONE LLC, ITZONE)\nҮнийн саналын мөрүүд:\n  1. Canon imageFORCE C3130 | - Functions: Print, Copy, Scan - Type: A3 Color Multifunction Copier - Print Resolution: Up to 4800 × 2400 dpi (OLED) - Duplex: Automatic 2-Sided Printing - Memory: 5GB RAM, 256GB SSD - Speed: 30 page pre minute - Paper Capacity: 1,200 Sheets - Display: 10.1\" Color LCD Touchscreen - Connectivity: USB, Ethernet (LAN) - Compatible DADF: SP-DADF F1 - Consumables: NPG-1007L Toner & Drum - 2 years standart service - Delivery, installation included | 1 ш\n  2. Canon imageRUNNER ADVANCE DX 4935i | - Functions: Print, Copy, Scan - Type: A3 Monochrome Multifunction Copier - Print Resolution: Up to 1,200 × 1,200 dpi - Print Speed: 35 pages per minute - Duplex: Automatic 2-sided printing - Memory & Storage: 3.5 GB RAM, 256 GB SSD - Paper Capacity: 1,200 sheets - Display: 10.1-inch LCD Touchscreen - Connectivity: USB, Ethernet (LAN) - Print Languages: UFR II, PCL - Document Feeder: DADF-BA1 - Consumables: NPG-89 Toner, NPG-86 Drum - 2 years standart service - Delivery, installation included | 1 ш\n  3. Canon Pedestal 59x69x25 /Хувилагчын модон суурь/ |  | 2 ш\n  4. Software: Canon uniFLOW Cloud | License Type: Cloud-based Print Management Subscription Period: 12 Months Licensing: 1 License per Device Quantity: 1 Device Price: 12-Month Subscription | 2 ш\n  5. Micard reader /Ажлын үнэмлэх уншигч/ |  | 2 ш\n  6. uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/ |  | 2 ш\n</document>\n\n<document id=\"E1\">\n \n \n \n \n \n \n \n \n \n \n1 April 2026 \n \nLetter of Certification \n \n1. Canon Singapore Pte. Ltd.  (\"Canon\") is a wholly owned subsidiary of Canon Inc. and is authorised  by \nCanon Inc. to exclusively distribute/resell certain Canon brand products in Mongolia (“Territory”) directly \nor through its authorised distributors/resellers. \n \n2. We certify that ITZONE LLC (“Distributor”) is currently our appointed distributor of the Canon brand \nproducts listed in the Schedule to this letter (“Products”) and their related genuine Canon consumables, \nspare parts and accessories in the Territory pursuant to a distributorship agreement (“ Distributorship”) \nbetween Canon and Distributor. \n \n3. Products and their related genuine Canon consumables, spare parts and accessories purchased other \nthan from our authorised distributors are not authorised by Canon.  We encourage the purchase and use \nof genuine Canon products, consumables, spare parts and  accessories from our authorised distribution \nchannels at all times. \n \n4. Pursuant to the Distributorship, Distributor is also responsible for the warranty and after sales services in \nrespect of the Products in the Territory.  For the terms of such warranty and after sales services, please \nrefer to Distributor’s warranty and after sales policies and terms whereby warranty and after sales services \nmay be affected at Distributor’s discretion in the event of the use of the Products with counterfeit \nconsumables, spare parts or accessories. \n \n5. This Letter of Confirmation: \n(a) is issued to facilitate the submission of sales bids/proposals by Distributor for the supply of the \nProducts and related genuine Canon consumables, spare parts and accessories; and \n \n(b) is valid until 31 March 2027 or the termination of the Distributorship, whichever is the earlier. \n \n6. Please contact us should you require any clarifications on the above or wish to verify if any party is our \nauthorised distributor in the Territory. \n \n \nYours sincerely \n  \n \n  \nToshiyuki Ishii \nPresident & CEO \nCanon Singapore Pte. Ltd. \nDocusign Envelope ID: 5E6AE00F-57E8-4B92-93A1-9E88693D92F8\n\n \n \n \n \n \n \n \n \n \n \nSCHEDULE \n \nSingle Function Inkjet Printer \nMultifunction Inkjet Printer \nInkjet Printer Consumables  \nMini Photo Printer Consumables \nScanner \nCard/Label/Cable ID/Plate & Sheet Printer   \nMini Projector \nPresenter \nLaser Beam Printer \nMultifunction Laser Printer \nLaser Fax Machine \nSS Toner Cartridge Consumables \n \n \nDigital Compact Camera \nCompact Photo Printer \nCompact Photo Printer Consumables  \nMirrorless Camera \nDigital SLR Camera \nEF / RF Lenses \nBinoculars \nDigital Video Camcorder / Cinema Lenses \nMulti-purpose Camera   \nRemote Camera \n \nBusiness Multifunction Device/Copier \nDocument Reader/Scanner \nCheque Scanner \n \n \nSurveillance Camera  \nSmart Workspace Solutions \n \nProduction Toner Cut Sheet System (imagePRESS series, iRA 8000 series, varioPrint DP Line & \nVarioPrint 6000 series) \n \nLarge Format Printer \n \nProduction Continuous Feed System \nProduction Inkjet Cut Sheet System  \n \nPaper \n \n \nDocusign Envelope ID: 5E6AE00F-57E8-4B92-93A1-9E88693D92F8\n</document>\n\nQuestions:\nq1: Is quote line 4 \"Software: Canon uniFLOW Cloud\" covered by the product schedule of E1? If yes, quote the schedule category.\nq2: Is quote line 6 \"uniFLOW Cloud /суурьлуулалт болон тохиргоо хийх/\" covered by the product schedule of E1? If yes, quote the schedule category.\nq3: Does E1 say that ITZONE LLC is the only (exclusive or sole) authorised supplier in the territory, or that only a limited, named set of suppliers is authorised? Answer yes if so, no if it says other suppliers may also sell the products.",
+  "answer_file": "2d3bd000882bd7a8.answer.json"
+}
