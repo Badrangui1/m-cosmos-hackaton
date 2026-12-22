@@ -109,8 +109,8 @@ function login() {
       </form></div>
     </section>
     <aside class="lp-cover" aria-hidden="true"><div class="lp-art">${COVER}
-      <div class="lp-copy"><span class="lp-mark"></span><h2>Худалдан<br>авалтын<br>платформ</h2><p>Хүсэлт, шалгалт, батлалт нэг дор.</p></div>
-      <ol class="lp-steps"><li class="on"><b>01 Хүсэлт</b><span>Бараа, үнийн санал</span></li><li><b>02 Шалгалт</b><span>Журам, AI шинжилгээ</span></li><li><b>03 Батлалт</b><span>Шийдвэрийн сан</span></li></ol></div>
+      <div class="lp-copy"><span class="lp-mark"></span><h2>Худалдан<br>авалтын<br>платформ</h2><p>Хүсэлт, Шалгалт, Харьцуулалт, Баталгаажуулалт нэг дор.</p></div>
+      <ol class="lp-steps"><li class="on"><b>01 Хүсэлт</b><span>Бараа, үнийн санал</span></li><li><b>02 Шалгалт</b><span>Журам, AI шинжилгээ</span></li><li><b>03 Харьцуулалт</b><span>Нийлүүлэгчийн санал, оноо</span></li><li><b>04 Баталгаажуулалт</b><span>Батлалт, шийдвэрийн сан</span></li></ol></div>
     </aside>
 
   </div>`;
